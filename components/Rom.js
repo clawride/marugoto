@@ -37,13 +37,13 @@ export default function Rom({ text }) {
   if (!t || !ready) return null;
   if (whole) {
     const r = lookup(t);
-    if (r) return <div className="rom rom-line" lang="ja-Latn" aria-label="Phiên âm Latinh">{r}</div>;
+    if (r) return <div className="rom rom-line" data-reading-for={t} lang="ja-Latn" aria-label="Phiên âm Latinh">{r}</div>;
   }
   // dải từng đoạn: ưu tiên romaji sinh sẵn, thiếu thì dùng từ điển cũ
   const items = (whole ? segmentsOf(t) : segs).slice(0, 10).map((seg) => ({ seg, rom: lookup(seg) || (D && romajiOfSegment(seg, D)) })).filter((x) => x.rom);
   if (!items.length) return null;
   return (
-    <div className="rom" lang="ja-Latn" aria-label="Phiên âm Latinh">
+    <div className="rom" data-reading-for={t} lang="ja-Latn" aria-label="Phiên âm Latinh">
       {items.map((x, i) => <span key={x.seg}>{i > 0 && <em aria-hidden="true"> · </em>}<b className="jpt">{x.seg}</b> <i>{x.rom}</i></span>)}
     </div>
   );

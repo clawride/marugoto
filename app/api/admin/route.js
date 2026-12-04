@@ -6,6 +6,7 @@ import { normalizeSite } from "@/lib/siteCfg";
 import { validateRecord, managedPath } from "@/lib/content";
 import { revalidateTag } from "next/cache";
 import { CONTENT_TAG } from "@/lib/publishedContent";
+import { correctablePath, changeCorrection, publicCorrections } from "@/lib/pageCorrections";
 import { normalizeAppearance } from "@/lib/appearance";
 import { hashPassword } from "@/lib/password";
 import { ALL_BOARDS, boardLabel } from "@/lib/boards";
@@ -149,6 +150,25 @@ export async function POST(req) {
       revalidateTag(CONTENT_TAG, { expire: 0 });
       await log("set-content", b.path, { rev });
       return ok({ pages, rev });
+    }
+    case "getPageText": {
+      if (!correctablePath(b.path)) return bad("Trang không hợp lệ.");
+      return ok({entries:publicCorrections(await store.getKV("page-text:"+b.path))});
+    }
+    case "editPageText": {
+      if (!correctablePath(b.path)) return bad("Trang không hợp lệ.");
+      const key = "page-text:" + b.path;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const previous = await store.getKV(key);
+        const result = changeCorrection(previous,b);
+        if (result.error) return bad(result.error,result.status);
+        if (result.unchanged) return ok({entries:publicCorrections(previous)});
+        if (await store.replaceKV(key,result.row,previous)) {
+          await log("edit-page-text",b.path,{operation:b.operation,rev:result.row.rev});
+          return ok({entries:publicCorrections(result.row)});
+        }
+      }
+      return bad("Có thay đổi đồng thời. Hãy mở lại đoạn chữ và thử lại.",409);
     }
     case "getAppearance": {
       const saved = await store.getKV("appearance");

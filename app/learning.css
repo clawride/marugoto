@@ -1,4 +1,20 @@
 .content-note{margin:14px 0;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.page-edit-tools{position:fixed;z-index:65;left:max(12px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));font:500 15px/1.45 system-ui,sans-serif;color:var(--learn-text)}
+body:has(.book-dock) .page-edit-tools{bottom:calc(86px + env(safe-area-inset-bottom))}
+.page-edit-tools.editing{width:min(365px,calc(100vw - 24px));box-sizing:border-box;max-height:min(65dvh,560px);overflow:auto;padding:16px;border:1px solid var(--learn-line);border-radius:14px;background:var(--learn-surface);box-shadow:0 8px 28px #0005}
+.page-edit-tools p{margin:8px 0;overflow-wrap:anywhere}
+.page-edit-head,.page-edit-actions{display:flex;align-items:center;gap:8px}
+.page-edit-head{justify-content:space-between}.page-edit-actions{flex-wrap:wrap;margin-top:12px}
+.page-edit-tools.editing button{font:inherit;cursor:pointer;color:inherit;background:var(--learn-surface);border:1px solid var(--learn-line);border-radius:7px;padding:6px 10px}
+.page-edit-actions button:first-child{color:var(--learn-accent);font-weight:700}
+.page-edit-tools button:disabled{opacity:.5;cursor:default}
+.page-edit-tools label{display:grid;gap:4px;margin:8px 0}
+.page-edit-tools :is(input,textarea){box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--learn-surface);border:1px solid var(--learn-line);border-radius:7px;padding:8px}
+.page-edit-tools textarea{resize:vertical}.page-edit-tools details p{white-space:pre-wrap}
+.page-edit-results{display:grid;gap:4px;max-height:22dvh;overflow:auto}
+.page-edit-results button{text-align:start;overflow-wrap:anywhere}
+.page-text-picking :is(h1,h2,h3,h4,p,a,button,li,span,b,small,i,rt,td,th,.rom-line):hover{outline:1px dashed var(--learn-accent);outline-offset:2px;cursor:crosshair}
+@media print{.page-edit-tools{display:none}}
 /* Shared learning UI: wide-screen reading layout, touch navigation and light/game themes. */
 :root{--header-height:63px;--learn-surface:#17213d;--learn-text:#eee9de;--learn-muted:#bfc9dc;--learn-line:rgba(211,188,142,.3);--learn-accent:#f3d38a;--lesson-tabs-height:0px;overflow-x:clip}
 [data-ui="plain"]{--learn-surface:#fff;--learn-text:#17243b;--learn-muted:#526078;--learn-line:#d9e1ed;--learn-accent:#285cd5}

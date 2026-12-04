@@ -2,6 +2,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import LessonMarkup from "@/components/LessonMarkup";
 import Link from "next/link";
+import { useGame } from "@/components/Game";
+import { useAdmin } from "@/lib/useSite";
 import { usePathname } from "next/navigation";
 import { EMPTY_CONTENT, hiddenPage, managedPath } from "@/lib/content";
 
@@ -33,6 +35,13 @@ export function ContentProvider({ children, initial }) {
 export function ContentGate({ children }) {
   const path = usePathname(), {pages} = useContent();
   if (!path || !managedPath(path) && !hiddenPage(pages,path)) return children;
-  if (hiddenPage(pages,path)) return <div className="panel admbox"><h2>Nội dung đang tạm ẩn</h2><Link href="/">Về trang chủ</Link></div>;
-  return <>{pages[path]?.html && <LessonMarkup html={pages[path].html} height={pages[path].height} />}{pages[path]?.note && <aside className="panel content-note">{pages[path].note}</aside>}{children}</>;
+  const body = <>{pages[path]?.html && <LessonMarkup html={pages[path].html} height={pages[path].height} />}{pages[path]?.note && <aside className="panel content-note">{pages[path].note}</aside>}{children}</>;
+  return hiddenPage(pages,path) ? <HiddenPreview>{body}</HiddenPreview> : body;
+}
+
+function HiddenPreview({children}) {
+  const { S } = useGame();
+  const admin = useAdmin(S);
+  if(admin === true) return <><aside data-no-text-edit className="content-note">Xem trước của quản trị viên · Trang đang ẩn với người học.</aside>{children}</>;
+  return <div className="panel admbox"><h2>Nội dung đang tạm ẩn</h2><Link href="/">Về trang chủ</Link></div>;
 }

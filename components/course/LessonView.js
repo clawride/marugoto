@@ -59,13 +59,13 @@ function Result({ course, res, onAgain, onBack }) {
 function VocabView({ L, showMeaning = true, showRomaji = false }) {
   const [f, setF] = useState("");
   const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-  const list = L.vocab.filter((v) => !f || [v.jp, v.kana, v.vi, ...(v.usage || [])].some((s) => s && normalize(s).includes(normalize(f))));
+  const list = L.vocab.map((v, index) => ({ v, index })).filter(({ v }) => !f || [v.jp, v.kana, v.vi, ...(v.usage || [])].some((s) => s && normalize(s).includes(normalize(f))));
   return (
     <div className="panel a22list">
       <div className="a22tools"><label className="vocab-search"><span>Tìm từ trong bài</span><input type="search" className="nameinp" placeholder="Nhập tiếng Nhật hoặc nghĩa tiếng Việt…" value={f} onChange={(e) => setF(e.target.value)} /></label><span aria-live="polite">{list.length}/{L.vocab.length} từ</span></div>
       <div className="vtable">
-        {list.map((v, i) => (
-          <div key={i} className="vrow vocab-row">
+        {list.map(({ v, index }) => (
+          <div key={index} className="vrow vocab-row" data-text-key={`vocab-${index}`}>
             <button className="spk" onClick={() => speakLines([{ t: v.kana || v.jp }])} aria-label={`Nghe ${v.jp}`}>🔊</button>
             <div className="vocab-word"><b className="jpt">{v.jp}</b>{readingOf(v) && <span className="jpt kana">{readingOf(v)}</span>}{v.usage?.map((u) => <span key={u} className="vocab-usage jpt">{u}</span>)}{showRomaji && <Rom text={v.kana || v.jp} />}</div>
             {showMeaning && <span className="vi">{v.vi}</span>}<small className="vocab-type">{v.type}</small>

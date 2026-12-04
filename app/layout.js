@@ -31,6 +31,7 @@ import Sky from "@/components/Sky";
 import { SvgDefs } from "@/components/Icons";
 import { ProfileGate } from "@/components/Profile";
 import PlainGate from "@/components/PlainGate";
+import PageTextEditor from "@/components/PageTextEditor";
 import BookAudioBar from "@/components/BookAudioBar";
 import ChatBox from "@/components/ChatBox";
 import DonateFooter from "@/components/DonateFooter";
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }) {
           <ProfileGate />
           <ChatBox />
           <BookAudioBar />
+          <PageTextEditor />
         </ContentProvider></GameProvider>
       </body>
     </html>
