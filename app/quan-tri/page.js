@@ -9,14 +9,16 @@ import { BOARD_GROUPS } from "@/lib/boards";
 import { SITE_DEFAULTS } from "@/lib/siteCfg";
 import "./admin.css";
 import Shiki from "./Shiki";
+import AppearanceEditor from "./AppearanceEditor";
 
-const TABS = [["ov", "📊 Tổng quan"], ["us", "👥 Người dùng"], ["rk", "🏆 Xếp hạng"], ["ch", "💬 Chat"], ["st", "⚙️ Cấu hình trang"], ["ex", "📝 Đề thi"], ["sk", "🧪 Thử nghiệm · Thẻ & vũ khí"], ["lg", "📜 Nhật ký"]];
+const TABS = [["ov", "📊 Tổng quan"], ["us", "👥 Người dùng"], ["rk", "🏆 Xếp hạng"], ["ch", "💬 Chat"], ["st", "⚙️ Cấu hình trang"], ["ui", "🎨 Chỉnh sửa giao diện"], ["ex", "📝 Đề thi"], ["sk", "🧪 Thử nghiệm · Thẻ & vũ khí"], ["lg", "📜 Nhật ký"]];
 const fmt = (t) => (t ? new Date(t).toLocaleString("vi-VN") : "—");
 
 export default function AdminPage() {
   const { S, toast } = useGame();
   const admin = useAdmin(S);
   const [tab, setTab] = useState("ov");
+  const [editorOpened, setEditorOpened] = useState(false);
   useEffect(() => { document.title = "Trang quản trị"; }, []);
   if (S && admin === false) notFound();
   if (!S || admin !== true) return <p className="hint" style={{ marginTop: 40, textAlign: "center" }}>Đang tải…</p>;
@@ -27,12 +29,13 @@ export default function AdminPage() {
     <div className="adm">
       <h1>⚙️ Trang quản trị <small>({P.name})</small></h1>
       <p className="hint">Trang này ẩn với người dùng thường. Mọi thao tác được máy chủ kiểm quyền và ghi vào nhật ký.</p>
-      <div className="admtabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <div className="admtabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); if (k === "ui") setEditorOpened(true); }}>{l}</button>)}</div>
       {tab === "ov" && <Overview call={call} say={say} />}
       {tab === "us" && <Users call={call} say={say} />}
       {tab === "rk" && <Boards call={call} say={say} />}
       {tab === "ch" && <Chat call={call} say={say} />}
       {tab === "st" && <Settings call={call} say={say} />}
+      {editorOpened && <section hidden={tab !== "ui"}><AppearanceTab call={call} /></section>}
       {tab === "ex" && <Exams call={call} say={say} />}
       {tab === "sk" && <Shiki call={call} say={say} />}
       {tab === "lg" && <Logs call={call} />}
@@ -47,6 +50,13 @@ function useLoad(fn, deps) {
   return [d, err, run];
 }
 const Err = ({ e }) => (e ? <p className="admerr">⚠ {e}</p> : null);
+
+function AppearanceTab({ call }) {
+  const [saved, err, reload] = useLoad(() => call("getAppearance"), []);
+  if (err) return <><Err e={err} /><button className="chip" onClick={reload}>Thử lại</button></>;
+  if (!saved) return <p role="status">Đang tải giao diện…</p>;
+  return <AppearanceEditor initial={saved} call={call} />;
+}
 
 function Overview({ call, say }) {
   const [d, err, reload] = useLoad(() => call("overview"), []);

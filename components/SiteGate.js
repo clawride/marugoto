@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useGame } from "@/components/Game";
 import { useSite, useAdmin } from "@/lib/useSite";
+import { appearanceCss } from "@/lib/appearance";
 
 export default function SiteGate() {
   const site = useSite();
@@ -13,6 +14,7 @@ export default function SiteGate() {
   const down = site.maintenance.on && !onAdmin && admin !== true;
   return (
     <>
+      {!onAdmin && <style>{appearanceCss(site.appearance)}</style>}
       {site.banner.text && !onAdmin && <div className={`sitebanner ${site.banner.level}`} role="status">{site.banner.text}</div>}
       {site.maintenance.on && admin === true && !onAdmin && <div className="sitebanner warn" role="status">🛠 Đang BẢO TRÌ — chỉ quản trị viên thấy trang này. Người khác thấy màn hình bảo trì.</div>}
       {down && (

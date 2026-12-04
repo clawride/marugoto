@@ -3,6 +3,7 @@
 import { store, sha256 } from "@/lib/store";
 import { requireAdmin, isAdminUser, adminConfigured, getSite, dropSiteCache } from "@/lib/admin";
 import { normalizeSite } from "@/lib/siteCfg";
+import { normalizeAppearance } from "@/lib/appearance";
 import { hashPassword } from "@/lib/password";
 import { ALL_BOARDS, boardLabel } from "@/lib/boards";
 import { dayStartVN } from "@/lib/chat";
@@ -108,6 +109,7 @@ export async function POST(req) {
     // ——— cấu hình trang ———
     case "setSite": {
       const next = normalizeSite(b.site);
+      delete next.appearance; // Published independently by the appearance editor.
       const prev = await getSite(true);
       for (const k of Object.keys(next)) if (JSON.stringify(next[k]) !== JSON.stringify(prev[k])) await store.setSetting(k, next[k]);
       dropSiteCache();
@@ -116,6 +118,20 @@ export async function POST(req) {
     }
 
     // ——— Khu thử nghiệm: ải đấu thẻ và chỉ số vũ khí ———
+    case "getAppearance": {
+      const saved = await store.getKV("appearance");
+      return ok({ appearance: normalizeAppearance(saved), rev: saved?.rev ?? null });
+    }
+    case "setAppearance": {
+      if (!b.appearance?.plain || !b.appearance?.game) return bad("Thiếu cấu hình giao diện");
+      const appearance = normalizeAppearance(b.appearance);
+      const rev = crypto.randomUUID();
+      const saved = await store.replaceKV("appearance", { ...appearance, rev }, b.rev ? { rev: b.rev } : null);
+      if (!saved) return bad("Giao diện đã được cập nhật. Hãy tải lại bản đang dùng trước khi chỉnh tiếp.", 409);
+      dropSiteCache();
+      await log("set-appearance", null, { rev });
+      return ok({ appearance, rev });
+    }
     case "getShiki": return ok({ shiki: normalizeShiki((await store.getSettings()).shiki) });
     case "setShiki": {
       const v = normalizeShiki(b.shiki);

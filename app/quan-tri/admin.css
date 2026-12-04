@@ -38,3 +38,22 @@
 .shikiname img{width:56px;height:36px;object-fit:cover;border-radius:4px;background:#333}
 .shikiname small{display:block;opacity:.7;font-size:11px}
 .shikinum{width:64px}
+
+.appearance-editor fieldset{border:0;padding:0;margin:0;min-width:0}
+.appearance-title,.appearance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.appearance-title{justify-content:space-between;margin-bottom:16px}
+.appearance-title h2{margin:0;font-size:22px}
+.appearance-title [role=status]{color:var(--learn-muted);font-size:13px}
+.appearance-controls,.appearance-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.appearance-controls label,.appearance-field{display:grid;gap:6px;align-content:start;font-size:14px}
+.appearance-controls select{width:100%;min-height:40px}
+.appearance-fields{margin:16px 0;padding-block:14px;border-block:1px solid var(--learn-line)}
+.appearance-field>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.appearance-field input[type=color]{width:42px;height:34px;padding:2px;cursor:pointer}
+.appearance-field input[type=range]{width:90px;max-width:100%;padding:0}
+.appearance-field small{font-variant-numeric:tabular-nums}
+.appearance-editor .hint{margin:4px 0 10px}
+.appearance-stage{display:flex;justify-content:center;background:var(--learn-line);border:1px solid var(--learn-line);border-radius:10px;overflow:hidden}
+.appearance-stage iframe{width:100%;height:440px;border:0;background:white}
+.appearance-stage iframe.narrow{max-width:390px}
+.appearance-actions{margin-top:14px}
