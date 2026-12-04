@@ -2,6 +2,8 @@
 // Trang tổng của khóa học: các Topic → bài, boss Topic, thẻ kỳ thi sau Topic cuối của mỗi kỳ
 import { AudioSetup } from "@/components/Listen";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import { PARTS, EXAM_SECTIONS, bossIconUrl } from "@/lib/course";
 import { TOPIC_EL, ELEM } from "@/lib/data";
@@ -9,6 +11,7 @@ import { sfx } from "@/lib/sfx";
 export default function HubView({ course }) {
   const { C, store, base, unit, Hero, exam } = course;
   const { S } = useGame();
+  const { pages } = useContent();
   if (!S) return null;
   const P = S[store] || {};
   const starsOf = (l) => PARTS.reduce((a, p) => a + (P.p?.[`${l}:${p.key}`]?.stars || 0), 0);
@@ -36,7 +39,8 @@ export default function HubView({ course }) {
           <section key={T.topic} className="b1group a22topic" style={{ "--el": el.c }}>
             <h2 className="a22th"><span>Topic {T.topic}</span> <b className="jpt">{T.title}</b> <small>{T.vi}</small></h2>
             <div className="b1topics">
-              {T.lessons.map((L) => {
+              {T.lessons.map((source) => {
+                const L = editedLesson(source, pages[`${base}/${source.lesson}`]);
                 const st = starsOf(L.lesson);
                 return (
                   <Link key={L.lesson} href={`${base}/${L.lesson}`} className="panel b1card a22card" onClick={() => sfx.page()}>

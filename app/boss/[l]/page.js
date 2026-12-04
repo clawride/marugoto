@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useBattle, Arena, NextBtn, Blank, BLANK_RE, MCQ, FillQ, starsOf } from "@/components/Battle";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useContent } from "@/components/ContentProvider";
 import { useGame } from "@/components/Game";
 import { Ico } from "@/components/Icons";
 import { ELEM, shuffle, pickRand } from "@/lib/data";
@@ -43,8 +44,15 @@ const scoringCount = (q) => q.reduce((a, x) => a + (x.type === "dialog" ? x.dial
 
 export default function BossBattle() {
   const { l } = useParams();
-  const lesson = +l;
-  const boss = bossOf(lesson), L = lessonOf(lesson);
+  const { pages } = useContent();
+  const custom = pages[`/boss/${l}`]?.boss;
+  const lesson = custom?.lesson ?? +l;
+  const key = custom ? l : lesson;
+  const boss = useMemo(() => custom ? { ...bossOf(lesson), name:custom.name, hp:custom.hp } : bossOf(lesson), [custom,lesson]);
+  const L = lessonOf(lesson);
+  const active = BOSSES.filter(b => !pages[`/boss/${b.lesson}`]?.hidden);
+  const prev = active.filter(b => b.lesson < lesson).at(-1);
+  const following = active.find(b => b.lesson > lesson);
   const { S, update } = useGame();
   const [queue, setQueue] = useState(null);
   const [idx, setIdx] = useState(0);
@@ -66,26 +74,26 @@ export default function BossBattle() {
     let reward = 0;
     update((s) => {
       s.boss = s.boss || {};
-      const b = s.boss[lesson] || { best: 0, cleared: false, reward: "" };
+      const b = s.boss[key] || { best: 0, cleared: false, reward: "" };
       if (win) {
         b.cleared = true;
         b.best = Math.max(b.best, stars);
         if (b.reward !== today) { reward = rewardFor(stars); s.primo += reward; b.reward = today; }
       }
-      s.boss[lesson] = b;
+      s.boss[key] = b;
       s.bossPct = s.bossPct || {};
-      const bp = s.bossPct[lesson];
-      if (!bp || pct > bp.pct || (pct === bp.pct && total > bp.total)) s.bossPct[lesson] = { pct, total };
+      const bp = s.bossPct[key];
+      if (!bp || pct > bp.pct || (pct === bp.pct && total > bp.total)) s.bossPct[key] = { pct, total };
     });
     if (win) { setHp(0); sfx.win(); }
     setDone({ pct, stars, win, reward });
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [idx, queue, correct, total, lesson, update]);
+  }, [idx, queue, correct, total, key, update]);
 
   if (!boss || !L) return <p style={{ marginTop: 40 }}>Không tìm thấy boss. <Link href="/boss">Quay lại</Link></p>;
   if (!S || !queue) return null;
-  const locked = lesson > 1 && !S.boss?.[lesson - 1]?.cleared;
-  if (locked) return <p style={{ marginTop: 40 }}>Boss này chưa mở. Hãy hạ boss bài {lesson - 1} trước. <Link href="/boss" style={{ color: "var(--gold2)" }}>Danh sách boss</Link></p>;
+  const locked = !custom && prev && !S.boss?.[prev.lesson]?.cleared;
+  if (locked) return <p style={{ marginTop: 40 }}>Boss này chưa mở. Hãy hạ boss bài {prev.lesson} trước. <Link href="/boss" style={{ color: "var(--gold2)" }}>Danh sách boss</Link></p>;
 
   const cur = queue[idx];
   const stageKeys = Object.keys(STAGES);
@@ -121,7 +129,7 @@ export default function BossBattle() {
           <div className="btnrow" style={{ marginTop: 22 }}>
             <Link href="/boss" className="gbtn x dark"><span className="c" />Danh sách boss</Link>
             <button className="gbtn" onClick={start}><span className="c" />Đánh lại</button>
-            {done.win && lesson < BOSSES.length && <Link href={`/boss/${lesson + 1}`} className="gbtn tri"><span className="c" />Boss tiếp theo</Link>}
+            {done.win && !custom && following && <Link href={`/boss/${following.lesson}`} className="gbtn tri"><span className="c" />Boss tiếp theo</Link>}
           </div>
         </div>
       )}

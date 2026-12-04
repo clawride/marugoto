@@ -24,6 +24,8 @@ import "./navigation-audio.css";
 import "./rank-hall.css";
 import { GameProvider } from "@/components/Game";
 import Header from "@/components/Header";
+import { ContentGate, ContentProvider } from "@/components/ContentProvider";
+import { cachedPublishedContent } from "@/lib/publishedContent";
 import SiteGate from "@/components/SiteGate";
 import Sky from "@/components/Sky";
 import { SvgDefs } from "@/components/Icons";
@@ -48,7 +50,8 @@ const OFFLINE = process.env.NEXT_PUBLIC_OFFLINE === "1";
 
 export const viewport ={ themeColor: "#0b0f22", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const content = await cachedPublishedContent();
   return (
     <html lang="vi" suppressHydrationWarning>
       <head>
@@ -71,16 +74,16 @@ export default function RootLayout({ children }) {
       <body>
         <SvgDefs />
         <Sky />
-        <GameProvider>
+        <GameProvider><ContentProvider initial={content}>
           <Header />
           <SiteGate />
-          <main className="wrap"><PlainGate>{children}</PlainGate></main>
+          <main className="wrap"><ContentGate><PlainGate>{children}</PlainGate></ContentGate></main>
           {!OFFLINE && <DonateFooter />}
           {!OFFLINE && <PwaRegister />}
           <ProfileGate />
           <ChatBox />
           <BookAudioBar />
-        </GameProvider>
+        </ContentProvider></GameProvider>
       </body>
     </html>
   );

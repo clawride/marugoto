@@ -3,6 +3,9 @@
 import { store, sha256 } from "@/lib/store";
 import { requireAdmin, isAdminUser, adminConfigured, getSite, dropSiteCache } from "@/lib/admin";
 import { normalizeSite } from "@/lib/siteCfg";
+import { validateRecord, managedPath } from "@/lib/content";
+import { revalidateTag } from "next/cache";
+import { CONTENT_TAG } from "@/lib/publishedContent";
 import { normalizeAppearance } from "@/lib/appearance";
 import { hashPassword } from "@/lib/password";
 import { ALL_BOARDS, boardLabel } from "@/lib/boards";
@@ -118,6 +121,35 @@ export async function POST(req) {
     }
 
     // ——— Khu thử nghiệm: ải đấu thẻ và chỉ số vũ khí ———
+    case "getContent": {
+      const saved = await store.getKV("content");
+      return ok({ pages: saved?.pages || {}, rev: saved?.rev ?? null });
+    }
+    case "setContent": {
+      if (!managedPath(b.path)) return bad("Trang không hợp lệ.");
+      try {
+        if (b.record !== null) {
+          validateRecord(b.path, b.record);
+          if (b.record.fields || b.record.listening) {
+            const { checkSourceReferences } = await import("@/lib/contentSource");
+            checkSourceReferences(b.path, b.record);
+          }
+        }
+      }
+      catch (error) { return bad(error.message); }
+      const previous = await store.getKV("content");
+      const conflict = () => bad("Một quản trị viên đã xuất bản trước. Tải lại bản đang dùng để tiếp tục.", 409);
+      if ((previous?.rev ?? null) !== b.rev) return conflict();
+      const pages = { ...previous?.pages };
+      if (b.record && Object.keys(b.record).length) pages[b.path] = b.record;
+      else delete pages[b.path];
+      if (JSON.stringify(pages).length > 2000000) return bad("Tổng phần chỉnh sửa vượt 2 triệu ký tự.");
+      const rev = crypto.randomUUID();
+      if (!await store.replaceKV("content", { pages, rev }, previous)) return conflict();
+      revalidateTag(CONTENT_TAG, { expire: 0 });
+      await log("set-content", b.path, { rev });
+      return ok({ pages, rev });
+    }
     case "getAppearance": {
       const saved = await store.getKV("appearance");
       return ok({ appearance: normalizeAppearance(saved), rev: saved?.rev ?? null });

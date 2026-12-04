@@ -2,6 +2,8 @@
 // Boss Topic của khóa học: trộn cả 7 phần, thưởng mỗi ngày khi hạ gục
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import { useBattle, Arena, MCQ, starsOf } from "@/components/Battle";
 import { CourseQuestion } from "@/components/course/CourseRun";
@@ -16,6 +18,7 @@ const STAGES = { vocab: "Từ vựng", kanji: "Kanji", grammar: "Ngữ pháp", f
 
 export default function BossView({ course, topic }) {
   const { C, store, base, title, Host, lines, char, hostName } = course;
+  const { pages } = useContent();
   const boss = C.bossOf(topic);
   const { S, update } = useGame();
   const [queue, setQueue] = useState(null);
@@ -25,7 +28,7 @@ export default function BossView({ course, topic }) {
   const arenaBoss = useMemo(() => boss && { ...boss, img: bossIconUrl(boss), lv: Math.min(90, 40 + topic * 5), sub: `Boss Topic ${topic} · ${title}` }, [boss, topic, title]);
   const B = useBattle(arenaBoss || { hp: 1 }, total, { exclude: [char?.en].filter(Boolean) });
   const { party, hp, setHp, fx, attacker, correct, answered, score, reset } = B;
-  const start = useCallback(() => { setQueue(C.bossQueue(topic)); setIdx(0); reset(); setDone(null); }, [C, topic, reset]);
+  const start = useCallback(() => { setQueue(C.bossQueue(topic, lessons => lessons.map(l => editedLesson(l,pages[`${base}/${l.lesson}`])))); setIdx(0); reset(); setDone(null); }, [C, topic, reset, pages, base]);
   useEffect(() => { if (boss) start(); }, [boss, start]);
 
   const next = useCallback(() => {

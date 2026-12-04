@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { hiddenPage } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import { Ico } from "@/components/Icons";
 import { AudioSetup, TsaritsaPortrait, RonovaEmblem } from "@/components/Listen";
@@ -10,13 +12,16 @@ import { sfx } from "@/lib/sfx";
 
 export default function ListenList() {
   const { S } = useGame();
+  const { pages } = useContent();
   if (!S) return null;
+  const bosses = LISTEN_BOSSES.filter(b => !hiddenPage(pages, `/nghe/${b.lesson}`));
   const L = S.listen || {};
   const today = todayKey();
   const cleared = (k) => !!L[k]?.cleared;
-  const open = (l) => l === 1 || cleared(l - 1);
-  const nDone = LISTEN_BOSSES.filter((b) => cleared(b.lesson)).length;
-  const finalOpen = nDone === LISTEN_BOSSES.length;
+  const previous = l => bosses.filter(b => b.lesson < l).at(-1)?.lesson;
+  const open = l => !previous(l) || cleared(previous(l));
+  const nDone = bosses.filter((b) => cleared(b.lesson)).length;
+  const finalOpen = nDone === bosses.length;
   return (
     <>
       <div className="tsa-hero">
@@ -26,13 +31,13 @@ export default function ListenList() {
           <h1>Băng Thần</h1>
           <p className="t2">{TSARITSA.title}</p>
           <p>“{TSARITSA.intro[0]}”</p>
-          <div className="tsa-stats"><b>{nDone}/{LISTEN_BOSSES.length}</b> boss nghe đã vượt qua · Boss cuối: <b>Ronova</b></div>
+          <div className="tsa-stats"><b>{nDone}/{bosses.length}</b> boss nghe đã vượt qua · Boss cuối: <b>Ronova</b></div>
         </div>
       </div>
       <AudioSetup />
 
       <div className="bgrid" style={{ marginTop: 16 }}>
-        {LISTEN_BOSSES.map((b) => {
+        {bosses.map((b) => {
           const Ls = lessonOf(b.lesson), st = L[b.lesson], ok = open(b.lesson);
           const card = (
             <div className={`panel bcard ice ${ok ? "" : "locked"}`} style={{ "--ec": "#9fe6ff" }}>
@@ -43,7 +48,7 @@ export default function ListenList() {
                 <div className="bvi">🎧 {Ls?.titleVi}</div>
                 <div className="bmeta">
                   <span className="starsrow">{[0, 1, 2].map((i) => <span key={i} className={i < (st?.best || 0) ? "" : "off"}>★</span>)}</span>
-                  {ok ? (st?.reward === today ? <span className="bclaim done">Đã nhận thưởng hôm nay</span> : <span className="bclaim"><Ico id="pgm" /> tối đa {rewardFor(3)}</span>) : <span className="bclaim">🔒 Vượt qua bài {b.lesson - 1} để mở</span>}
+                  {ok ? (st?.reward === today ? <span className="bclaim done">Đã nhận thưởng hôm nay</span> : <span className="bclaim"><Ico id="pgm" /> tối đa {rewardFor(3)}</span>) : <span className="bclaim">🔒 Vượt qua bài {previous(b.lesson)} để mở</span>}
                 </div>
               </div>
             </div>
@@ -52,7 +57,7 @@ export default function ListenList() {
         })}
       </div>
 
-      {(() => {
+      {!pages["/nghe/final"]?.hidden && (() => {
         const st = L.final;
         const card = (
           <div className={`panel ronova-card ${finalOpen ? "" : "locked"}`}>
@@ -63,7 +68,7 @@ export default function ListenList() {
               <p>{RONOVA.sub}. Ba giai đoạn: Ký Ức (hội thoại ôn tập), Phán Quyết (bài nghe cả 18 bài), Tử Vong (nghe câu đã học).</p>
               <div className="bmeta">
                 <span className="starsrow">{[0, 1, 2].map((i) => <span key={i} className={i < (st?.best || 0) ? "" : "off"}>★</span>)}</span>
-                {finalOpen ? <span className="bclaim"><Ico id="fateI" /> thưởng tối đa 640 Nguyên Thạch/ngày</span> : <span className="bclaim">🔒 Vượt qua cả 18 boss nghe để mở ({nDone}/18)</span>}
+                {finalOpen ? <span className="bclaim"><Ico id="fateI" /> thưởng tối đa 640 Nguyên Thạch/ngày</span> : <span className="bclaim">🔒 Vượt qua các boss nghe để mở ({nDone}/{bosses.length})</span>}
               </div>
             </div>
           </div>

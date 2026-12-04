@@ -2,6 +2,8 @@
 // Kỳ thi chứng chỉ kiểu JLPT dùng chung (B1-1, A2-2…): 3 phần có giờ & điểm sàn riêng
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import QuestionSet from "@/components/QuestionSet";
 import { Ico } from "@/components/Icons";
@@ -15,6 +17,7 @@ export const scaledScore = (correct, total) => (total ? Math.round((correct / to
 //        home, homeLabel, certHref(n), Host, lines:{examIntro,pass,excellent,fail}, hostName, rows:[[jp,desc]], langHint, renderListen(block, submitted) }
 export default function ExamRunner({ cfg, ex }) {
   const { S, update } = useGame();
+  const { pages } = useContent();
   const { sections: SECTIONS, pass: P, reward: RW, Host, lines: LN } = cfg;
   const [phase, setPhase] = useState("intro"); // intro | sec | result
   const [sec, setSec] = useState(0);
@@ -40,7 +43,7 @@ export default function ExamRunner({ cfg, ex }) {
   useEffect(() => () => stopSpeak(), []);
 
   const begin = () => {
-    setPaper(cfg.build(ex)); setAnswers({ lang: {}, read: {}, listen: {} }); setCounts({});
+    setPaper(cfg.build(ex, lessons => lessons.map(l => editedLesson(l,pages[`/${cfg.store}/${l.lesson ?? l.topic}`])))); setAnswers({ lang: {}, read: {}, listen: {} }); setCounts({});
     setSec(0); setLeft(SECTIONS[0].minutes * 60); setPhase("sec"); setResult(null); setReview(false);
     sfx.open(); window.scrollTo({ top: 0 });
   };

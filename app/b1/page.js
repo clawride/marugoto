@@ -2,12 +2,15 @@
 import { AudioSetup } from "@/components/Listen";
 import { B11_AUDIO } from "@/lib/audioLib";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import { ZhongliHero } from "@/components/Zhongli";
 import { B1_TOPICS, EXAMS, MAX } from "@/lib/b1";
 import { TOPIC_EL, ELEM } from "@/lib/data";
 import { sfx } from "@/lib/sfx";
 export default function B1Hub() {
+  const { pages } = useContent();
   const { S } = useGame();
   if (!S) return null;
   const P = S.b1 || {};
@@ -31,7 +34,7 @@ export default function B1Hub() {
           <section key={ex.n} className="b1group">
             <div className="b1topics">
               {ex.topics.map((t) => {
-                const T = B1_TOPICS.find((x) => x.topic === t);
+                const T = editedLesson(B1_TOPICS.find((x) => x.topic === t),pages[`/b1/${t}`]);
                 if (!T) return null;
                 const g = P.g?.[t];
                 const rd = T.reading.filter((_, i) => P.r?.[`${t}-${i}`] != null).length;

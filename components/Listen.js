@@ -108,10 +108,11 @@ export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio"
 // Nút phát: audio gốc nếu có, không thì TTS
 export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, maxPlays = 99 }) {
   // Thư mục audio sách được khôi phục bất đồng bộ sau khi mở trang → chọn nguồn phát lại khi danh sách file đổi (trước đây chốt "giọng máy" ngay lúc mở nên không bao giờ dùng audio sách)
-  const [mode, setMode] = useState(() => (file && lib.hasFile(file) ? "file" : "tts"));
+  const remote = /^https:\/\//i.test(file || "");
+  const [mode, setMode] = useState(() => (remote || file && lib.hasFile(file) ? "file" : "tts"));
   const [prep, setPrep] = useState(false);
   useEffect(() => {
-    const calc = () => setMode(file && lib.hasFile(file) ? "file" : "tts");
+    const calc = () => setMode(remote || file && lib.hasFile(file) ? "file" : "tts");
     calc();
     const off = lib.onAudioChange?.(calc);
     lib.restoreFolder?.(false)?.then?.(calc)?.catch?.(() => {});
@@ -123,7 +124,7 @@ export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, 
   useEffect(() => { if (pre && autoPlay) warmClip(tts); }, [pre]); // eslint-disable-line react-hooks/exhaustive-deps
   const [localPlaying, setPlaying] = useState(false);
   const state = useSyncExternalStore(subscribeBook, bookSnapshot, serverBookSnapshot);
-  const shared = mode === "file" && !!lib.bookTitle && maxPlays === 99;
+  const shared = !remote && mode === "file" && !!lib.bookTitle && maxPlays === 99;
   const active = shared && state.lib === lib && state.track?.key === lib.trackOf(file)?.key;
   const playing = shared ? active && state.status === "playing" : localPlaying;
   const [plays, setPlays] = useState(0);
@@ -139,7 +140,7 @@ export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, 
     setPlaying(true);
     try {
       if (mode === "file") {
-        const u = await lib.audioUrl(file);
+        const u = remote ? file : await lib.audioUrl(file);
         const a = audio.current || (audio.current = new Audio());
         a.src = u; a.currentTime = 0;
         a.onended = () => setPlaying(false);
@@ -179,7 +180,7 @@ export function ListenQ({ item, onScore, onNext, host }) {
       {showScript && <div className="scriptlines">{item.tts.map((l, i) => <p key={i}><b>{l.sp}:</b> <span className="jpt">{l.t}</span></p>)}</div>}
     </div>
   ) : null;
-  const top = <>{host}{player}</>;
+  const top = <>{host}{item.title && <h3>{item.title}</h3>}{item.situation && <p>{item.situation}</p>}{player}</>;
   if (item.type === "catch") {
     return <FillQ q={{ sub: "Nghe và chọn cụm từ còn thiếu", q: item.q, opts: item.optsShuffled, answer: item.opts[item.a], explain: item.explain, after: script }} onScore={onScore} onNext={() => { stopSpeak(); onNext(); }} top={top} />;
   }

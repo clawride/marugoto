@@ -9,7 +9,15 @@ import { SvgDefs } from "@/components/Icons";
 
 const previewShell = '<!doctype html><html lang="vi"><head><meta charset="utf-8"></head><body></body></html>';
 
-function Preview({ mode, draft, mobile, select }) {
+const hints = {
+  page: "Nền nằm phía sau nội dung của trang. Chọn Nền trang và đổi ô Màu nền.",
+  header: "Đây là thanh điều hướng đầu trang. Bấm để đổi màu nền thanh hoặc màu tên website.",
+  heading: "Đây là tiêu đề chính. Bấm rồi chọn màu chữ hoặc kéo thanh Cỡ chữ để xem kết quả.",
+  card: "Thẻ giới thiệu nội dung học. Bấm để chỉnh nền, viền, độ bo góc và màu tiêu đề thẻ.",
+  button: "Nút thao tác đưa người học sang mục khác. Bấm để chỉnh màu nền, màu chữ hoặc độ bo góc.",
+  footer: "Đây là chân trang. Bấm để chỉnh màu nền và màu chữ ở cuối trang."
+};
+function Preview({ mode, draft, mobile, select, explain }) {
   const [doc, setDoc] = useState(null);
   function mountFrame(event) {
     const frameDoc = event.currentTarget.contentDocument;
@@ -26,9 +34,18 @@ function Preview({ mode, draft, mobile, select }) {
       e.preventDefault();
       select(e.target.closest("[data-part]")?.dataset.part || "page");
     };
+    const hint = (e) => explain(e.target.closest?.("[data-part]")?.dataset.part || "page");
+    for (const el of doc.querySelectorAll("[data-part]")) {
+      el.tabIndex = 0;
+      el.title = hints[el.dataset.part];
+    }
+    const keyboard = e => { if (e.key === "Enter" || e.key === " ") pick(e); };
+    doc.addEventListener("keydown", keyboard);
+    doc.addEventListener("pointerover",hint);
+    doc.addEventListener("focusin",hint);
     doc.addEventListener("click", pick);
-    return () => doc.removeEventListener("click", pick);
-  }, [doc, mode, select]);
+    return () => { doc.removeEventListener("click",pick); doc.removeEventListener("keydown",keyboard); doc.removeEventListener("pointerover",hint); doc.removeEventListener("focusin",hint); };
+  }, [doc, mode, select, explain]);
   return (
     <div className="appearance-stage">
       <iframe title="Bản xem trước giao diện" className={mobile ? "narrow" : ""} sandbox="allow-same-origin" srcDoc={previewShell} onLoad={mountFrame} />
@@ -60,6 +77,7 @@ export default function AppearanceEditor({ initial, call }) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial.appearance);
   const [mode, setMode] = useState("plain");
+  const [explained,explain] = useState("page");
   const [groupId, select] = useState("page");
   const [mobile, setMobile] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -121,8 +139,9 @@ export default function AppearanceEditor({ initial, call }) {
           })}
         </div>
         <h3>Xem trước</h3>
-        <p className="hint">Bấm vào một thành phần trong trang mẫu để chỉnh thành phần đó.</p>
-        <Preview mode={mode} draft={draft} mobile={mobile} select={select} />
+        <p className="hint">Rê chuột hoặc dùng phím Tab để đọc hướng dẫn. Bấm vào thành phần để chọn các thuộc tính cần chỉnh ở phía trên.</p>
+        <Preview mode={mode} draft={draft} mobile={mobile} select={select} explain={explain} />
+        <p className="cms-guide" aria-live="polite">{hints[explained]} Bấm Xuất bản khi đã hài lòng.</p>
         <div className="appearance-actions">
           <button className="gbtn tri" disabled={!dirty} onClick={() => sync(true)}><span className="c" />{busy ? "Đang xử lý…" : "Xuất bản"}</button>
           <button className="chip dk" disabled={!dirty} onClick={() => { setDraft(saved.appearance); setMessage(""); }}>Bỏ thay đổi</button>

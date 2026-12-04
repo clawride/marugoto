@@ -1,6 +1,7 @@
 "use client";
 import { Fragment } from "react";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
 import { useGame } from "@/components/Game";
 import { ELEM, starsFor } from "@/lib/data";
 import { BOOKS, topicsOf, topicCount, NB_TOTAL, bookTotal } from "@/lib/notebook";
@@ -10,6 +11,7 @@ import { GROUPS, programsIn, TEYVAT, progressLabel } from "@/lib/programs";
 import { useUITheme } from "@/lib/uiTheme";
 
 export default function Home() {
+  const { pages } = useContent();
   const { S, update } = useGame();
   const plain = useUITheme() === "plain"; // giao diện cơ bản: ẩn các mục game
   const best = S?.best || {};
@@ -74,7 +76,7 @@ export default function Home() {
           <section className="homesec">
             <h2 className="a22th"><span>{g.name}</span> <small>{(plain && g.plainSub) || g.sub}</small></h2>
             <div className={`progrid ${g.id}`}>
-              {programsIn(g.id).filter((p) => !(plain && p.game)).map((p, i) => (
+              {programsIn(g.id).map(p => ({ ...p, ...pages[p.href]?.fields })).filter((p) => !(plain && p.game)).map((p, i) => (
                 <Link key={p.id} href={p.href} className="panel procard" style={{ "--c": p.color }} onClick={() => sfx.page()}>
                   {(g.id === "path" || g.id === "minna") && <span className="prostep" aria-hidden="true">{i + 1}</span>}
                   {!plain && <img src={p.avatar} alt="" />}

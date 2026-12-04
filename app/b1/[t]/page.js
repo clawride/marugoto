@@ -2,10 +2,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import { ZhongliHost, ZL } from "@/components/Zhongli";
 import QuestionSet from "@/components/QuestionSet";
 import { FillQ } from "@/components/Battle";
+import { Player } from "@/components/Listen";
 import ScriptPlayer from "@/components/ScriptPlayer";
 import { b1Topic } from "@/lib/b1";
 import { shuffle, pickRand, starsFor } from "@/lib/data";
@@ -25,7 +28,8 @@ const TABS = [["book", "📖 Học theo sách 中級1"], ["kanji", "漢 Chữ & 
 
 export default function B1Topic() {
   const { t } = useParams();
-  const T = b1Topic(+t);
+  const { pages } = useContent();
+  const T = useMemo(() => editedLesson(b1Topic(+t), pages[`/b1/${t}`]), [pages,t]);
   const { S } = useGame();
   const [tab, setTab] = useState("book");
   useEffect(() => () => stopSpeak(), []);
@@ -242,15 +246,16 @@ function ListeningTab({ T }) {
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const L = T.listening[i];
+  if (!L) return <p>Chưa có bài nghe cho Topic này.</p>;
   return (
     <>
       <ZhongliHost line={ZL.listening} />
-      <div className="chips">{T.listening.map((p, k) => <button key={k} className={`chip dk ${i === k ? "on" : ""}`} onClick={() => { setI(k); setDone(false); stopSpeak(); }}>Bài {k + 1}{S?.b1?.l?.[`${T.topic}-${k}`] != null ? ` · ${S.b1.l[`${T.topic}-${k}`]}%` : ""}</button>)}</div>
+      <div className="chips">{T.listening.map((p, k) => <button key={k} className={`chip dk ${i === k ? "on" : ""}`} onClick={() => { setI(k); setDone(false); stopSpeak(); }}>Bài {k + 1}{S?.b1?.l?.[`${T.topic}-${p.contentId ?? k}`] != null ? ` · ${S.b1.l[`${T.topic}-${p.contentId ?? k}`]}%` : ""}</button>)}</div>
       <div className="parch qwrap" key={i}>
         <h3 className="jpt" style={{ margin: "0 0 4px" }}>{L.title}</h3>
         <p className="lsit">🎬 {L.situation}</p>
-        <ScriptPlayer lines={L.lines} showScript={done} />
-        <QuestionSet questions={L.questions} onSubmit={(c, n) => { setDone(true); update((s) => { s.b1 = s.b1 || {}; s.b1.l = s.b1.l || {}; const k = `${T.topic}-${i}`; s.b1.l[k] = Math.max(s.b1.l[k] || 0, Math.round((c / n) * 100)); }); }} />
+        {L.file ? <Player lib={B11_BOOK_COURSE.audio} file={L.file} tts={L.lines} autoPlay={false} /> : <ScriptPlayer lines={L.lines} showScript={done} />}
+        <QuestionSet questions={L.questions} onSubmit={(c, n) => { setDone(true); update((s) => { s.b1 = s.b1 || {}; s.b1.l = s.b1.l || {}; const k = `${T.topic}-${L.contentId ?? i}`; s.b1.l[k] = Math.max(s.b1.l[k] || 0, Math.round((c / n) * 100)); }); }} />
         {done && <p className="hint">Lời thoại đã hiện phía trên — bấm ▶ để nghe lại và đối chiếu.</p>}
       </div>
     </>

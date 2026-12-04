@@ -61,8 +61,9 @@ export default function ListenRun({ boss, makeQueue, saveKey, reward, host, phas
   }, [idx, queue, correct, total, update, saveKey, reward, setHp]);
 
   if (!S || !queue) return null;
+  if (!queue.length) return <p>Chưa có câu hỏi cho thử thách này. <Link href={backHref}>{backLabel}</Link></p>;
   const cur = queue[idx];
-  const phase = phaseOf?.(idx);
+  const phase = phaseOf?.(idx, cur);
   const hostNode = host(idx, last, cur);
 
   return (

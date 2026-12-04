@@ -7,10 +7,11 @@ import { useParams } from "next/navigation";
 import { useBattle, Arena, FillQ, starsOf } from "@/components/Battle";
 import OrderQ from "@/components/OrderQ";
 import MatomeQ from "@/components/MatomeQ";
+import { useContent } from "@/components/ContentProvider";
 import { useGame } from "@/components/Game";
 import { Ico } from "@/components/Icons";
 import { CHARS, charIcon, charSplash } from "@/lib/genshin";
-import { matomeOf, matomeBook, matomePrev, bossIcon, todayKey, matomeReward } from "@/lib/bosses";
+import { MATOME, matomeOf, matomeBook, matomePrev, bossIcon, todayKey, matomeReward } from "@/lib/bosses";
 import { shuffle, pickRand } from "@/lib/data";
 import { sfx } from "@/lib/sfx";
 
@@ -29,6 +30,7 @@ function buildQueue(D) {
 }
 
 export default function MatomeBattle() {
+  const { pages } = useContent();
   const { id } = useParams();
   const M = matomeOf(id), BK = M && matomeBook(M.book);
   const { S, update } = useGame();
@@ -66,7 +68,7 @@ export default function MatomeBattle() {
   if (!M) return <p style={{ marginTop: 40 }}>Không tìm thấy boss. <Link href="/boss">Quay lại</Link></p>;
   if (err) return <p style={{ marginTop: 40 }}>Chưa tải được đề của boss này. <Link href="/boss">Quay lại</Link></p>;
   if (!S || !queue) return null;
-  const prev = matomePrev(M);
+  const prev = matomePrev(M, MATOME.filter(b => !pages[`/boss/m/${b.id}`]?.hidden));
   if (prev && !S.matome?.[prev.id]?.cleared) return <p style={{ marginTop: 40 }}>Boss này chưa mở. Hãy hạ boss <b>{prev.name}</b> trước. <Link href="/boss" style={{ color: "var(--gold2)" }}>Danh sách boss</Link></p>;
 
   const cur = queue[idx];

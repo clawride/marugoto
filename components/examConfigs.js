@@ -12,7 +12,7 @@ import { NaviaHost, NA } from "@/components/Navia";
 import { AmberHost, AMB } from "@/components/Amber";
 import ScriptPlayer from "@/components/ScriptPlayer";
 import { Player, AudioSetup } from "@/components/Listen";
-import { B12_AUDIO, A22_AUDIO, AB1_AUDIO, A1_AUDIO, A21_AUDIO, A21R_AUDIO, A21C_AUDIO, NO_AUDIO } from "@/lib/audioLib";
+import { B11_AUDIO, B12_AUDIO, A22_AUDIO, AB1_AUDIO, A1_AUDIO, A21_AUDIO, A21R_AUDIO, A21C_AUDIO, NO_AUDIO } from "@/lib/audioLib";
 import { SECTIONS, buildExam, PASS_TOTAL, PASS_SECTION, EXCELLENT, MAX, REWARD_PASS, REWARD_EXCELLENT, certId } from "@/lib/b1";
 import { EXAM_SECTIONS } from "@/lib/course";
 import { A22 } from "@/lib/a22";
@@ -37,7 +37,7 @@ export const B1_EXAM = {
   Host: ZhongliHost, lines: ZL, hostName: "Zhongli",
   rows: [["言語知識", "12 câu từ vựng + 13 câu ngữ pháp"], ["読解", "3 bài đọc dài · 15 câu"], ["聴解", "5 bài nghe · 15 câu · mỗi bài nghe tối đa 2 lần"]],
   langHint: "Câu 1–12: chọn nghĩa đúng của từ. Câu 13–25: chọn đáp án đúng điền vào （　）.",
-  renderListen: (b, submitted) => <ScriptPlayer lines={b.lines} maxPlays={submitted ? 99 : 2} showScript={submitted} />,
+  renderListen: (b, submitted) => b.file ? <Player file={b.file} tts={b.lines} lib={B11_AUDIO} autoPlay={false} maxPlays={submitted ? 99 : 2} /> : <ScriptPlayer lines={b.lines} maxPlays={submitted ? 99 : 2} showScript={submitted} />,
   cert: { course: "Marugoto 中級1 (B1-1)", signer: "Zhongli", signerTitle: "Giám khảo · Nham Vương Đế Quân", seal: ["往生堂", "鍾離"], emblem: "geo", filePrefix: "chung-chi-B1-1" },
 };
 

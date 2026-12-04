@@ -2,6 +2,8 @@
 // Trang một bài của khóa học: 7 phần (từ vựng, nghe, kanji, đọc, ngữ pháp, điền từ, sắp xếp câu)
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useContent } from "@/components/ContentProvider";
+import { editedLesson } from "@/lib/content";
 import { useGame } from "@/components/Game";
 import CourseRun from "@/components/course/CourseRun";
 import QuestionSet from "@/components/QuestionSet";
@@ -247,7 +249,7 @@ function StudyView({ L, onPractice }) {
         <h2>💬 会話 <small>Hội thoại · bấm 🔊 để nghe</small></h2>
         {L.listening.map((it, i) => (
           <div key={i} className="stdlg" id={`${prefix}-dialogue-${i}`} data-study-anchor>
-            <div className="stdh"><b>{it.title}</b><button className="chip sm" onClick={() => speakLines(it.tts, { rate: 0.85 })}>▶ Nghe cả hội thoại</button></div>
+            <div className="stdh"><b>{it.title}</b>{/^https:\/\//i.test(it.file || "") ? <audio controls preload="none" src={it.file} /> : <button className="chip sm" onClick={() => speakLines(it.tts, { rate: 0.85 })}>▶ Nghe cả hội thoại</button>}</div>
             <p className="lsit">🎬 {it.situation}</p>
             <div className="stlines">
               {it.tts.map((l, k) => (
@@ -288,7 +290,8 @@ const VIEW = { vocab: VocabView, kanji: KanjiView, grammar: GrammarView, listen:
 
 export default function LessonView({ course, lesson }) {
   const { C, store, base, title, unit, Host, lines } = course;
-  const L = C.lessonOf(lesson);
+  const { pages } = useContent();
+  const L = useMemo(() => editedLesson(C.lessonOf(lesson), pages[`${base}/${lesson}`]), [C, base, lesson, pages]);
   const { S } = useGame();
   // khóa có sách (A1 かつどう): thẻ đầu tiên "📖 Học theo sách", mở sẵn khi vào bài
   const books = course.books || (course.book ? [{ key: "book", ico: "📖", ...course.book }] : []);

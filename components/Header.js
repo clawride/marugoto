@@ -11,6 +11,7 @@ import Avatar from "@/components/Avatar";
 import { ProfileDialog } from "@/components/Profile";
 import { BackupItems } from "@/components/Backup";
 import { GROUPS, programsIn, TEYVAT, progressLabel } from "@/lib/programs";
+import { useContent } from "@/components/ContentProvider";
 import { useAdmin, useSite } from "@/lib/useSite";
 import { usePwaInstall } from "@/components/PwaRegister";
 
@@ -51,6 +52,7 @@ export default function Header() {
   }, [open]);
 
   const ui = useUITheme();
+  const { pages } = useContent();
   const item = (p) => (
     <Link key={p.id} href={p.href} className={`mnitem ${isOn(p.href) ? "on" : ""}`} style={{ "--c": p.color || "211,188,142" }} onClick={() => { sfx.page(); setOpen(false); }}>
       <span className="mnico" aria-hidden="true">{p.ico}</span>
@@ -98,7 +100,7 @@ export default function Header() {
             {GROUPS.map((g) => (
               <section key={g.id} className="mngroup">
                 <h3>{g.name} <small>{(ui === "plain" && g.plainSub) || g.sub}</small></h3>
-                <div className="mnlist">{programsIn(g.id).filter((p) => !(ui === "plain" && p.game)).map(item)}</div>
+                <div className="mnlist">{programsIn(g.id).map(p => ({ ...p, ...pages[p.href]?.fields })).filter((p) => !(ui === "plain" && p.game)).map(item)}</div>
               </section>
             ))}
             <section className="mngroup teyvat">
