@@ -1,5 +1,6 @@
 "use client";
 // Một bài Chữ Hán (~10 chữ): 📜 Học chữ · ✍️ Tập viết · 🧠 Ghi nhớ · 📖 Tập đọc · ✏️ Đặt câu · 🔮 Đoán chữ
+import { recordRankRun } from "@/lib/rankActivity";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useGame } from "@/components/Game";
@@ -32,6 +33,7 @@ export function useKanjiSave() {
       const r = s.kanji.p[key] || { pct: 0, stars: 0, total: 0 };
       if (stars > r.stars) { reward = (stars - r.stars) * STAR_REWARD; s.primo += reward; r.stars = stars; }
       if (pct > r.pct || (pct === r.pct && total > r.total)) { r.pct = pct; r.total = total; }
+      recordRankRun(r, s.kanji.p[key]);
       s.kanji.p[key] = r;
     });
     return { pct, stars, reward };

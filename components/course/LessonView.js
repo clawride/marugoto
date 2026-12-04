@@ -1,5 +1,6 @@
 "use client";
 // Trang một bài của khóa học: 7 phần (từ vựng, nghe, kanji, đọc, ngữ pháp, điền từ, sắp xếp câu)
+import { recordRankRun } from "@/lib/rankActivity";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useContent } from "@/components/ContentProvider";
@@ -35,6 +36,7 @@ function useSavePart(store, lesson) {
       const r = s[store].p[id] || { pct: 0, stars: 0, total: 0 };
       if (stars > r.stars) { reward = (stars - r.stars) * STAR_REWARD; s.primo += reward; r.stars = stars; }
       if (pct > r.pct || (pct === r.pct && total > r.total)) { r.pct = pct; r.total = total; }
+      recordRankRun(r, s[store].p[id]);
       s[store].p[id] = r;
     });
     return { pct, stars, reward, correct, total };

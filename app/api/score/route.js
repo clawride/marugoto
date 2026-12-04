@@ -1,3 +1,4 @@
+import { validActivity } from "@/lib/rankActivity";
 import { store, auth } from "@/lib/store";
 import { ALL_BOARDS, encode } from "@/lib/boards";
 
@@ -17,6 +18,26 @@ export async function POST(req) {
   const ov = Number(body.overall);
   if (ov >= 0 && ov <= 10_000_000) scores.push({ board: "overall", score: Math.round(ov) });
   await store.submitScores(body.id, scores);
+  if (ov >= 0 && ov <= 10_000_000 && validActivity(body.activity, ov)) {
+    const runsByBoard = {};
+    for (const [board,detail] of Object.entries(body.runsByBoard || {})) {
+      if (ALL_BOARDS.has(board) && detail && Number.isSafeInteger(detail.runs) && detail.runs >= 0 && typeof detail.minimum === "boolean") {
+        runsByBoard[board] = {runs:detail.runs,minimum:detail.minimum};
+      }
+    }
+    const key = "rank-stats:" + body.id;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const prev = await store.getKV(key);
+      if (prev?.score > ov) {
+        const official = (await store.rankScores(body.id)).find(r => r.board === "overall");
+        if (Number(official?.score) !== ov) break;
+      }
+      const runs = body.activity.reduce((n,r) => n+r.runs,0);
+      if (prev?.score === ov && prev.runs > runs) break;
+      if (await store.replaceKV(key,{ rows:body.activity, runsByBoard, score:ov, runs, rev:crypto.randomUUID() },prev)) break;
+      if (attempt === 3) return Response.json({error:"Vui lòng đồng bộ lại."},{status:409});
+    }
+  }
   let n = scores.length;
   if (Array.isArray(body.certs)) {
     const certs = body.certs.filter((x) => /^(?:[1-3]|[ACDE][12]|F[1-3])\*?$/.test(String(x))).slice(0, 14).join(",");

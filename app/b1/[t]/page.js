@@ -1,4 +1,5 @@
 "use client";
+import { recordRankRun } from "@/lib/rankActivity";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -99,6 +100,7 @@ function KanjiTab({ T }) {
       const r = s.b1.p[key] || { pct: 0, stars: 0, total: 0 };
       if (stars > r.stars) { reward = (stars - r.stars) * STAR_REWARD; s.primo += reward; r.stars = stars; }
       if (pct > r.pct || (pct === r.pct && n > r.total)) { r.pct = pct; r.total = n; }
+      recordRankRun(r, s.b1.p[key]);
       s.b1.p[key] = r;
     });
     setRes({ c, n, pct, stars, reward }); setRun(null); window.scrollTo({ top: 0, behavior: "smooth" });

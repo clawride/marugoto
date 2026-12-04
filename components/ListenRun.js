@@ -1,4 +1,5 @@
 "use client";
+import { recordRankRun } from "@/lib/rankActivity";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useGame } from "@/components/Game";
@@ -50,6 +51,7 @@ export default function ListenRun({ boss, makeQueue, saveKey, reward, host, phas
         b.cleared = true; b.best = Math.max(b.best, stars);
         if (b.reward !== today) { got = reward(stars); s.primo += got; b.reward = today; }
       }
+      recordRankRun(b, s.listen[saveKey]);
       s.listen[saveKey] = b;
       s.listenPct = s.listenPct || {};
       const lp = s.listenPct[saveKey];

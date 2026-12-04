@@ -1,4 +1,5 @@
 "use client";
+import { recordRankRun } from "@/lib/rankActivity";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -108,6 +109,7 @@ function Quiz() {
         s.primo += bonus;
         const k = `t${t}_${key}`, prev = s.best[k];
         if (!prev || pct > prev.pct || (pct === prev.pct && total > prev.t)) { s.best[k] = { c, t: total, pct }; newBest = true; }
+        recordRankRun(s.best[k], prev);
       });
     }
     setDone({ total, c, pct, bonus, newBest, earned: stat.earned + bonus, wrong: stat.wrong });

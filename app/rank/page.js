@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import PlayerDetail, { examBoard } from "./PlayerDetail";
 import Portal from "@/components/Portal";
 import { useGame } from "@/components/Game";
 import { ProfileDialog } from "@/components/Profile";
@@ -32,29 +33,30 @@ function useCountUp(target, ms = 900) {
 }
 function Score({ board, score }) {
   const overall = board === "overall";
-  const exam = /^(ex|x22|xb1|x01|x21|x12|jl):/.test(board);
+  const exam = examBoard(board);
   const d = overall ? null : decode(score);
   const n = useCountUp(overall ? score : d.pct);
   if (overall) return <><b>{n.toLocaleString("vi-VN")}</b><small>điểm</small></>;
   return exam ? <><b>{d.total}/180</b><small>{n}%</small></> : <><b>{n}%</b><small>{d.total} câu</small></>;
 }
 
-function Podium({ rows, board, me }) {
+function Podium({ rows, board, me, select }) {
   return <div className="hall-podium" aria-label="Ba hạng dẫn đầu">
     {rows.map((r, i) => <article key={r.id} className={`hall-champion place-${i + 1}`} aria-label={`Hạng ${i + 1}, ${r.name}`}>
-      <div className="hall-medal" aria-hidden="true">{ROMAN[i + 1]}</div>
+      <div className="hall-award" aria-hidden="true">{i===0 ? <span className="hall-crown">👑</span> : <span className="hall-ribbon"/>}</div>
       <div className="hall-portrait"><Avatar avatar={r.avatar} name={r.name} size={72} /></div>
-      <h2>{r.name}{r.id === me && <em>Bạn</em>}</h2>
+      <div className="hall-medallion" aria-hidden="true">{ROMAN[i+1]}</div>
+      <h2><button className="hall-name" aria-haspopup="dialog" onClick={()=>select(r)}>{r.name}</button>{r.id === me && <em>Bạn</em>}</h2>
       <span className="hall-score"><Score board={board} score={r.score} /></span>
       <Certs c={r.certs} />
     </article>)}
   </div>;
 }
 
-function Runner({ r, board, me }) {
+function Runner({ r, board, me, select }) {
   return <div className={`hall-row ${r.id === me ? "mine" : ""}`}>
     <span className="hall-position">#{r.rank}</span><Avatar avatar={r.avatar} name={r.name} size={34} />
-    <div className="hall-person"><b>{r.name}{r.id === me && <em>Bạn</em>}</b><Certs c={r.certs} /></div>
+    <div className="hall-person"><b><button className="hall-name" aria-haspopup="dialog" onClick={()=>select(r)}>{r.name}</button>{r.id === me && <em>Bạn</em>}</b><Certs c={r.certs} /></div>
     <span className="hall-score"><Score board={board} score={r.score} /></span>
   </div>;
 }
@@ -101,6 +103,7 @@ export default function RankPage() {
   const [group, setGroup] = useState("overall");
   const [board, setBoard] = useState("overall");
   const [data, setData] = useState(null);
+  const [player, selectPlayer] = useState(null);
   const [edit, setEdit] = useState(false);
   const [filter, setFilter] = useState(false);
 
@@ -128,8 +131,8 @@ export default function RankPage() {
   return (
     <div className="rk">
       <div className="hall-hero">
-        <div className="hall-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#emb" /></svg></div>
-        <h1>Bảng xếp hạng Teyvat</h1>
+        <div className="hall-title"><small>Danh vọng Teyvat</small><h1>Bảng xếp hạng</h1><p>Chọn tên người chơi để xem thành tích và nguồn điểm.</p></div>
+        <div className="hall-seal" aria-hidden="true"><span>♛</span></div>
         <div className="hall-ornament" aria-hidden="true">✦</div>
       </div>
 
@@ -145,7 +148,7 @@ export default function RankPage() {
       {S.profile && (
         <div className="panel rk-me">
           <Avatar avatar={S.profile.avatar} name={S.profile.name} size={48} className="myav" />
-          <div className="rk-mi"><b>{S.profile.name}</b><span>{mine ? <>Hạng <strong>#{mine.rank}</strong>{data?.count ? ` / ${data.count}` : ""} ở bảng này</> : "Chưa có điểm ở bảng này — vào học thôi!"}</span></div>
+          <div className="rk-mi"><b>{mine ? <button className="hall-name" aria-haspopup="dialog" onClick={()=>selectPlayer(mine)}>{S.profile.name}</button> : S.profile.name}</b><span>{mine ? <>Hạng <strong>#{mine.rank}</strong>{data?.count ? ` / ${data.count}` : ""} ở bảng này</> : "Chưa có điểm ở bảng này — vào học thôi!"}</span></div>
           <button className="gbtn sm" onClick={() => { setEdit(true); sfx.open?.(); }}><span className="c" />Sửa hồ sơ</button>
         </div>
       )}
@@ -158,25 +161,26 @@ export default function RankPage() {
         {rows.length > 0 && (
           <>
             {mine?.rank === 1 && <div className="rk-king">✦ Bạn đang dẫn đầu bảng xếp hạng này.</div>}
-            <Podium key={board} rows={podium} board={board} me={me} />
+            <Podium select={selectPlayer} key={board} rows={podium} board={board} me={me} />
             {rest.length > 0 && (
               <div className="panel rk-list">
                 <div className="rk-listhead"><span>Xếp hạng tiếp theo</span><small>Thành tích</small></div>
-                {rest.map((r) => <Runner key={r.id} r={r} board={board} me={me} />)}
+                {rest.map((r) => <Runner select={selectPlayer} key={r.id} r={r} board={board} me={me} />)}
               </div>
             )}
             {mine && !inTop && (
               <div className="panel rk-list rk-outside">
                 <div className="rk-gap">⋯ còn {Math.max(0, mine.rank - 1 - rows.length)} người nữa ⋯</div>
-                <Runner r={mine} board={board} me={me} />
+                <Runner select={selectPlayer} r={mine} board={board} me={me} />
               </div>
             )}
           </>
         )}
       </div>
 
-      <p className="hint rk-note">Điểm Mạo Hiểm = 100 × tổng số sao (từ vựng, boss, bài nghe; Ronova ×3; mỗi phần của bài A2-2 và boss A2-2 tối đa 3 sao; mỗi chứng chỉ B1-1/A2-2 = 5 sao, Xuất sắc = 10 sao) + số câu trả lời đúng. Mỗi thử thách xếp theo tỉ lệ đúng, bằng nhau thì ai làm nhiều câu hơn xếp trên.</p>
+      <p className="hint rk-note">Mỗi sao đóng góp 100 Điểm Mạo Hiểm. Mỗi câu đúng thêm 1 điểm, tối đa 99.999 điểm từ câu đúng. Bảng thử thách xếp theo tỷ lệ đúng, sau đó xét số câu hoặc điểm thi.</p>
 
+      {player && <PlayerDetail key={player.id} player={player} board={board} onClose={()=>selectPlayer(null)} />}
       {filter && <FilterSheet group={group} board={board} onClose={() => setFilter(false)} onPick={(g, b) => { if (g) setGroup(g); setBoard(b); setFilter(false); sfx.click(); }} />}
       {edit && <ProfileDialog mode={S.profile ? "edit" : "gate"} onClose={() => setEdit(false)} />}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { recordRankRun } from "@/lib/rankActivity";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useBattle, Arena, NextBtn, Blank, BLANK_RE, MCQ, FillQ, starsOf } from "@/components/Battle";
 import Link from "next/link";
@@ -80,6 +81,7 @@ export default function BossBattle() {
         b.best = Math.max(b.best, stars);
         if (b.reward !== today) { reward = rewardFor(stars); s.primo += reward; b.reward = today; }
       }
+      recordRankRun(b, s.boss[key]);
       s.boss[key] = b;
       s.bossPct = s.bossPct || {};
       const bp = s.bossPct[key];

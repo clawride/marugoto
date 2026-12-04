@@ -1,5 +1,6 @@
 "use client";
 // Một bài bảng chữ cái: ✍️ Viết (xem nét → tô → tự viết) · 📖 Đọc & học thuộc · 📏 Quy tắc
+import { recordRankRun } from "@/lib/rankActivity";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useGame } from "@/components/Game";
@@ -29,6 +30,7 @@ export function useKanaSave() {
       const r = s.kana.p[key] || { pct: 0, stars: 0, total: 0 };
       if (stars > r.stars) { reward = (stars - r.stars) * STAR_REWARD; s.primo += reward; r.stars = stars; }
       if (pct > r.pct || (pct === r.pct && total > r.total)) { r.pct = pct; r.total = total; }
+      recordRankRun(r, s.kana.p[key]);
       s.kana.p[key] = r;
     });
     return { pct, stars, reward };

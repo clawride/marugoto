@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useGame } from "@/components/Game";
 import Portal from "@/components/Portal";
 import { CHARS, charIcon, ASSET } from "@/lib/genshin";
-import { entriesOf, overallOf, certsOf } from "@/lib/boards";
+import { rankActivity, activityTotal } from "@/lib/rankActivity";
+import { entriesOf, certsOf, boardRunsOf } from "@/lib/boards";
 import { sfx } from "@/lib/sfx";
 import Avatar from "@/components/Avatar";
 import { ICON_AVATARS, DEFAULT_ICON } from "@/lib/avatars";
@@ -377,14 +378,16 @@ export function ProfileGate() {
   useEffect(() => {
     if (OFFLINE || !S?.profile?.id || !S.profile.token || busy.current) return;
     const p = S.profile;
-    const entries = entriesOf(S), overall = overallOf(S), certs = certsOf(S);
-    const sig = JSON.stringify([entries, overall, p.id, certs]);
+    const activity = rankActivity(S), overall = activityTotal(activity);
+    const entries = entriesOf(S), certs = certsOf(S);
+    const runsByBoard = boardRunsOf(S, entries.map(e=>e.board));
+    const sig = JSON.stringify([entries, activity, runsByBoard, p.id, certs]);
     if (sig === S.syncSig) return;
     const t = setTimeout(async () => {
       busy.current = true;
       try {
-        const r = await fetch("/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id, token: p.token, entries, overall, certs }) });
-        if (r.ok) update((s) => { s.syncSig = JSON.stringify([entries, overall, p.id, certs]); });
+        const r = await fetch("/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id, token: p.token, entries, overall, certs, activity, runsByBoard }) });
+        if (r.ok) update((s) => { s.syncSig = sig; });
       } catch {} finally { busy.current = false; }
     }, 1500);
     return () => clearTimeout(t);

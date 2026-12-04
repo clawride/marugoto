@@ -1,5 +1,6 @@
 "use client";
 // Boss Topic của khóa học: trộn cả 7 phần, thưởng mỗi ngày khi hạ gục
+import { recordRankRun } from "@/lib/rankActivity";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useContent } from "@/components/ContentProvider";
@@ -48,6 +49,7 @@ export default function BossView({ course, topic }) {
         if (b.reward !== today) { reward = rewardFor(stars); s.primo += reward; b.reward = today; }
       }
       if (pct > (b.pct || 0) || (pct === b.pct && total > (b.total || 0))) { b.pct = pct; b.total = total; }
+      recordRankRun(b, s[store].boss[topic]);
       s[store].boss[topic] = b;
     });
     if (win) { setHp(0); sfx.win(); }
