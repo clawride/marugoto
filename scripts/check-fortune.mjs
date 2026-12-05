@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { lunarDate, localDay, skyAt, soundSpeed } from "../lib/fortune/sky.js";
 import { natal, reading } from "../lib/fortune/reading.js";
+import { dailyAdvice } from "../lib/fortune/dailyAdvice.js";
 import { distanceKm, wheelLabels, wheelReading } from "../lib/fortune/wheel.js";
 import { lifePeriods, housesForPeriod, palaceReadings, yearReading, recordEvent } from "../lib/fortune/retrospective.js";
 
@@ -77,4 +78,41 @@ for(const [label,birth,date] of [
   assert.equal(wheelLabels[outcome.index],label);
   assert.deepEqual(wheelReading(r,date),outcome);
 }
-console.log("Calendar, sky, 12 palaces, life periods, all seven wheel outcomes and location distances passed.");
+const viewingDay = "2026-12-06";
+const lan = reading(person, viewingDay, location);
+const minh = reading({name:"Minh",birth:"2000-03-21",time:"06:00"}, viewingDay, location);
+assert.equal(lan.type, minh.type);
+assert.equal(wheelReading(lan, viewingDay).label, wheelReading(minh, viewingDay).label);
+const lanAdvice = dailyAdvice(lan, viewingDay), minhAdvice = dailyAdvice(minh, viewingDay);
+for (const part of ["action", "method", "checkpoint"]) {
+  for (let lang=0; lang<3; lang++) assert.notEqual(lanAdvice[part][lang], minhAdvice[part][lang]);
+}
+assert.notDeepEqual(lanAdvice.topics["Quan Lộc"].example, minhAdvice.topics["Quan Lộc"].example);
+assert.deepEqual(lanAdvice, dailyAdvice(reading(person, viewingDay, location), viewingDay));
+const nextDay = "2026-12-07";
+assert.notDeepEqual(lanAdvice.action, dailyAdvice(reading(person, nextDay, location), nextDay).action);
+
+// Exercise every house, including houses reading the star across the chart.
+const housesSeen = new Set();
+let sawBorrowedStar = false;
+for (let hour=0; hour<24; hour+=2) {
+  const profile = {...person, time:String(hour).padStart(2,"0")+":00"};
+  for (let d=1; d<=12; d++) {
+    const date = "2026-12-"+String(d).padStart(2,"0");
+    const sample = reading(profile,date,location), advice = dailyAdvice(sample,date);
+    housesSeen.add(advice.house.palace);
+    for (const item of [advice, ...Object.values(advice.topics)]) {
+      const i = sample.chart.chart.indexOf(item.house);
+      const source = sample.chart.chart[(i+(item.borrowed?6:0))%12];
+      assert.ok(source.stars.includes(item.star));
+      sawBorrowedStar ||= item.borrowed;
+    }
+    for (const line of [advice.action, advice.method, advice.checkpoint, ...Object.values(advice.topics).map(t=>t.example)]) {
+      assert.equal(line.length, 3);
+      assert.ok(line.every(s=>s.trim().length>0));
+    }
+  }
+}
+assert.equal(housesSeen.size,12);
+assert.ok(sawBorrowedStar);
+console.log("Calendar, sky, 12 palaces, life periods, wheel outcomes, location distances and personal daily advice passed.");

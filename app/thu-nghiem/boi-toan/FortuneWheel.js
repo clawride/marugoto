@@ -6,22 +6,13 @@ import {wheelLabels,distanceKm} from "@/lib/fortune/wheel";
 
 const stems=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
 const elements=["Mộc","Hỏa","Thổ","Kim","Thủy"];
-const lesson=[
-  ["いつも通り、一歩ずつ進みましょう。","Itsumo dōri, ippo zutsu susumimashō."],
-  ["小さなことから始めましょう。","Chiisana koto kara hajimemashō."],
-  ["準備したことを試してみましょう。","Junbi shita koto o tameshite mimashō."],
-  ["急がず、もう一度確かめましょう。","Isogazu, mō ichido tashikamemashō."],
-  ["十年を一つの区切りとして考えます。","Jūnen o hitotsu no kugiri to shite kangaemasu."],
-  ["難しいときは、助けを求めましょう。","Muzukashii toki wa, tasuke o motomemashō."],
-  ["得意なことを生かしましょう。","Tokui na koto o ikashimashō."],
-];
 function ring(names,radius,size) {
   return names.map((name,i)=>{
     const a=i/names.length*Math.PI*2;
     return <text key={name} x={180+radius*Math.sin(a)} y={180-radius*Math.cos(a)} fontSize={size} textAnchor="middle" dominantBaseline="central">{name}</text>;
   });
 }
-export function FortuneWheel({outcome,chart}) {
+export function FortuneWheel({outcome,chart,advice}) {
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,7 +32,11 @@ export function FortuneWheel({outcome,chart}) {
         <path d="M174 62 L180 43 L186 62 Z" fill="#ffcf74"/>
       </g>
     </svg></div><div className="ft-wheel-caption"><small>La bàn âm dương · {chart.yearLabel} · hành {chart.element}</small>
-      <div aria-live="polite" aria-atomic="true">{ready?<><h2>{outcome.label}</h2><p>{outcome.reason}</p><p><b>Hiểu đơn giản.</b> {outcome.action}</p><div className="ft-ja"><span lang="ja">{lesson[outcome.index][0]}</span><small lang="ja-Latn">{lesson[outcome.index][1]}</small></div></>:<h2>La bàn đang quay…</h2>}</div>
+      <div aria-live="polite" aria-atomic="true">{ready?<><h2>{outcome.label}</h2><p>{outcome.reason}</p>
+        <h3>Lời khuyên hôm nay</h3><p>{advice.action[0]}</p><p>{advice.method[0]}</p>
+        <div className="ft-ja"><span lang="ja">{advice.action[1]} {advice.method[1]}</span><small lang="ja-Latn">{advice.action[2]} {advice.method[2]}</small></div>
+        <small>Cung {advice.house.palace} ở {advice.house.branch} · {advice.borrowed?"Mượn sao "+advice.star+" từ cung đối diện":"Sao "+advice.star}</small>
+      </>:<h2>La bàn đang quay…</h2>}</div>
       <details><summary>Các ô trên la bàn nghĩa là gì?</summary><p><b>Bình</b> là đều đặn. <b>Cát</b> là thuận lợi. <b>Đại cát</b> là có hai dấu hiệu cùng thuận. <b>Hạn</b> nhắc mình chậm lại.</p><p><b>Đại hạn</b> là tên một chặng mười năm của lá số. <b>Đắc địa</b> là sao ở vị trí dễ phát huy. <b>Hãm địa</b> là vị trí khó phát huy. Một ô trên vòng quay không quyết định chuyện gì sẽ xảy ra.</p></details>
       <details><summary>Lá số của mình đọc ra sao?</summary><p>Hãy tưởng tượng lá số là một tờ giấy có 12 ô. Mỗi ô kể về một phần cuộc sống, như gia đình, bạn bè hay việc học. Ô nói về bản thân bạn gọi là <b>Mệnh</b>. Trên lá số này, ô Mệnh nằm ở <b>{branches[chart.life]}</b>.</p>
       <p>Năm sinh của bạn có tên <b>{chart.yearLabel}</b>. Chữ đầu là “can”, chữ sau là “chi”. Hành <b>{chart.element}</b> là một trong năm hình ảnh dùng để kể chuyện: cây, lửa, đất, kim loại và nước.</p></details></div></section>;

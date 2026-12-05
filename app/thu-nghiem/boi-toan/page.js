@@ -4,10 +4,11 @@ import {useEffect,useRef,useState} from "react";
 import {FortuneWheel,SimpleSky} from "./FortuneWheel";
 import useLivePlace from "./useLivePlace";
 import {wheelReading} from "@/lib/fortune/wheel";
+import {dailyAdvice} from "@/lib/fortune/dailyAdvice";
 import BirthForm from "./BirthForm";
 import LifeReading from "./LifeReading";
 import {Observation,useWeather} from "./Observation";
-import {civilDay,localDay,mod,skyAt,soundSpeed} from "@/lib/fortune/sky";
+import {localDay,skyAt,soundSpeed} from "@/lib/fortune/sky";
 import {branches,reading} from "@/lib/fortune/reading";
 import {lifeLines,topics,verdicts,vocabulary} from "@/lib/fortune/language";
 import "./fortune.css";
@@ -38,28 +39,31 @@ function Result({person,live}) {
   const place=(tracked && live.fix)||person.place;
   const [weather,retry]=useWeather(place);
   const zone=(tracked && weather.zone)||place.zone;
-  const day=localDay(now,zone),r=reading(person,day,place),v=verdicts[r.type];
+  const day=localDay(now,zone),r=reading(person,day,place),advice=dailyAdvice(r,day);
   const outcome=wheelReading(r,day);
   const sky=skyAt(now,place.lat,place.lon);
-  const env=environment(weather,sky),life=lifeLines[r.chart.element],branchDay=mod(civilDay(day)+49,12);
-  const notices=[env,[r.type==="hung"?2:3,v[1],v[2],v[3]]].sort((a,b)=>a[0]-b[0]);
+  const [priority,...observation]=environment(weather,sky),life=lifeLines[r.chart.element];
+  const notices=[
+    [priority,"Điều kiện tại nơi xem",...observation],
+    [r.type==="hung"?2:3,"Lưu ý cho "+person.name,...advice.checkpoint],
+  ].sort((a,b)=>a[0]-b[0]);
   const speed=soundSpeed(weather.current?.temperature_2m);
   const quiet=speed!==null && (sky.sun.alt<0 || weather.current.cloud_cover>=75);
   return <div className="ft-result" data-no-text-edit>
-    <FortuneWheel key={day+"-"+outcome.index} outcome={outcome} chart={r.chart}/>
+    <FortuneWheel key={day+"-"+outcome.index} outcome={outcome} chart={r.chart} advice={advice}/>
     <SimpleSky person={person} place={place} sky={sky} weather={weather} now={now} live={live.enabled}/>
     <section className={"ft-verdict ft-"+r.type}><div><small>Quẻ ngày {day.split("-").reverse().join("/")} · {place.label}</small><h2>{r.hex}</h2>
-    <p>{person.name} · {r.age} tuổi · {r.chart.polarity} {r.chart.element}</p><p>{v[1]}</p><Japanese text={v[2]} rom={v[3]}/></div>
+    <p>{person.name} · {r.age} tuổi · {r.chart.polarity} {r.chart.element} · {verdicts[r.type][0]}</p>
+    <p>Ngày xem là {r.todayLabel}. Trên lá số của {person.name}, chi {advice.house.branch} nằm ở cung <b>{advice.house.palace}</b>. Đó là chủ đề cho lời khuyên hôm nay.</p></div>
     <figure className="ft-hex" aria-label={`Sáu hào của quẻ ${r.hex}`}>{r.lines.map((solid,i)=><i key={i} className={solid?"solid":"broken"}/>)}<figcaption>{r.upper} trên · {r.lower} dưới</figcaption></figure></section>
     <div className="ft-pair"><NatalChart chart={r.chart}/><Observation place={place} ms={now} zone={zone} sky={sky} weather={weather} retry={retry}/></div>
-    <section><h2>Điều cần lưu ý hôm nay</h2><ol className="ft-notices">{notices.map(([p,line,jp,rom])=><li key={line}><b>Ưu tiên {p}</b><div>{line}<Japanese text={jp} rom={rom}/></div></li>)}</ol>
+    <section><h2>Điều cần lưu ý hôm nay</h2><ol className="ft-notices">{notices.map(([p,title,line,jp,rom])=><li key={title}><b>Ưu tiên {p}</b><div><strong>{title}</strong><p>{line}</p><Japanese text={jp} rom={rom}/></div></li>)}</ol>
     <p className="ft-key">Mức 1 cần xem trước khi lên lịch, mức 2 cần cân nhắc, mức 3 là gợi ý. Cát chỉ nét thuận, hung chỉ điểm cần thận trọng, bình chỉ thế cân bằng.</p></section>
     <section><h2>Tình duyên, sự nghiệp và gia đình hôm nay</h2><div className="ft-topics">{topics.map(t=>{
-      const i=r.chart.chart.findIndex(c=>c.palace===t.palace),delta=mod(branchDay-i,12);
-      const tone=delta===6?"hung":[0,4,8].includes(delta)?"cat":r.type;
-      const [vi,jp,rom]=t.lines[tone];
-      return <article key={t.palace}><small>{t.jp} · {t.rom}</small><h3>{t.title}</h3><b>{verdicts[tone][0]} · {branches[i]}</b>
-        <p>{vi}</p><Japanese text={jp} rom={rom}/><small>Cung {t.palace} · {r.chart.chart[i].stars.join(", ") || "Vô chính diệu"}</small></article>;
+      const {house,tone,example,star,borrowed}=advice.topics[t.palace];
+      const [vi,jp,rom]=t.lines[tone].map((line,i)=>line+" "+example[i]);
+      return <article key={t.palace}><small>{t.jp} · {t.rom}</small><h3>{t.title}</h3><b>{verdicts[tone][0]} · {house.branch}</b>
+        <p>{vi}</p><Japanese text={jp} rom={rom}/><small>Cung {t.palace} · {borrowed?"Mượn sao "+star+" từ cung đối diện":house.stars.join(", ")}</small></article>;
     })}</div></section>
     <section className="ft-life"><h2>Ngũ hành và gợi ý trong ngày</h2><p>{life[0]}</p><Japanese text={life[1]} rom={life[2]}/>
     <p>Điểm tựa của {person.name} là hành {r.chart.element}. Hôm nay mang can chi {r.todayLabel}, thiên can hành {r.todayElement}. {sky.stars[0] && <>Tại {place.label}, sao {sky.stars[0].name} đang ở cao trong nhóm sao tham chiếu. </>}
@@ -70,6 +74,7 @@ function Result({person,live}) {
     <details className="ft-method"><summary>Quẻ được tính như thế nào?</summary>
     <p>Ngày dương đã nhập được tra theo âm lịch Việt Nam UTC+7. Giờ sinh dùng giờ dân sự đã nhập, giờ Tý từ 23:00 đến 00:59, ngày đổi lúc 00:00. Tháng nhuận dùng cùng số tháng. Cung Mệnh tính từ tháng âm và giờ sinh, cục lấy theo nạp âm của cung Mệnh. Ngày âm và số cục xác định vị trí 14 chính tinh.</p>
     <p>Phép lập quẻ của trang ghép hai quái từ tên, tuổi, ngày sinh âm, giờ sinh, ngày xem và tọa độ làm tròn. Ngày xem theo múi giờ của điểm quan sát. Nhãn cát, bình, hung dựa trên quan hệ ngũ hành của can ngày với nạp âm năm sinh. Từng cung xét thêm địa chi ngày đồng cung, tam hợp hoặc xung chiếu.</p>
+    <p>Để viết lời khuyên riêng, trang tìm cung nằm ở chi của ngày xem trên lá số của bạn. Cung gợi ý một việc để làm. Chính tinh đầu tiên ở cung đó gợi ý cách bắt đầu. Nếu cung trống chính tinh, trang đọc sao ở cung đối diện. Lưu ý cá nhân xét thêm hành của can ngày sinh ({r.birthDayElement}) và ngày xem ({r.todayElement}).</p>
     <p>Vòng quay chọn một chủ đề theo thứ tự: năm mở đại hạn gặp ngày chi Mệnh, ngày gặp sao Thái Dương đắc hoặc hãm, rồi mới xét quan hệ ngũ hành và nhóm tam hợp của chi ngày. Thời tiết được đọc riêng để bạn biết khi nào dễ quan sát sao.</p>
     <p>La bàn tính hướng và độ cao từ thời gian, vĩ độ, kinh độ và tọa độ sao danh mục gần đúng. La bàn cập nhật mỗi phút. Ảnh vệ tinh chụp mặt đất theo ngày; khí tượng và chu kỳ ngày đêm tạo lời nhắc quan sát. Mô hình âm học dùng nhiệt độ để tính vận tốc và bước sóng. Đây là trải nghiệm văn hóa và học tiếng Nhật; phần luận là diễn giải biểu tượng.</p>
     <p className="ft-links"><a href="https://aa.usno.navy.mil/faq/alt_az">Thiên văn USNO</a><a href="https://open-meteo.com/">Khí tượng Open-Meteo</a><a href="https://www.geonames.org/">Địa danh GeoNames</a><a href="https://nasa-gibs.github.io/gibs-api-docs/">Ảnh NASA GIBS</a><a href="https://www.tuvianmenh.vn/phuong-phap-an-sao">Phép an sao</a><a href="https://ephongthuy.net/tra-cuu-sao-tu-vi-14-chinh-tinh.html">Bảng thế sao Thái Dương</a></p></details>
