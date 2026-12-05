@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { lunarDate, localDay, skyAt, soundSpeed } from "../lib/fortune/sky.js";
 import { natal, reading } from "../lib/fortune/reading.js";
+import { distanceKm, wheelLabels, wheelReading } from "../lib/fortune/wheel.js";
 import { lifePeriods, housesForPeriod, palaceReadings, yearReading, recordEvent } from "../lib/fortune/retrospective.js";
 
 for (const [date, expected] of [
@@ -63,4 +64,17 @@ assert.equal(recordEvent("2024-02-10","Sự kiện lớn","Mốc B",birth,"2024-
 for (const invalid of ["1999-01-01","2024-02-30","2024-02-11"])
   assert.throws(()=>recordEvent(invalid,"Thành tựu","Mốc",birth,"2024-02-10"));
 assert.throws(()=>recordEvent("2024-02-10","Thất bại","  ",birth,"2024-02-10"));
-console.log("Calendar, sky, 12 palaces, life periods, yearly readings and event boundaries passed.");
+assert.equal(distanceKm(location,location),0);
+assert.ok(Math.abs(distanceKm({lat:0,lon:179},{lat:0,lon:-179})-222)<=1);
+for(const [label,birth,date] of [
+  ["Bình","1970-03-01","2026-12-04"],["Cát","1970-03-01","2026-12-01"],
+  ["Đại cát","1970-03-01","2026-12-02"],["Hạn","1970-03-01","2026-12-08"],
+  ["Đại hạn","1993-03-23","2026-12-04"],["Hãm địa","1970-03-04","2026-12-05"],
+  ["Đắc địa","1971-03-15","2026-12-11"],
+]){
+  const r=reading({...person,birth},date,location),outcome=wheelReading(r,date);
+  assert.equal(outcome.label,label);
+  assert.equal(wheelLabels[outcome.index],label);
+  assert.deepEqual(wheelReading(r,date),outcome);
+}
+console.log("Calendar, sky, 12 palaces, life periods, all seven wheel outcomes and location distances passed.");

@@ -5,28 +5,31 @@ import { direction, soundSpeed } from "@/lib/fortune/sky";
 const number=(v,suffix="")=>Number.isFinite(v)?v.toLocaleString("vi-VN",{maximumFractionDigits:1})+suffix:"—";
 export function useWeather(place) {
   const [state,set]=useState({}),[sequence,retry]=useState(0);
+  const precision=place?.source==="gps"?2:4;
+  const lat=place?.lat.toFixed(precision),lon=place?.lon.toFixed(precision);
+  const cell=lat+","+lon;
   useEffect(()=>{
-    if(!place)return;
+    if(lat==null||lon==null)return;
     const controller=new AbortController();
     let timer,deadline,request;
     async function load(){
       request=new AbortController();
       deadline=setTimeout(()=>request.abort(),12000);
       try {
-        const params=new URLSearchParams({latitude:place.lat,longitude:place.lon,timezone:"auto",timeformat:"unixtime",
+        const params=new URLSearchParams({latitude:lat,longitude:lon,timezone:"auto",timeformat:"unixtime",
           current:"temperature_2m,relative_humidity_2m,wind_speed_10m,cloud_cover,weather_code",forecast_days:"1"});
         const r=await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:request.signal});
         if(!r.ok)throw Error();
         const j=await r.json();
         if(!Number.isFinite(j.current?.temperature_2m)||!Number.isFinite(j.current.time))throw Error();
-        if(!controller.signal.aborted)set({place,current:j.current,zone:j.timezone});
-      }catch{if(!controller.signal.aborted)set({place,error:true});}
+        if(!controller.signal.aborted)set({cell,current:j.current,zone:j.timezone});
+      }catch{if(!controller.signal.aborted)set({cell,error:true});}
       finally{clearTimeout(deadline);if(!controller.signal.aborted)timer=setTimeout(load,15*60000);}
     }
     load();
     return ()=>{controller.abort();request?.abort();clearTimeout(timer);clearTimeout(deadline);};
-  },[place,sequence]);
-  return [state.place===place?state:{},()=>retry(n=>n+1)];
+  },[lat,lon,cell,sequence]);
+  return [state.cell===cell?state:{},()=>retry(n=>n+1)];
 }
 export function compassPoint(az,alt) {
   const r=(90-alt)/90*104,a=az*Math.PI/180;
@@ -46,7 +49,9 @@ function Compass({sky}) {
 function Satellite({place,ms}) {
   const [open,show]=useState(false),[failed,fail]=useState(false);
   const date=new Date(ms-86400000).toISOString().slice(0,10);
-  const cx=Math.max(-176,Math.min(176,place.lon)),cy=Math.max(-87,Math.min(87,place.lat));
+  // Keep the satellite image steady as the GPS marker moves inside the same area.
+  const center=v=>place.source==="gps"?Math.round(v*10)/10:v;
+  const cx=Math.max(-176,Math.min(176,center(place.lon))),cy=Math.max(-87,Math.min(87,center(place.lat)));
   const bbox=[cx-4,cy-3,cx+4,cy+3].join(",");
   const params=new URLSearchParams({SERVICE:"WMS",VERSION:"1.1.1",REQUEST:"GetMap",LAYERS:"VIIRS_NOAA20_CorrectedReflectance_TrueColor",
     STYLES:"",SRS:"EPSG:4326",BBOX:bbox,WIDTH:"480",HEIGHT:"360",FORMAT:"image/jpeg",TIME:date});
@@ -71,6 +76,6 @@ export function Observation({place,ms,zone,sky,weather,retry}) {
     <details><summary>Khảo sát sóng âm</summary><label>Tần số minh họa · {hz} Hz<input type="range" min="110" max="880" step="10" value={hz} onChange={e=>setHz(Number(e.target.value))}/></label>
       <svg viewBox="0 0 300 32" role="img" aria-label={"Sóng hình sin minh họa "+hz+" Hz"}><polyline fill="none" stroke="currentColor" strokeWidth="1.7" points={Array.from({length:301},(_,x)=>x+","+String(16-12*Math.sin(x/300*Math.PI*2*hz/110))).join(" ")}/></svg>
       <p>{speed===null?"Cần nhiệt độ địa phương để ước tính vận tốc và bước sóng.":`Ở ${number(c.temperature_2m," °C")}, âm truyền khoảng ${number(speed," m/s")} trong không khí khô. Bước sóng ở ${hz} Hz là ${(speed/hz).toLocaleString("vi-VN",{maximumFractionDigits:2})} m.`} Đây là mô phỏng, không thu âm môi trường.</p></details>
-    <Satellite key={place.lat+","+place.lon} place={place} ms={ms}/>
+    <Satellite key={place.source==="gps"?"gps":place.lat+","+place.lon} place={place} ms={ms}/>
   </section>;
 }
