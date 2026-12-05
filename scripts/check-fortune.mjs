@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { lunarDate, localDay, skyAt, soundSpeed } from "../lib/fortune/sky.js";
 import { natal, reading } from "../lib/fortune/reading.js";
+import { lifePeriods, housesForPeriod, palaceReadings, yearReading, recordEvent } from "../lib/fortune/retrospective.js";
 
 for (const [date, expected] of [
   ["1985-01-21", [1985, 1, 1, false]], // Vietnamese and Chinese New Year differed in 1985.
@@ -28,4 +29,38 @@ assert.equal(skyAt(Date.parse("2026-03-20T12:00Z"),0,0).phase,"Ban ngày");
 assert.equal(skyAt(Date.parse("2026-03-20T00:00Z"),0,0).phase,"Ban đêm");
 assert.equal(soundSpeed(null),null);
 assert.ok(Math.abs(soundSpeed(20)-343.2)<0.5);
-console.log("Fortune calendar, natal chart, local sky and acoustics checks passed.");
+const boundaryChart = natal("2024-02-09","12:00");
+assert.equal(lifePeriods(boundaryChart,"2024-02-09").at(-1).end,1);
+assert.equal(lifePeriods(boundaryChart,"2024-02-10").at(-1).end,2);
+for (const asOf of ["2024-02-09","2024-02-10","2045-12-01","2090-12-01"]) {
+  const periods=lifePeriods(boundaryChart,asOf);
+  assert.equal(periods[0].from,boundaryChart.lunar.year);
+  assert.equal(periods.at(-1).to,lunarDate(asOf).year);
+  for (let i=1;i<periods.length;i++) {
+    assert.equal(periods[i].from,periods[i-1].to+1);
+    assert.equal(periods[i].start,periods[i-1].end+1);
+  }
+}
+const firstTurns=lifePeriods(boundaryChart,"2070-01-01");
+assert.deepEqual(housesForPeriod(boundaryChart,firstTurns[0],"both"),[]);
+assert.deepEqual(housesForPeriod(boundaryChart,firstTurns[1],"both"),["Mệnh"]);
+assert.deepEqual(housesForPeriod(boundaryChart,firstTurns[2],"forward"),["Phụ Mẫu"]);
+assert.deepEqual(housesForPeriod(boundaryChart,firstTurns[2],"reverse"),["Huynh Đệ"]);
+assert.equal(yearReading(boundaryChart,2024).branch,"Thìn");
+for (let hour=0;hour<24;hour+=2) {
+  const houses=palaceReadings(natal(birth,String(hour).padStart(2,"0")+":00"));
+  assert.equal(new Set(houses.map(h=>h.palace)).size,12);
+  for (const [i,h] of houses.entries()) {
+    assert.equal(h.opposite.palace,houses[(i+6)%12].palace);
+    assert.equal(h.partners.length,2);
+    assert.ok(h.note.jp && h.note.rom);
+    assert.ok(h.voices.every(v=>v.approach && v.quality && v.shadow));
+    assert.deepEqual(h.voices.map(v=>v.star),h.stars.length?h.stars:h.opposite.stars);
+  }
+}
+assert.equal(recordEvent("2024-02-09","Thành tựu"," Mốc A ",birth,"2024-02-10").year,2023);
+assert.equal(recordEvent("2024-02-10","Sự kiện lớn","Mốc B",birth,"2024-02-10").year,2024);
+for (const invalid of ["1999-01-01","2024-02-30","2024-02-11"])
+  assert.throws(()=>recordEvent(invalid,"Thành tựu","Mốc",birth,"2024-02-10"));
+assert.throws(()=>recordEvent("2024-02-10","Thất bại","  ",birth,"2024-02-10"));
+console.log("Calendar, sky, 12 palaces, life periods, yearly readings and event boundaries passed.");

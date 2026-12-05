@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import BirthForm from "./BirthForm";
+import LifeReading from "./LifeReading";
 import {Observation,useWeather} from "./Observation";
 import {civilDay,localDay,mod,skyAt,soundSpeed} from "@/lib/fortune/sky";
 import {branches,reading} from "@/lib/fortune/reading";
@@ -43,18 +44,19 @@ function Result({person}) {
     <div className="ft-pair"><NatalChart chart={r.chart}/><Observation place={place} ms={now} zone={place.zone} sky={sky} weather={weather} retry={retry}/></div>
     <section><h2>Điều cần lưu ý hôm nay</h2><ol className="ft-notices">{notices.map(([p,line,jp,rom])=><li key={line}><b>Ưu tiên {p}</b><div>{line}<Japanese text={jp} rom={rom}/></div></li>)}</ol>
     <p className="ft-key">Mức 1 cần xem trước khi lên lịch, mức 2 cần cân nhắc, mức 3 là gợi ý. Cát chỉ nét thuận, hung chỉ điểm cần thận trọng, bình chỉ thế cân bằng.</p></section>
-    <section><h2>Luận theo từng cung</h2><div className="ft-topics">{topics.map(t=>{
+    <section><h2>Tình duyên, sự nghiệp và gia đình hôm nay</h2><div className="ft-topics">{topics.map(t=>{
       const i=r.chart.chart.findIndex(c=>c.palace===t.palace),delta=mod(branchDay-i,12);
       const tone=delta===6?"hung":[0,4,8].includes(delta)?"cat":r.type;
       const [vi,jp,rom]=t.lines[tone];
       return <article key={t.palace}><small>{t.jp} · {t.rom}</small><h3>{t.title}</h3><b>{verdicts[tone][0]} · {branches[i]}</b>
         <p>{vi}</p><Japanese text={jp} rom={rom}/><small>Cung {t.palace} · {r.chart.chart[i].stars.join(", ") || "Vô chính diệu"}</small></article>;
     })}</div></section>
-    <section className="ft-life"><h2>Bức tranh tổng thể cuộc đời</h2><p>{life[0]}</p><Japanese text={life[1]} rom={life[2]}/>
+    <section className="ft-life"><h2>Ngũ hành và gợi ý trong ngày</h2><p>{life[0]}</p><Japanese text={life[1]} rom={life[2]}/>
     <p>Điểm tựa của {person.name} là hành {r.chart.element}. Hôm nay mang can chi {r.todayLabel}, thiên can hành {r.todayElement}. {sky.stars[0] && <>Tại {place.label}, sao {sky.stars[0].name} đang ở cao trong nhóm sao tham chiếu. </>}
     {speed!==null && <>Ở nhiệt độ mô hình hiện tại, một âm 440 Hz có bước sóng khoảng {(speed/440).toLocaleString("vi-VN",{maximumFractionDigits:2})} m. {quiet?"Trời tối hoặc nhiều mây, hãy chọn một phút luyện nghe rồi đọc lại câu tiếng Nhật của quẻ.":"Trong ánh ngày, hãy tìm hướng Mặt Trời trên la bàn rồi đọc thành tiếng một từ chỉ phương hướng."}</>}</p>
     {speed!==null && (quiet?<Japanese text="静かに耳を傾けてから、今日の言葉を読みましょう。" rom="Shizuka ni mimi o katamukete kara, kyō no kotoba o yomimashō."/>:<Japanese text="太陽の方角を確かめて、その方角を日本語で言ってみましょう。" rom="Taiyō no hōgaku o tashikamete, sono hōgaku o nihongo de itte mimashō."/>)}</section>
-    <section><h2>Từ vựng cần chú ý</h2><dl className="ft-words">{vocabulary.map(([jp,kana,rom,vi])=><div key={jp}><dt lang="ja">{jp} <small>{kana}</small></dt><dd><i lang="ja-Latn">{rom}</i> · {vi}</dd></div>)}</dl></section>
+    <LifeReading person={person} day={day} chart={r.chart}/>
+    <section><h2>Từ vựng cần chú ý</h2><dl className="ft-words">{[...vocabulary,["転機","てんき","tenki","bước ngoặt"],["挫折","ざせつ","zasetsu","vấp ngã, thất bại"],["成果","せいか","seika","thành quả"],["出来事","できごと","dekigoto","sự kiện"]].map(([jp,kana,rom,vi])=><div key={jp}><dt lang="ja">{jp} <small>{kana}</small></dt><dd><i lang="ja-Latn">{rom}</i> · {vi}</dd></div>)}</dl></section>
     <details className="ft-method"><summary>Quẻ được tính như thế nào?</summary>
     <p>Ngày dương đã nhập được tra theo âm lịch Việt Nam UTC+7. Giờ sinh dùng giờ dân sự đã nhập, giờ Tý từ 23:00 đến 00:59, ngày đổi lúc 00:00. Tháng nhuận dùng cùng số tháng. Cung Mệnh tính từ tháng âm và giờ sinh, cục lấy theo nạp âm của cung Mệnh. Ngày âm và số cục xác định vị trí 14 chính tinh.</p>
     <p>Phép lập quẻ của trang ghép hai quái từ tên, tuổi, ngày sinh âm, giờ sinh, ngày xem và tọa độ làm tròn. Ngày xem theo múi giờ của điểm quan sát. Nhãn cát, bình, hung dựa trên quan hệ ngũ hành của can ngày với nạp âm năm sinh. Từng cung xét thêm địa chi ngày đồng cung, tam hợp hoặc xung chiếu.</p>
