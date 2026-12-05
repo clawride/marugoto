@@ -21,7 +21,7 @@ function StrokeAnim({ paths, playKey, only }) {
 }
 
 // mode: "watch" | "trace" | "free"
-export default function StrokeBoard({ char, mode, onResult, size = 300, paths: given }) {
+export default function StrokeBoard({ char, mode, onResult, size = 300, paths: given, writingInk = "#2a2a38" }) {
   const paths = given || KANA_STROKES[char] || []; // chữ Hán truyền nét qua `paths`
   const [tpl, setTpl] = useState([]);
   useEffect(() => { setTpl(paths.map((d) => samplePath(d))); }, [char]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -88,7 +88,7 @@ export default function StrokeBoard({ char, mode, onResult, size = 300, paths: g
   const inkColor = (i) => {
     if (mode === "free" && result) { const lv = result.strokes[i]?.level; return lv === "good" ? "#3fa34d" : lv === "ok" ? "#d9a21b" : "#d0453a"; }
     if (mode === "trace") return levels[i] === "good" ? "#2f6fd1" : "#8a55c9";
-    return "#2a2a38";
+    return writingInk;
   };
   const line = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
   const nextStart = mode === "trace" && strokes.length < paths.length ? startOf(paths[strokes.length]) : null;
@@ -111,7 +111,7 @@ export default function StrokeBoard({ char, mode, onResult, size = 300, paths: g
         {nextStart && <><circle cx={nextStart[0]} cy={nextStart[1]} r="3.2" className="kstart" /><text x={nextStart[0] + 4} y={nextStart[1] - 3} className="knum">{strokes.length + 1}</text></>}
         {/* nét tay */}
         {strokes.map((s, i) => <path key={i} d={line(s)} className="kink" style={{ stroke: inkColor(i) }} />)}
-        {cur && <path d={line(cur)} className="kink" style={{ stroke: "#2a2a38" }} />}
+        {cur && <path d={line(cur)} className="kink" style={{ stroke: writingInk }} />}
       </svg>
 
       <div className="kctl">

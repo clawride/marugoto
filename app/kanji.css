@@ -99,31 +99,41 @@
 .kjrad .ks a{font-size:17px;color:#ffd2c0;margin-right:5px;text-decoration:none}
 
 /* ===== Phiếu luyện viết kanji A2/B1 (giống phiếu PDF của JF Việt Nam) ===== */
+.kwsheet{--kw-paper:#fff;--kw-text:#171d28;--kw-line:#505966;--kw-guide:#a0a7b1;--kw-trace:#b0b5bc;--kw-muted:#4e5661;--kw-hover:#fff4d7;--kw-ink-auto:var(--kw-text);--kw-ink-blue:#1657b5;--kw-ink-green:#14663e;--kw-ink-red:#ad2339;--kw-ink-purple:#7432a6}
+@media screen and (prefers-color-scheme:dark){
+  .kwsheet{--kw-paper:#141922;--kw-text:#f3f6fc;--kw-line:#707e90;--kw-guide:#586373;--kw-trace:#929dab;--kw-muted:#bec6d0;--kw-hover:#2a3444;--kw-ink-blue:#8dc7ff;--kw-ink-green:#78e4aa;--kw-ink-red:#ffa2ab;--kw-ink-purple:#d9afff}
+  .kwsheet .kwans{color:#8dc7ff}
+}
+.kwink{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;background:var(--kw-paper);color:var(--kw-text);border:1px solid var(--kw-line);border-radius:9px;font:inherit}
+.kwink select{min-height:44px;max-width:100%;font:inherit;color:inherit;background:var(--kw-paper);border:0;cursor:pointer}
+.kwink-sample{display:inline-block;width:14px;height:14px;border-radius:50%}
+.kwink label{display:inline-flex;align-items:center;gap:7px}.kwink input[type=color]{width:44px;height:44px;padding:4px;border:0;background:transparent;cursor:pointer}
+.kwsheet .kw-picked{color:var(--kw-picked-light)}.kwink-sample.kw-picked{background:currentColor}
+@media screen and (prefers-color-scheme:dark){.kwsheet .kw-picked{color:var(--kw-picked-dark)}}
 .kwsheet{max-width:1100px;margin:0 auto}
 .kwbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
-.kwpaper{background:#fff;color:#111;border-radius:6px;padding:18px 16px 10px;margin:12px 0;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow-x:auto}
+.kwpaper{background:var(--kw-paper);color:var(--kw-text);border-radius:6px;padding:18px 16px 10px;margin:12px 0;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow-x:auto}
 .kwpaper.kwhide{display:none}
-.kwhead{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-family:var(--jp);font-size:14px;font-weight:600;margin-bottom:14px;color:#111}
-.kwhead input{border:0;border-bottom:1px solid #333;background:transparent;width:150px;font:inherit;color:#111;padding:0 4px;outline:none}
-.kwtable{display:grid;border:1.5px solid #222;width:max-content;margin:0 auto}
-.kwtable>*{border-right:1.5px solid #222;min-width:0}
-.kwbig{grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--c)*1.45);background:#fff;border:0;border-right:1.5px solid #222;border-bottom:1px solid #222;cursor:pointer;color:#111;padding:4px 2px;font-size:calc(var(--c)*.78);line-height:1.1}
-.kwbig:hover{background:#fff8e6}
+.kwhead{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-family:var(--jp);font-size:14px;font-weight:600;margin-bottom:14px;color:var(--kw-text)}
+.kwhead input{border:0;border-bottom:1px solid var(--kw-line);background:transparent;width:150px;font:inherit;color:var(--kw-text);padding:0 4px;outline:none}
+.kwtable{display:grid;border:1.5px solid var(--kw-line);width:max-content;margin:0 auto}
+.kwtable>*{border-right:1.5px solid var(--kw-line);min-width:0}
+.kwbig{grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--c)*1.45);background:var(--kw-paper);border:0;border-right:1.5px solid var(--kw-line);border-bottom:1px solid var(--kw-line);cursor:pointer;color:var(--kw-text);padding:4px 2px;font-size:calc(var(--c)*.78);line-height:1.1}
+.kwbig:hover{background:var(--kw-hover)}
 .kwbig .kwmark{font-size:.4em;vertical-align:bottom}
 .kwbig .kwsub{font-size:calc(var(--c)*.36);margin-top:2px;white-space:nowrap}
-.kwcell{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;padding:3px 4px;font-size:12px;line-height:1.3;border-bottom:1px dotted #555;color:#111}
+.kwcell{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;padding:3px 4px;font-size:12px;line-height:1.3;border-bottom:1px dotted var(--kw-guide);color:var(--kw-text)}
 .kwr{font-size:11.5px}
 .kwhv{font-family:Times New Roman,serif;font-size:12px}
-.kwvi{font-family:Times New Roman,serif;font-size:12.5px;border-bottom:1px solid #222}
-.kwtr{padding:0;border-bottom:1px solid #222;justify-content:center;flex-wrap:nowrap}
-.kwtrace{display:inline-flex;color:#c9c9c9;font-size:calc(var(--c)*.78);line-height:1}
+.kwvi{font-family:Times New Roman,serif;font-size:12.5px;border-bottom:1px solid var(--kw-line)}
+.kwtr{padding:0;border-bottom:1px solid var(--kw-line);justify-content:center;flex-wrap:nowrap}
+.kwtrace{display:inline-flex;color:var(--kw-trace);font-size:calc(var(--c)*.78);line-height:1}
 .kwtrace i{font-style:normal;width:var(--c);height:calc(var(--c)*1.1);display:flex;align-items:center;justify-content:center}
-.kwgrid{position:relative;border-bottom:1px solid #222}
-.kwpad{display:block;touch-action:none;cursor:crosshair;background-size:var(--c) var(--c);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0V100M0 100H100' stroke='%23444' stroke-width='1.2' vector-effect='non-scaling-stroke' fill='none'/%3E%3Cpath d='M50 0V100M0 50H100' stroke='%23aaa' stroke-width='1' stroke-dasharray='3 3' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E")}
-.kwinst{font-family:var(--jp);font-size:14px;margin:4px 0 10px;color:#111}
+.kwgrid{position:relative;border-bottom:1px solid var(--kw-line)}
+.kwpad{display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;max-width:none}
+.kwinst{font-family:var(--jp);font-size:14px;margin:4px 0 10px;color:var(--kw-text)}
 .kwinst b{font-family:Times New Roman,serif;font-weight:400;margin-left:6px}
-.kwex{margin:0 0 10px;padding-left:22px;color:#111;font-size:15px;line-height:2.5}
+.kwex{margin:0 0 10px;padding-left:22px;color:var(--kw-text);font-size:15px;line-height:2.5}
 .kwex li{margin-bottom:6px}
 .kwblank{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.5;margin:0 1px}
 .kwblank u{text-underline-offset:4px;text-decoration-thickness:1.5px}
@@ -135,14 +145,14 @@
 .kwpen{border:0;background:none;cursor:pointer;font-size:13px;padding:0 2px}
 .kwactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
 .kwactions .chip{color:#fff}
-.kwscore{color:#111;font-size:14px}
-.kwpaper .hint{color:#555}
-.kwrows{display:grid;border:1.5px solid #222;width:max-content;margin:14px auto 4px}
-.kwrows>*{border-bottom:1.5px solid #222}
-.kwrowtr{border:0;border-right:1.5px solid #222;border-bottom:1.5px solid #222;background:#fff;cursor:pointer;padding:0;height:var(--c)}
+.kwscore{color:var(--kw-text);font-size:14px}
+.kwpaper .hint{color:var(--kw-muted)}
+.kwrows{display:grid;border:1.5px solid var(--kw-line);width:max-content;margin:14px auto 4px}
+.kwrows>*{border-bottom:1.5px solid var(--kw-line)}
+.kwrowtr{border:0;border-right:1.5px solid var(--kw-line);border-bottom:1.5px solid var(--kw-line);background:var(--kw-paper);cursor:pointer;padding:0;height:var(--c)}
 .kwrowtr .kwtrace i{height:var(--c)}
-.kwnote{font-family:var(--jp);font-size:12px;color:#333;margin:6px 0 0}
-.kwfoot{text-align:center;font-size:10px;color:#555;margin:14px 0 0;font-family:var(--jp)}
+.kwnote{font-family:var(--jp);font-size:12px;color:var(--kw-muted);margin:6px 0 0}
+.kwfoot{text-align:center;font-size:10px;color:var(--kw-muted);margin:14px 0 0;font-family:var(--jp)}
 .kwnav{display:flex;justify-content:space-between;margin:6px 0 20px}
 .kwprac{max-width:420px;position:relative;text-align:center}
 .kwprac h2 small{font-size:15px;margin-left:8px;opacity:.75}
@@ -150,6 +160,11 @@
 .kwclose{position:absolute;right:10px;top:8px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.6);cursor:pointer}
 .kwprac .kpick,.kwprac .kmodes{justify-content:center}
 .kwprac .kpad{margin:6px auto}
+.kwprac{--kw-practice-custom:var(--kw-picked-light)}
+@media screen and (prefers-color-scheme:dark){
+  .kwprac{--kw-practice-custom:var(--kw-picked-dark)}
+  .kwprac .kpad:not(.watch){background:var(--kw-paper)}
+}
 .kwcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .kwcard{display:flex;flex-direction:column;gap:6px;padding:14px;color:var(--cream2);text-decoration:none}
 .kwcardh{display:flex;justify-content:space-between;align-items:center;font-family:var(--jp)}

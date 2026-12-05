@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useGame } from "@/components/Game";
 import StrokeBoard from "@/components/kana/StrokeBoard";
 import SheetPad from "@/components/kanji/SheetPad";
+import { inkChoices, isCustomInk, customInkStyle } from "@/lib/worksheetInk";
 import { useKanjiSave, Stars } from "@/components/kanji/KanjiLesson";
 import { KANA_STROKES } from "@/lib/kana";
 import { sheetsOf, levelOfSheet, sheetOf, sheetKey, parseEx, checkAns, cellsOf, chunk, loadSheetStrokes } from "@/lib/kanjiSheets";
@@ -45,7 +46,7 @@ function Head({ sh }) {
 const Trace = ({ text, cell }) => <span className="kwtrace jpt" style={{ "--c": `${cell}px` }}>{[...text].map((c, i) => <i key={i}>{c}</i>)}</span>;
 
 // ——— Trang 1 ———
-function PageOne({ sh, cell, clearKey, onPractice }) {
+function PageOne({ sh, cell, clearKey, ink, onPractice }) {
   let col = 1;
   const cols = sh.words.map((w) => { const n = cellsOf(w), c = col; col += n; return { w, n, c }; });
   return (
@@ -65,12 +66,12 @@ function PageOne({ sh, cell, clearKey, onPractice }) {
             <div className="kwcell kwtr" style={{ ...span, gridRow: 5 }}>{tr[0].map((t, i) => <Trace key={i} text={t} cell={cell} />)}</div>
             {tr.length > 1 ? (
               <>
-                <div className="kwgrid" style={{ ...span, gridRow: "6 / span 2" }}><SheetPad cols={n} rows={2} cell={cell} clearKey={clearKey} /></div>
+                <div className="kwgrid" style={{ ...span, gridRow: "6 / span 2" }}><SheetPad cols={n} rows={2} cell={cell} clearKey={clearKey} ink={ink} /></div>
                 <div className="kwcell kwtr" style={{ ...span, gridRow: 8 }}>{tr.slice(1).flat().map((t, i) => <Trace key={i} text={t} cell={cell} />)}</div>
-                <div className="kwgrid" style={{ ...span, gridRow: `9 / span ${GRID_ROWS - 3}` }}><SheetPad cols={n} rows={GRID_ROWS - 3} cell={cell} clearKey={clearKey} /></div>
+                <div className="kwgrid" style={{ ...span, gridRow: `9 / span ${GRID_ROWS - 3}` }}><SheetPad cols={n} rows={GRID_ROWS - 3} cell={cell} clearKey={clearKey} ink={ink} /></div>
               </>
             ) : (
-              <div className="kwgrid" style={{ ...span, gridRow: `6 / span ${GRID_ROWS}` }}><SheetPad cols={n} rows={GRID_ROWS} cell={cell} clearKey={clearKey} /></div>
+              <div className="kwgrid" style={{ ...span, gridRow: `6 / span ${GRID_ROWS}` }}><SheetPad cols={n} rows={GRID_ROWS} cell={cell} clearKey={clearKey} ink={ink} /></div>
             )}
           </Fragment>
         );
@@ -80,7 +81,7 @@ function PageOne({ sh, cell, clearKey, onPractice }) {
 }
 
 // ——— Trang 2 ———
-function PageTwo({ sh, cell, clearKey, onPractice }) {
+function PageTwo({ sh, cell, clearKey, ink, onPractice }) {
   const { S } = useGame();
   const save = useKanjiSave();
   const exs = useMemo(() => sh.ex.map(parseEx), [sh]);
@@ -137,7 +138,7 @@ function PageTwo({ sh, cell, clearKey, onPractice }) {
           return (
             <Fragment key={w.w}>
               <button className="kwcell kwtr kwrowtr" style={{ gridColumn: `1 / span ${n}` }} onClick={() => onPractice(w)}><Trace text={t} cell={cell} /></button>
-              <div className="kwgrid" style={{ gridColumn: `${n + 1} / span ${rowCells - n}` }}><SheetPad cols={rowCells - n} rows={1} cell={cell} clearKey={clearKey} /></div>
+              <div className="kwgrid" style={{ gridColumn: `${n + 1} / span ${rowCells - n}` }}><SheetPad cols={rowCells - n} rows={1} cell={cell} clearKey={clearKey} ink={ink} /></div>
             </Fragment>
           );
         })}
@@ -147,7 +148,7 @@ function PageTwo({ sh, cell, clearKey, onPractice }) {
 }
 
 // ——— Luyện từng nét (chấm điểm) ———
-function Practice({ w, strokes, onClose }) {
+function Practice({ w, strokes, onClose, ink }) {
   const { S, update } = useGame();
   const chars = useMemo(() => [...w.w].filter(isWritable), [w]);
   const [i, setI] = useState(0);
@@ -164,13 +165,13 @@ function Practice({ w, strokes, onClose }) {
   if (!chars.length) return null;
   return (
     <div className="modal" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="parch dialog kwprac">
+      <div className="parch dialog kwprac" style={isCustomInk(ink)?customInkStyle(ink):undefined}>
         <button className="kwclose" onClick={onClose} aria-label="Đóng">✕</button>
         <h2 className="jpt">{w.w} <small>{w.r}</small></h2>
         {w.vi && <p className="kwpvi">{w.vi}</p>}
         <div className="kpick">{chars.map((x, j) => <button key={j} className={`kchip jpt ${j === i ? "on" : ""} ${best[x] >= 80 ? "s3" : best[x] >= 60 ? "s2" : best[x] ? "s1" : ""}`} onClick={() => { setI(j); setMode("watch"); sfx.click(); }}>{x}</button>)}</div>
         <div className="kmodes">{[["watch", "1 · Xem thứ tự nét"], ["trace", "2 · Tô theo nét"], ["free", "3 · Tự viết & chấm"]].map(([k, t]) => <button key={k} className={`chip ${mode === k ? "on" : ""}`} onClick={() => { setMode(k); sfx.click(); }}>{t}</button>)}</div>
-        {paths ? <StrokeBoard key={`${c}-${mode}-${i}`} char={c} paths={isKanji ? paths : undefined} mode={mode} onResult={onResult} size={260} />
+        {paths ? <StrokeBoard key={`${c}-${mode}-${i}`} char={c} paths={isKanji ? paths : undefined} mode={mode} onResult={onResult} size={260} writingInk={isCustomInk(ink)?"var(--kw-practice-custom)":`var(--kw-ink-${ink})`} />
           : <p className="hint">{strokes ? "Chưa có nét mẫu cho chữ này." : "Đang tải nét chữ…"}</p>}
         <div className="btnrow">
           <button className="chip dk" onClick={() => say(w.r?.replace(/（.*$/, "") || w.w)}>🔊 Nghe</button>
@@ -185,6 +186,17 @@ export default function KanjiSheet({ id }) {
   const sh = sheetOf(id);
   const { S } = useGame();
   const [page, setPage] = useState(1);
+  const [ink,setInk] = useState("auto");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("kw_ink");
+      if (Object.hasOwn(inkChoices,saved) || isCustomInk(saved)) setInk(saved);
+    } catch {}
+  }, []);
+  function chooseInk(value) {
+    setInk(value);
+    try { localStorage.setItem("kw_ink",value); } catch {}
+  }
   const [clearKey, setClearKey] = useState(0);
   const [prac, setPrac] = useState(null);
   const [strokes, setStrokes] = useState(null);
@@ -205,6 +217,15 @@ export default function KanjiSheet({ id }) {
         <div className="chips">
           <button className={`chip dk ${page === 1 ? "on" : ""}`} onClick={() => setPage(1)}>1 · Tập viết</button>
           <button className={`chip dk ${page === 2 ? "on" : ""}`} onClick={() => setPage(2)}>2 · Bài tập</button>
+          <div className="kwink"><label>Màu mực
+            <span className={"kwink-sample"+(isCustomInk(ink)?" kw-picked":"")} aria-hidden="true" style={isCustomInk(ink)?customInkStyle(ink):{backgroundColor:`var(--kw-ink-${ink})`}} />
+            <select value={isCustomInk(ink)?"custom":ink} onChange={e=>chooseInk(e.target.value==="custom"?"#2764be":e.target.value)}>
+              {Object.entries(inkChoices).map(([id,name])=><option key={id} value={id}>{name}</option>)}
+              <option value="custom">Tùy chọn…</option>
+            </select>
+          </label>
+          {isCustomInk(ink) && <input type="color" value={ink} aria-label="Chọn màu mực tùy ý" onChange={e=>chooseInk(e.target.value)} />}
+          </div>
           <button className="chip dk" onClick={() => { setClearKey((k) => k + 1); sfx.click(); }}>🧽 Xoá nét viết</button>
           <button className="chip dk" onClick={() => window.print()}>🖨 In phiếu</button>
         </div>
@@ -213,13 +234,13 @@ export default function KanjiSheet({ id }) {
 
       <div className={`kwpaper ${page === 1 ? "" : "kwhide"}`} ref={box1}>
         <Head sh={sh} />
-        <PageOne sh={sh} cell={cell1} clearKey={clearKey} onPractice={onPractice} />
+        <PageOne sh={sh} cell={cell1} clearKey={clearKey} ink={ink} onPractice={onPractice} />
         {sh.notes?.map((n, i) => <p key={i} className="kwnote">{n}</p>)}
         <p className="kwfoot">{foot}</p>
       </div>
       <div className={`kwpaper ${page === 2 ? "" : "kwhide"}`} ref={box2}>
         <Head sh={sh} />
-        <PageTwo sh={sh} cell={cell2} clearKey={clearKey} onPractice={onPractice} />
+        <PageTwo sh={sh} cell={cell2} clearKey={clearKey} ink={ink} onPractice={onPractice} />
         <p className="kwfoot">{foot}</p>
       </div>
 
@@ -227,7 +248,7 @@ export default function KanjiSheet({ id }) {
         {prev ? <Link href={`/kanji/phieu/${prev.id}`} className="chip dk" onClick={() => setPage(1)}>‹ Topic {prev.t} · phiếu {prev.p}</Link> : <span />}
         {next ? <Link href={`/kanji/phieu/${next.id}`} className="chip dk" onClick={() => setPage(1)}>Topic {next.t} · phiếu {next.p} ›</Link> : <span />}
       </div>
-      {prac && <Practice w={prac} strokes={strokes} onClose={() => setPrac(null)} />}
+      {prac && <Practice w={prac} strokes={strokes} ink={ink} onClose={() => setPrac(null)} />}
     </div>
   );
 }
