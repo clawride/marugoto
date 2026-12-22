@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { A21_AUDIO, canPickDir } from "@/lib/audioLib";
 import { bookSnapshot, serverBookSnapshot, subscribeBook, playBook, stopBook, toggleBook } from "@/lib/bookPlayback";
 import { speakLines, stopSpeak, ttsAvailable, hasNaturalVoice, naturalVoices } from "@/lib/tts";
+import { heardState, logStart, logPause, logDone, logSnapshot, serverLogSnapshot, subscribeLog } from "@/lib/listenLog";
 import { onVoiceStatus } from "@/lib/voicevox";
 import { findClip, warmClip } from "@/lib/listenClip";
 import { TSARITSA } from "@/lib/listenBosses";
@@ -51,7 +52,7 @@ export function RonovaEmblem() {
 }
 
 // Bảng kết nối thư mục audio trên máy
-export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio" }) {
+export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio", picker = true }) {
   const { audioCount, hasSavedFolder, onAudioChange, pickFolder, restoreFolder, setFileList } = lib;
   const [n, setN] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -61,12 +62,16 @@ export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio"
   const [message, setMessage] = useState("");
   const [tracks, setTracks] = useState(() => lib.tracks?.() || []);
   const key = tracks.some((track) => track.key === selected) ? selected : tracks[0]?.key;
+  const emptyMsg = () => {
+    const other = lib.otherBooks?.() || [];
+    return other.length ? `Đây là audio của ${other.join(", ")}, không phải ${lib.title}. Hãy chọn đúng thư mục.` : "Thư mục này chưa có tệp MP3.";
+  };
   const loadFiles = (event) => {
     const files = event.target.files;
     if (files?.length) {
       setN(setFileList(files));
       setSelected("");
-      setMessage(lib.audioCount() ? "" : "Thư mục này chưa có tệp MP3.");
+      setMessage(lib.audioCount() ? "" : emptyMsg());
     }
     event.target.value = "";
   };
@@ -80,7 +85,7 @@ export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio"
   }, [lib]);
   const choose = async () => {
     try {
-      if (canPickDir()) { const value = await pickFolder(); setN(value); setSaved(true); setMessage(value ? "" : "Thư mục này chưa có tệp MP3."); }
+      if (canPickDir()) { const value = await pickFolder(); setN(value); if (value) setSaved(true); setMessage(value ? "" : emptyMsg()); }
       else inp.current?.click();
     } catch (err) { if (err.name !== "AbortError") inp.current?.click(); }
   };
@@ -99,14 +104,14 @@ export function AudioSetup({ lib = A21_AUDIO, folder = "New A2-1 Katsudou audio"
       <input ref={inp} type="file" multiple accept="audio/mpeg" style={{ display: "none" }} {...{ webkitdirectory: "", directory: "" }} onChange={loadFiles} />
       {lib.bookTitle && <input ref={single} type="file" multiple accept=".mp3,audio/mpeg" hidden onChange={loadFiles} />}
       {message && <small role="status">{message}</small>}
-      {tracks.length > 0 && <div className="book-picker"><label>Audio {lib.bookTitle}<select value={key} onChange={(e) => setSelected(e.target.value)}>{tracks.map((track) => <option key={track.key} value={track.key}>{track.label}</option>)}</select></label>
+      {picker && lib.bookTitle && tracks.length > 0 && <div className="book-picker"><label>Audio {lib.bookTitle}<select value={key} onChange={(e) => setSelected(e.target.value)}>{tracks.map((track) => <option key={track.key} value={track.key}>{track.label}</option>)}</select></label>
         <button type="button" className="gbtn sm" onClick={() => { stopSpeak(); playBook(lib, key); }}>▶ Phát</button></div>}
     </div>
   );
 }
 
 // Nút phát: audio gốc nếu có, không thì TTS
-export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, maxPlays = 99 }) {
+export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, maxPlays = 99, book = false }) {
   // Thư mục audio sách được khôi phục bất đồng bộ sau khi mở trang → chọn nguồn phát lại khi danh sách file đổi (trước đây chốt "giọng máy" ngay lúc mở nên không bao giờ dùng audio sách)
   const remote = /^https:\/\//i.test(file || "");
   const [mode, setMode] = useState(() => (remote || file && lib.hasFile(file) ? "file" : "tts"));
@@ -124,27 +129,39 @@ export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, 
   useEffect(() => { if (pre && autoPlay) warmClip(tts); }, [pre]); // eslint-disable-line react-hooks/exhaustive-deps
   const [localPlaying, setPlaying] = useState(false);
   const state = useSyncExternalStore(subscribeBook, bookSnapshot, serverBookSnapshot);
-  const shared = !remote && mode === "file" && !!lib.bookTitle && maxPlays === 99;
-  const active = shared && state.lib === lib && state.track?.key === lib.trackOf(file)?.key;
+  const shared = !remote && mode === "file" && !!(lib.bookTitle || book && lib.trackOf) && maxPlays === 99;
+  const track = mode === "file" && !remote ? lib.trackOf?.(file) : null;
+  const log = useSyncExternalStore(subscribeLog, logSnapshot, serverLogSnapshot);
+  const heard = track ? heardState(log[track.log]) : "new";
+  const active = shared && state.lib === lib && state.track?.key === track?.key;
   const playing = shared ? active && state.status === "playing" : localPlaying;
   const [plays, setPlays] = useState(0);
   const audio = useRef(null);
-  const play = async () => {
+  const play = async (byUser) => {
     if (active && state.status !== "loading") return toggleBook();
     if (plays >= maxPlays) return;
     stopSpeak();
     if (audio.current) { audio.current.pause(); }
+    // trình duyệt vừa thu hồi quyền đọc thư mục đã chọn → xin lại rồi phát audio sách thay vì giọng máy
+    let fromFile = mode === "file";
+    if (byUser && !fromFile && file && !remote && lib.reconnect) {
+      await lib.reconnect(file);
+      if (lib.hasFile(file)) { fromFile = true; setMode("file"); }
+    }
     setPlays((p) => p + 1); onPlayed?.();
-    if (shared) return playBook(lib, file);
+    if (shared || fromFile && !remote && (lib.bookTitle || book && lib.trackOf) && maxPlays === 99) return playBook(lib, file);
     stopBook();
     setPlaying(true);
     try {
-      if (mode === "file") {
+      if (fromFile) {
         const u = remote ? file : await lib.audioUrl(file);
         const a = audio.current || (audio.current = new Audio());
         a.src = u; a.currentTime = 0;
-        a.onended = () => setPlaying(false);
+        const key = remote ? null : lib.trackOf?.(file)?.log;
+        a.onpause = () => { if (!a.ended) logPause(key, a.currentTime, a.duration); };
+        a.onended = () => { logDone(key); setPlaying(false); };
         await a.play();
+        logStart(key);
       } else {
         await speakLines(tts || []);
         setPlaying(false);
@@ -152,7 +169,7 @@ export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, 
     } catch { setPlaying(false); }
   };
   useEffect(() => {
-    if (autoPlay) { const t = setTimeout(play, 350); return () => clearTimeout(t); }
+    if (autoPlay) { const t = setTimeout(() => play(false), 350); return () => clearTimeout(t); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => () => { stopSpeak(); audio.current?.pause(); }, []);
@@ -160,10 +177,10 @@ export function Player({ file, tts, autoPlay = true, onPlayed, lib = A21_AUDIO, 
   const disabled = empty || (mode === "tts" && !ttsAvailable() && !pre) || (!playing && plays >= maxPlays);
   return (
     <div className={`player ${playing ? "on" : ""}`} onPointerEnter={() => pre && warmClip(tts)} onFocus={() => pre && warmClip(tts)}>
-      <button className="playbtn" onClick={play} disabled={disabled} aria-label={active && playing ? "Tạm dừng" : "Phát"}>{playing ? "❚❚" : "▶"}</button>
+      <button className="playbtn" onClick={() => play(true)} disabled={disabled} aria-label={active && playing ? "Tạm dừng" : "Phát"}>{playing ? "❚❚" : "▶"}</button>
       <div className="pl-info">
         <b>{empty ? "Chưa có lời thoại cho track này" : playing ? (prep ? "Đang chuẩn bị giọng đọc…" : "Đang phát…") : plays ? "Nghe lại" : "Bấm để nghe"}</b>
-        <span>{empty ? `Chọn thư mục audio sách ở đầu trang để nghe ${file || "audio gốc"}` : mode === "file" ? `Audio sách · ${file}` : pre ? `Giọng đọc tạo sẵn · VOICEVOX:${pre.voices.join("・")}` : !ttsAvailable() ? "Trình duyệt không hỗ trợ giọng đọc" : hasNaturalVoice() ? `Giọng Natural · ${[...new Set(naturalVoices().map((v) => v.name.replace(/^Microsoft\s+/, "").replace(/\s*Online.*$|\s*\(.*$|\s*-.*$/, "")))].slice(0, 4).join("・")}` : "Giọng đọc máy · mở bằng Microsoft Edge để nghe giọng Natural mượt hơn"}{maxPlays < 99 ? ` · còn ${Math.max(0, maxPlays - plays)} lượt nghe` : ""}</span>
+        <span>{!empty && mode === "tts" && file && lib.audioCount?.(file) > 0 ? "⚠ Không thấy track này trong thư mục đã chọn · " : ""}{empty ? `Chọn thư mục audio sách ở đầu trang để nghe ${file || "audio gốc"}` : mode === "file" ? `Audio sách · ${track?.name || file}${heard === "done" ? " · ✓ đã nghe" : heard === "part" ? " · ◐ nghe dở" : ""}` : pre ? `Giọng đọc tạo sẵn · VOICEVOX:${pre.voices.join("・")}` : !ttsAvailable() ? "Trình duyệt không hỗ trợ giọng đọc" : hasNaturalVoice() ? `Giọng Natural · ${[...new Set(naturalVoices().map((v) => v.name.replace(/^Microsoft\s+/, "").replace(/\s*Online.*$|\s*\(.*$|\s*-.*$/, "")))].slice(0, 4).join("・")}` : "Giọng đọc máy · mở bằng Microsoft Edge để nghe giọng Natural mượt hơn"}{maxPlays < 99 ? ` · còn ${Math.max(0, maxPlays - plays)} lượt nghe` : ""}</span>
       </div>
       <div className="wave">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${i * 0.07}s` }} />)}</div>
     </div>

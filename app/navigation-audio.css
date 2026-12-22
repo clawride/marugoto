@@ -28,3 +28,48 @@ body:has(.book-dock){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 body:has(.book-dock) .cb-fab{bottom:calc(82px + env(safe-area-inset-bottom))}
 body:has(.book-dock) .cb-panel{bottom:calc(148px + env(safe-area-inset-bottom));max-height:calc(100dvh - 166px)}
 @media(max-width:560px){.book-controls button{padding:4px;min-width:40px}.book-controls button span{display:none}.book-dock-inner{gap:6px}}
+
+/* ===== Bảng audio bên phải bài học (components/course/AudioPanel.js) ===== */
+.apanel{--ap-line:rgba(211,188,142,.3);--ap-text:var(--cream);--ap-hi:var(--gold2);--ap-bg:rgba(14,20,45,.97);--ap-ok:#8fdc9a;padding:10px;border:1px solid var(--ap-line);border-radius:12px;background:var(--ap-bg);color:var(--ap-text);font-size:13px;scrollbar-width:thin}
+[data-ui="plain"] .apanel{--ap-line:var(--pl-line);--ap-text:var(--pl-text);--ap-hi:var(--pl-accent);--ap-bg:var(--pl-soft);--ap-ok:#1c7a35}
+.apanel .audiosetup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:0 0 10px;padding:10px}
+.apanel .audiosetup>.as-btns,.apanel .audiosetup>small{grid-column:1/-1}
+.apanel .as-btns{display:flex;flex-wrap:wrap;gap:6px}
+.apanel .as-txt span{font-size:12px}
+.ap-head{display:grid;gap:4px}
+.ap-head progress{width:100%;height:6px;accent-color:var(--ap-ok)}
+.ap-warn,.ap-none{margin:8px 0;font-size:12.5px;line-height:1.45}
+.ap-tabs{display:flex;gap:4px;margin:8px 0}
+.ap-tabs button{flex:1;padding:6px 4px;font:inherit;color:inherit;background:transparent;border:1px solid var(--ap-line);border-radius:8px;cursor:pointer}
+.ap-tabs button.on{color:var(--ap-hi);border-color:currentColor;font-weight:700}
+.ap-q{width:100%;box-sizing:border-box;padding:7px 9px;font:inherit;color:inherit;background:transparent;border:1px solid var(--ap-line);border-radius:8px}
+.ap-todo{display:flex;align-items:center;gap:6px;margin:8px 0;cursor:pointer}
+.ap-list{list-style:none;margin:8px 0 0;padding:0}
+.ap-row{display:flex;align-items:center;gap:6px;padding:5px 2px;border-top:1px solid var(--ap-line)}
+.ap-row.on .ap-txt b{color:var(--ap-hi)}
+.ap-txt{flex:1;min-width:0}
+.ap-txt b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.ap-txt small{display:block;font-size:11px;opacity:.8;line-height:1.35}
+.ap-play,.ap-ico{flex:none;width:32px;height:32px;padding:0;font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid var(--ap-line);border-radius:50%;cursor:pointer}
+.ap-play:disabled{opacity:.35;cursor:default}
+.ap-ico{width:28px;border-color:transparent;font-size:15px}
+.ap-row.done .ap-st{color:var(--ap-ok);font-weight:800}
+.ap-row.part .ap-st{color:var(--ap-hi)}
+.ap-tab{display:none}
+@media(min-width:1200px){
+  .wrap:has(.bklayout.with-audio){max-width:1400px}
+  .bklayout.with-audio{grid-template-columns:210px minmax(0,1fr) 310px}
+  .apanel{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow:auto;box-sizing:border-box}
+  .lesson-tabs~.bklayout .apanel{top:calc(var(--header-height) + var(--lesson-tabs-height) + 12px);max-height:calc(100dvh - var(--header-height) - var(--lesson-tabs-height) - 28px)}
+  body:has(.book-dock) .bklayout .apanel{max-height:calc(100dvh - 76px - 90px)}
+  body:has(.book-dock) .lesson-tabs~.bklayout .apanel{max-height:calc(100dvh - var(--header-height) - var(--lesson-tabs-height) - 100px)}
+  html.vndock-on .wrap:has(.bklayout.with-audio){padding-right:calc(16px + max(0px, 414px - (100vw - 1400px) / 2))}
+}
+@media(max-width:1199px){
+  .ap-tab{display:block;position:fixed;right:0;top:42%;z-index:61;padding:10px 8px;writing-mode:vertical-rl;font:inherit;font-size:13px;font-weight:700;color:#fff1cd;background:#131e34;border:1px solid #b4985b;border-right:0;border-radius:10px 0 0 10px;cursor:pointer}
+  .ap-tab[aria-expanded="true"]{right:min(340px,calc(100vw - 44px))}
+  .apanel{display:none;position:fixed;z-index:60;top:var(--header-height,60px);right:0;bottom:0;width:min(340px,calc(100vw - 44px));box-sizing:border-box;overflow:auto;border-radius:12px 0 0 0;box-shadow:-8px 0 24px #0005;padding-bottom:90px}
+  .apanel.open{display:block}
+}
+/* bảng trượt nằm trong .wrap (z-index 1) → nâng cả khối lên trên banner thông báo, vẫn dưới thanh đầu trang */
+@media(max-width:1199px){.wrap:has(.apanel.open){z-index:20}}

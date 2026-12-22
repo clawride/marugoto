@@ -5,7 +5,8 @@
 // Dữ liệu: public/book/<sách>/<bài>.json (tạo bởi scripts/build-book.mjs từ data/book/*.json)
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Player, AudioSetup } from "@/components/Listen";
+import { Player } from "@/components/Listen";
+import AudioPanel from "@/components/course/AudioPanel";
 import { speakLines } from "@/lib/tts";
 import { scriptLines, notesLines, trackLines, tracksScripts, scriptTracks } from "@/lib/listenSources";
 import { shuffle } from "@/lib/data";
@@ -53,6 +54,21 @@ function actTocLabel(A) {
   const trk = tr.length ? `track ${tr[0]}${tr.length > 1 ? `–${tr.at(-1)}` : ""}` : "";
   const what = (KIND[A.kind] || KIND.other)[2] || (A.ask?.jp || "").replace(/（\s*）/g, "…").slice(0, 14);
   return { no, trk, what: what || (A.ask?.jp || "").slice(0, 14) || "Hoạt động" };
+}
+
+// Mọi track của bài theo thứ tự trong sách, kèm hoạt động dùng track đó → bảng audio bên phải
+function lessonTracks(B, prefix) {
+  const seen = new Set(), rows = [];
+  B?.sections.forEach((S, si) => S.acts.forEach((A, ai) => {
+    const lb = actTocLabel(A);
+    for (const t of [...tracksOf(A.audio), ...(A.scripts || []).flatMap((sc) => scriptTracks(sc).tracks), ...(A.notesAudio ? [A.notesAudio] : [])]) {
+      const file = trackKey(t, prefix);
+      if (seen.has(file)) continue;
+      seen.add(file);
+      rows.push({ t, file, id: `bk-${si}-${ai}`, si, label: `${CIRCLED[S.no] || S.no || ""} ${lb.no} ${lb.what}`.replace(/\s+/g, " ").trim() });
+    }
+  }));
+  return rows;
 }
 
 function useBook(book, lesson) {
@@ -222,7 +238,7 @@ function Script({ sc, lib, show }) {
         <b>{sc.title && !/^\d+$/.test(sc.title) && sc.title !== trk && !RANGE_TITLE.test(sc.title) ? sc.title : sc.no != null ? `Bài nghe ${sc.no}` : "Bài nghe"}{trk ? ` · track ${trk}` : ""}</b>
         <button className="chip sm" onClick={() => setOpen(!open)}>{open ? "Ẩn lời thoại" : "📜 Xem lời thoại"}</button>
       </div>
-      {tracks.length > 0 && !split && <Player file={trackKey(tracks[0], prefix)} lib={lib} autoPlay={false} tts={scriptLines(sc)} />}
+      {tracks.length > 0 && !split && <Player book file={trackKey(tracks[0], prefix)} lib={lib} autoPlay={false} tts={scriptLines(sc)} />}
       {open && sc.note && <p className="bktask">💡 {sc.note}</p>}
       {open && <div className="bkdlg">{sc.lines.map((l, i) => (
         <div key={i} className="bkturn"><span className="bksp jpt">{l.sp}</span><Line {...l} show={show} /></div>
@@ -273,7 +289,7 @@ function Act({ A, lib, show, id }) {
       ))}
       {A.fields?.length > 0 && <div className="bkfields">{A.fields.map((f, i) => <span key={i}><b className="jpt">{f.jp}</b>{show.ro && f.ro && <i> {f.ro}</i>}{show.vi && f.vi && <small> · {f.vi}</small>}：<u>　　　　</u></span>)}</div>}
       {free.length > 0 && (
-        <div className="bktracks">{free.map((t, i) => <Player key={t} file={trackKey(t, prefix)} lib={lib} autoPlay={false} tts={trackLines(A, t, i, free.length, byTrack)} />)}</div>
+        <div className="bktracks">{free.map((t, i) => <Player book key={t} file={trackKey(t, prefix)} lib={lib} autoPlay={false} tts={trackLines(A, t, i, free.length, byTrack)} />)}</div>
       )}
       {A.words && (
         <div className="bkwords">
@@ -301,7 +317,7 @@ function Act({ A, lib, show, id }) {
       {A.frame?.length > 0 && <div className="bkframes jpt">{A.frame.map((l, i) => <div key={i}>{l}</div>)}</div>}
       {A.model?.length > 0 && <div className="bkmodel">{A.model.map((m, i) => <Line key={i} {...m} show={show} />)}</div>}
       {A.text?.length > 0 && <div className="bktext">{A.text.map((t, i) => <Line key={i} {...t} show={show} />)}</div>}
-      {A.notesAudio && <Player file={trackKey(A.notesAudio, prefix)} lib={lib} autoPlay={false} tts={notesLines(A)} />}
+      {A.notesAudio && <Player book file={trackKey(A.notesAudio, prefix)} lib={lib} autoPlay={false} tts={notesLines(A)} />}
       {A.notes?.length > 0 && <div className="bknotes">{A.notes.map((n, i) => <div key={i} className="bknote"><Line {...n} show={{ ro: show.ro, vi: true }} /></div>)}</div>}
       {A.grammar?.length > 0 && <Grammar list={A.grammar} show={show} />}
       {exKind && <Exercise A={exKind === A.kind ? A : { ...A, kind: exKind }} show={show} />}
@@ -343,6 +359,8 @@ export default function BookPart({ course, book: bk, lesson, stars, onQuiz }) {
   const show = { ro, vi, kana };
   const lib = book.lib || course.audio; // A2-1: mỗi sách một thư mục audio riêng
   const byTrack = useMemo(() => tracksScripts(B), [B]);
+  const prefix = (typeof book.prefix === "function" ? book.prefix(lesson) : book.prefix) || "sa";
+  const rows = useMemo(() => lessonTracks(B, prefix), [B, prefix]);
   const hasKana = useMemo(() => JSON.stringify(B || {}).includes('"kana":'), [B]);
   // Mục lục bên trái: chỉ mở sẵn phần đầu, các phần chưa tới thì đóng để trang không quá dài
   const [openS, setOpenS] = useState(() => new Set([0]));
@@ -378,8 +396,8 @@ export default function BookPart({ course, book: bk, lesson, stars, onQuiz }) {
   if (B === undefined) return <p className="hint">Đang tải bài học…</p>;
   if (!B) return <p className="panel hint">Bài này chưa có phần học theo sách {book.short}.</p>;
   return (
-    <ByTrack.Provider value={byTrack}><Prefix.Provider value={(typeof book.prefix === "function" ? book.prefix(lesson) : book.prefix) || "sa"}>
-    <div className="bklayout">
+    <ByTrack.Provider value={byTrack}><Prefix.Provider value={prefix}>
+    <div className={`bklayout ${lib.pickFolder ? "with-audio" : ""}`}>
     <aside className={`bktoc ${tocOpen ? "open" : ""}`} aria-label="Mục lục bài học">
       <button type="button" className="bktocbtn" aria-expanded={tocOpen} onClick={() => setTocOpen((v) => !v)}>📑 Mục lục <span aria-hidden="true">{tocOpen ? "▴" : "▾"}</span></button>
       <div className="bktoclist">
@@ -434,7 +452,7 @@ export default function BookPart({ course, book: bk, lesson, stars, onQuiz }) {
           <label><input type="checkbox" checked={vi} onChange={(e) => setVi(e.target.checked)} /> Hiện nghĩa tiếng Việt</label>
         </div>
       </div>
-      {lib.pickFolder ? <AudioSetup lib={lib} folder={book.folder || course.folder} /> : <p className="hint">🔊 Khóa này chưa có audio sách: bài nghe dùng giọng đọc tiếng Nhật của trình duyệt{book.audioNote || " với lời thoại chép từ sách"}.</p>}
+      {!lib.pickFolder && <p className="hint">🔊 Khóa này chưa có audio sách: bài nghe dùng giọng đọc tiếng Nhật của trình duyệt{book.audioNote || " với lời thoại chép từ sách"}.</p>}
       {B.sections.map((S, si) => (
         <section key={si} id={`bk-${si}`} className={`panel bksec ${openS.has(si) ? "" : "shut"}`}>
           <h3 id={`bk-${si}-h`} data-toc role="button" tabIndex={0} aria-expanded={openS.has(si)} className="bkfold" onClick={() => toggle(si)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(si); } }}><span className="bkchev" aria-hidden="true">{openS.has(si) ? "▾" : "▸"}</span><span className="bkno">{CIRCLED[S.no] || S.no}</span> <span className="jpt">{S.title.jp}</span>{S.title.ro && <small className="bkro">{S.title.ro}</small>}<small className="bkvi">{S.title.vi}</small>{S.part && <span className="bkcando bkpart2 jpt" title={S.part.vi || ""}>{typeof S.part === "string" ? S.part : S.part.jp}</span>}{S.page && <em className="bkpage">tr.{S.page}</em>}</h3>
@@ -475,6 +493,7 @@ export default function BookPart({ course, book: bk, lesson, stars, onQuiz }) {
         </Link>
       )}
     </div>
+    {lib.pickFolder && <AudioPanel key={lib.slot} lib={lib} folder={book.folder || course.folder} rows={rows} onGo={goTo} />}
     </div>
     </Prefix.Provider></ByTrack.Provider>
   );
