@@ -13,7 +13,7 @@ const SERIF = "'Noto Serif','Noto Serif JP','Times New Roman',serif";
 const JP = "'Noto Serif JP','Yu Mincho','MS Mincho',serif";
 
 function CertSvg({ c, name, svgRef }) {
-  const gs = c.groups || [];
+  const gs = c.groups || [], pro = c.kind === "nghe";
   const colW = Math.min(260, 860 / (gs.length + 1));
   const x0 = (W - colW * (gs.length + 1)) / 2;
   return (
@@ -27,7 +27,7 @@ function CertSvg({ c, name, svgRef }) {
       <rect x="46" y="46" width={W - 92} height={H - 92} fill="url(#xguil)" stroke="#1f3b6e" strokeWidth="1.5" />
       <rect x="70" y="70" width={W - 140} height={H - 140} fill="#fdfbf5" stroke="#b9a46e" strokeWidth="1" />
 
-      <text x={W / 2} y="160" textAnchor="middle" fontFamily={JP} fontSize="30" letterSpacing="6" fill="#1f3b6e">JLPT形式 模擬試験</text>
+      <text x={W / 2} y="160" textAnchor="middle" fontFamily={JP} fontSize="30" letterSpacing="6" fill="#1f3b6e">{pro ? "専門職 模擬試験" : "JLPT形式 模擬試験"}</text>
       <text x={W / 2} y="235" textAnchor="middle" fontFamily={JP} fontSize="64" fontWeight="700" letterSpacing="12" fill="#14274a">合格証明書</text>
       <text x={W / 2} y="285" textAnchor="middle" fontFamily={SERIF} fontSize="26" letterSpacing="3" fill="#33496f">GIẤY CHỨNG NHẬN ĐỖ ĐỀ LUYỆN THI</text>
       <line x1="300" y1="312" x2="900" y2="312" stroke="#b9a46e" strokeWidth="2" />
@@ -69,10 +69,10 @@ function CertSvg({ c, name, svgRef }) {
         <text x="-180" y="-22" textAnchor="middle" fontFamily={JP} fontSize="20" fill="#5a6a85">判定 · Kết quả</text>
         <text x="-180" y="30" textAnchor="middle" fontFamily={JP} fontSize="44" fontWeight="700" fill="#b3261e" letterSpacing="8">合格</text>
         <rect x="30" y="-62" width="300" height="110" fill="none" stroke="#1f3b6e" strokeWidth="2" />
-        <text x="180" y="-22" textAnchor="middle" fontFamily={SERIF} fontSize="20" fill="#5a6a85">CEFR (khung châu Âu)</text>
-        <text x="180" y="30" textAnchor="middle" fontFamily={SERIF} fontSize="44" fontWeight="700" fill="#14274a">{c.cefr || "—"}</text>
+        <text x="180" y="-22" textAnchor="middle" fontFamily={SERIF} fontSize="20" fill="#5a6a85">{pro ? "Mức đỗ" : "CEFR (khung châu Âu)"}</text>
+        <text x="180" y="30" textAnchor="middle" fontFamily={SERIF} fontSize="44" fontWeight="700" fill="#14274a">{pro ? `${c.pass}%` : c.cefr || "—"}</text>
       </g>
-      <text x={W / 2} y="1170" textAnchor="middle" fontFamily={SERIF} fontSize="21" fill="#33496f">Đạt mức đỗ {c.pass}/{c.max} điểm và đủ điểm sàn từng phần theo thang JLPT {c.eq || c.level}.</text>
+      <text x={W / 2} y="1170" textAnchor="middle" fontFamily={SERIF} fontSize="21" fill="#33496f">Đạt mức đỗ {c.pass}/{c.max} điểm{pro ? "." : ` và đủ điểm sàn từng phần theo thang JLPT ${c.eq || c.level}.`}</text>
 
       {/* đơn vị cấp */}
       <text x="160" y="1290" fontFamily={SERIF} fontSize="22" fill="#14274a">Sổ Tay Từ Vựng Teyvat</text>
@@ -83,8 +83,8 @@ function CertSvg({ c, name, svgRef }) {
         <text y="36" textAnchor="middle" fontFamily={JP} fontSize="30" fontWeight="700" fill="#b3261e">合格</text>
       </g>
       <line x1="120" y1="1400" x2={W - 120} y2="1400" stroke="#d8ccaa" />
-      <text x={W / 2} y="1440" textAnchor="middle" fontFamily={SERIF} fontSize="17" fill="#6a7890">Giấy chứng nhận kết quả đề LUYỆN THI tự biên soạn trên trang học tập. Đây KHÔNG phải chứng chỉ JLPT chính thức</text>
-      <text x={W / 2} y="1466" textAnchor="middle" fontFamily={SERIF} fontSize="17" fill="#6a7890">và không do Japan Foundation hay JEES cấp. Điểm được ước tính theo tỉ lệ câu đúng.</text>
+      <text x={W / 2} y="1440" textAnchor="middle" fontFamily={SERIF} fontSize="17" fill="#6a7890">Giấy chứng nhận kết quả đề LUYỆN THI tự biên soạn trên trang học tập. Đây KHÔNG phải chứng chỉ {pro ? "nghề hay chứng nhận 特定技能" : "JLPT"} chính thức</text>
+      <text x={W / 2} y="1466" textAnchor="middle" fontFamily={SERIF} fontSize="17" fill="#6a7890">và không do {pro ? "cơ quan tổ chức kỳ thi" : "Japan Foundation hay JEES"} cấp. Điểm được ước tính theo tỉ lệ câu đúng.</text>
     </svg>
   );
 }

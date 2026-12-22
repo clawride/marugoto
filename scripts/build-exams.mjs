@@ -24,19 +24,20 @@ const EXPECT = {
   // đề cũ (khuôn 2003–2009): 文字・語彙 / 聴解 / 読解・文法
   "kyu-4級": [35, 15, 37], "kyu-3級": [55, 26, 50], "kyu-2級": [65, 28, 57], "kyu-1級": [65, 30, 59],
 };
-const KINDS = ["jlpt", "kyu"], LEVELS = ["N1", "N2", "N3", "N4", "N5"], KYU = ["1級", "2級", "3級", "4級"];
+const KINDS = ["jlpt", "kyu", "nghe"], LEVELS = ["N1", "N2", "N3", "N4", "N5"], KYU = ["1級", "2級", "3級", "4級"];
 
 function checkExam(X) {
   const E = [], W = [];
   for (const k of ["id", "kind", "title"]) if (!X[k]) E.push(`thiếu "${k}"`);
   if (X.kind && !KINDS.includes(X.kind)) E.push(`"kind" phải là ${KINDS.join(" / ")}`);
   if (X.kind === "jlpt" && !LEVELS.includes(X.level)) E.push(`đề JLPT cần "level" N1–N5`);
+  if (X.kind === "nghe" && (!X.scoring || !X.cat || !X.level)) E.push(`đề chuyên môn cần "scoring", "cat" (khu sách trong Thư viện) và "level"`);
   if (X.kind === "kyu" && !X.scoring && !KYU.includes(X.level)) E.push(`đề 級 cần "level" 1級–4級 (thang JLPT cũ) hoặc tự khai "scoring"`);
   const groups = new Set((X.scoring?.groups || (X.kind === "kyu" ? [{ id: "moji" }, { id: "choukai" }, { id: "dokkai" }] : X.level >= "N4" ? [{ id: "gengo" }, { id: "choukai" }] : [{ id: "gengo" }, { id: "dokkai" }, { id: "choukai" }])).map((g) => g.id));
   if (!Array.isArray(X.sections) || !X.sections.length) E.push(`thiếu "sections"`);
   const ids = new Set();
   if (X.era && !["2010", "2020"].includes(X.era)) E.push(`"era" phải là "2010" hoặc "2020"`);
-  const exp = !X.mini && (X.kind === "jlpt" ? EXPECT[X.era === "2010" ? `${X.level}-2010` : X.level] : EXPECT[`kyu-${X.level}`]);
+  const exp = !X.mini && X.kind !== "nghe" && (X.kind === "jlpt" ? EXPECT[X.era === "2010" ? `${X.level}-2010` : X.level] : EXPECT[`kyu-${X.level}`]);
   if (exp && Array.isArray(X.sections)) {
     const got = X.sections.map((S) => (S.parts || []).reduce((a, P) => a + (P.questions || []).length, 0));
     if (got.length !== exp.length || got.some((n, i) => n !== exp[i])) E.push(`đề ${X.level} đầy đủ phải có ${exp.join(" / ")} câu theo từng phần thi (đang có ${got.join(" / ") || 0})`);
@@ -63,6 +64,12 @@ function checkExam(X) {
         (Q.audio || []).forEach((l, i) => { if (!l.jp) E.push(`${aq}.audio[${i}]: thiếu "jp"`); else if (l.words) checkSentence(l, `${aq}.audio[${i}]`, E, W); });
         if (!Q.ex) W.push(`${aq}: chưa có lời giải "ex"`);
         else {
+          // đề chuyên môn: phân tích tình huống, đề bài và từng lựa chọn (đúng/sai vì sao)
+          (Q.scene || []).forEach((s, i) => checkSentence(s, `${aq}.scene[${i}]`, E, W));
+          if (Q.ex.stem) checkSentence(Q.ex.stem, `${aq}.ex.stem`, E, W);
+          if (X.kind === "nghe" && (!Q.ex.stem || !Q.ex.grammar?.length || Q.ex.opts?.length !== Q.choices.length)) E.push(`${aq}: đề chuyên môn cần ex.stem, ex.grammar và ex.opts đủ ${Q.choices.length} lựa chọn`);
+          (Q.ex.opts || []).forEach((o, i) => { checkSentence(o.s, `${aq}.ex.opts[${i}]`, E, W); if (!o.why) E.push(`${aq}.ex.opts[${i}]: thiếu "why"`); if (o.s?.jp !== Q.choices[i]) E.push(`${aq}.ex.opts[${i}]: không khớp lựa chọn`); });
+          if (Q.img && !Q.imgAlt) W.push(`${aq}: hình chưa có mô tả "imgAlt"`);
           if (Q.ex.s) checkSentence(Q.ex.s, `${aq}.ex.s`, E, W);
           if (!Q.ex.vi) W.push(`${aq}: lời giải chưa có "vi"`);
           if (Q.ex.choices && Q.ex.choices.length !== (Q.choices || []).length) E.push(`${aq}: ex.choices phải có đúng ${(Q.choices || []).length} mục`);
@@ -98,6 +105,7 @@ for (const f of entries) {
   if (E.length) { bad += E.length; continue; }
   const n = X.sections.reduce((a, S) => a + S.parts.reduce((b, P) => b + P.questions.length, 0), 0);
   index.push({ id: X.id, kind: X.kind, level: X.level || "", era: X.era || (X.kind === "jlpt" ? "2020" : ""), mini: !!X.mini, title: X.title, jp: X.jp || "", source: X.source || "", note: X.note || "", order: X.order ?? 0, n,
+    ...(X.kind === "nghe" ? { cat: X.cat, pass: X.scoring.pass, learn: X.sections.flatMap((S) => S.parts.map((P) => ({ jp: P.title, vi: P.titleVi, n: P.questions.length, refs: P.learn || [] }))) } : {}),
     minutes: X.sections.reduce((a, S) => a + (S.minutes || 0), 0), sections: X.sections.map((S) => ({ jp: S.jp, minutes: S.minutes || 0, n: S.parts.reduce((b, P) => b + P.questions.length, 0) })) });
   if (!CHECK) fs.writeFileSync(path.join(OUT, `${X.id}.json`), JSON.stringify(X));
 }

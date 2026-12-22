@@ -42,10 +42,22 @@ export default function BookPage() {
           </div>
         </section>
       )}
+      {B.extras.some((x) => x.kt) && (
+        <section className="homesec">
+          <h2 className="a22th"><span>📖 Kiến thức nền</span> <small>đọc hiểu, bảng tóm tắt và bài nghe</small></h2>
+          <div className="lbextras">
+            {B.extras.filter((x) => x.kt).map((x) => (
+              <Link key={x.id} href={`/thu-vien/${B.id}/${x.id}`} className="panel lbextra" onClick={() => sfx.page()}>
+                <span aria-hidden="true">{x.ico}</span><b>{x.vi}</b><small className="jpt">{x.jp}</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="homesec">
         <h2 className="a22th"><span>Tra cứu nhanh</span> <small>Dùng chung cho cả sách</small></h2>
         <div className="lbextras">
-          {B.extras.map((x) => (
+          {B.extras.filter((x) => !x.kt).map((x) => (
             <Link key={x.id} href={`/thu-vien/${B.id}/${x.id}`} className="panel lbextra" onClick={() => sfx.page()}>
               <span aria-hidden="true">{x.ico}</span><b>{x.vi}</b><small className="jpt"><KaigoText text={x.jp} readings={readings} /></small>
             </Link>

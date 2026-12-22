@@ -2,13 +2,33 @@
 // 📚 Trang tra cứu thêm của một cuốn sách (kính ngữ, từ viết tắt, nhân vật…) và bảng tra cứu toàn bộ từ vựng
 import KaigoText from "./KaigoText";
 import practiceReadings from "@/data/readings/kaigo-romaji-practice.json";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import GenshinVocabTable from "@/components/GenshinVocab";
 import Sentence, { ViewBar, say } from "@/components/library/Sentence";
 import { useLibJson, meaning } from "@/components/library/LessonView";
 import { bookById } from "@/lib/library";
+import ExamFor from "@/components/library/ExamFor";
+import { speakLines, stopSpeak } from "@/lib/tts";
 import { sfx } from "@/lib/sfx";
+
+// bài đọc: nghe liền cả bài, tô câu đang đọc
+function Reading({ b }) {
+  const [on, setOn] = useState(-1);
+  const play = async () => {
+    if (on >= 0) { stopSpeak(); setOn(-1); return; }
+    setOn(0);
+    await speakLines(b.items.map((s) => ({ t: s.jp })), { rate: 0.85, onLine: (i) => setOn(i) });
+    setOn(-1);
+  };
+  useEffect(() => () => stopSpeak(), []);
+  return (
+    <section className="panel lbsec" id="bai-doc">
+      <div className="lbdhead"><h2>🎧 {b.h}</h2><button className="chip sm" onClick={play}>{on >= 0 ? "⏹ Dừng" : "▶ Nghe cả bài"}</button></div>
+      {b.items.map((s, i) => <div key={i} className={on === i ? "lbcur" : ""}><Sentence s={s} no={i + 1} /></div>)}
+    </section>
+  );
+}
 
 export function Block({ b, readings }) {
   if (b.t === "text") return (
@@ -37,6 +57,7 @@ export function Block({ b, readings }) {
       </section>
     );
   }
+  if (b.t === "sent" && b.play) return <Reading b={b} />;
   if (b.t === "sent") return (
     <section className="panel lbsec">
       {b.h && <h2>{b.h}</h2>}
@@ -82,6 +103,7 @@ export default function ExtraView({ bookId, id, children }) {
         {X === undefined && <p className="hint" style={{ textAlign: "center" }}>Đang tải…</p>}
         {X === null && <p className="panel lbsec" style={{ textAlign: "center" }}>Không tải được trang này. Hãy kiểm tra mạng rồi tải lại trang.</p>}
         {X?.blocks?.map((b, i) => <Block key={i} b={b} readings={readings} />)}
+        {X && id !== "tu-vung" && B.cat && <ExamFor book={bookId} id={id} />}
       </>}
     </>
   );

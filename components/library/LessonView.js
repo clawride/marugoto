@@ -12,6 +12,9 @@ import Sentence, { ViewBar, say } from "@/components/library/Sentence";
 import { speakLines, stopSpeak } from "@/lib/tts";
 import { bookById, lessonUrl, lessonName } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
+import ExamFor from "@/components/library/ExamFor";
+import Practice from "@/components/library/Practice";
+import { PASS, practiceOf, saveScore } from "@/lib/chuyenmon";
 
 const OFFLINE = process.env.NEXT_PUBLIC_OFFLINE === "1";
 const CIRCLED = "⓪①②③④⑤⑥⑦⑧⑨⑩";
@@ -78,7 +81,7 @@ export default function LessonView({ bookId, n, children }) {
       <div className="lbbar">
         <ViewBar />
         <nav className="lbjump" aria-label="Mục trong bài">
-          {[["tinh-huong", "🎬 Tình huống", 1], ["kien-thuc", "📖 Kiến thức", L?.know?.length], ["thuat-ngu", "🔑 Thuật ngữ", L?.terms?.length], ["mau-cau", "📐 Mẫu câu", 1], ["hoi-thoai", "💬 Hội thoại", L?.dialog?.lines?.length], ["cach-noi", "🗣 Cách nói", L?.phrases?.length], ["tu-vung", "📝 Từ vựng", 1], ["thao-luan", "🤔 Thảo luận", L?.discuss?.length], ["meo", "💡 Mẹo", L?.tips?.length]]
+          {[["tinh-huong", "🎬 Tình huống", 1], ["kien-thuc", "📖 Kiến thức", L?.know?.length], ["chi-tiet", "📌 Chi tiết", L?.facts?.length], ["thuat-ngu", "🔑 Thuật ngữ", L?.terms?.length], ["mau-cau", "📐 Mẫu câu", 1], ["hoi-thoai", "💬 Hội thoại", L?.dialog?.lines?.length], ["cach-noi", "🗣 Cách nói", L?.phrases?.length], ["tu-vung", "📝 Từ vựng", 1], ["thao-luan", "🤔 Thảo luận", L?.discuss?.length], ["meo", "💡 Mẹo", L?.tips?.length], ["bai-tap", "🎯 Luyện tập", 1]]
             .filter((x) => !L || x[2]).map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
         </nav>
       </div>
@@ -97,6 +100,13 @@ export default function LessonView({ bookId, n, children }) {
           <section className="panel lbsec" id="kien-thuc">
             <h2>📖 Kiến thức nền <small>chủ đề của bài đọc trong sách, giải thích ngắn</small></h2>
             {L.know.map((p, i) => <p key={i}>{annotate(p)}</p>)}
+          </section>
+        )}
+
+        {!!L.facts?.length && (
+          <section className="panel lbsec" id="chi-tiet">
+            <h2>📌 Chi tiết trong sách <small>số liệu, chú thích hình và bảng</small></h2>
+            <ul>{L.facts.map((f, i) => <li key={i}>{f.vi} <small className="lbfact"><span className="jpt">{f.jp}</span> (tr. {f.p})</small></li>)}</ul>
           </section>
         )}
 
@@ -178,6 +188,14 @@ export default function LessonView({ bookId, n, children }) {
             <ul>{L.tips.map((t, i) => <li key={i}>{annotate(t)}</li>)}</ul>
           </section>
         )}
+
+        <section className="panel lbsec" id="bai-tap">
+          <h2>🎯 Luyện tập <small>10 câu, đạt {PASS}% thì bài được đánh dấu đã học</small></h2>
+          <Practice load={async () => [L]} n={10} best={practiceOf(S, { book: bookId, n })}
+            onDone={(pct) => update((s) => { saveScore(s, "p", `${bookId}:${n}`, pct); if (pct >= PASS) { s.lib ||= {}; s.lib[bookId] ||= {}; s.lib[bookId][n] ||= Date.now(); } })} />
+        </section>
+
+        <ExamFor book={bookId} id={n} />
 
         {!OFFLINE && (
           <p className="panel lbsec lbtip">🔍 Đang đọc hội thoại trong sách giấy mà gặp câu khó? Dán câu đó vào <Link href="/thu-vien/phan-tich">Đọc &amp; Phân tích</Link> để xem furigana, phiên âm, nghĩa từng từ và ngữ pháp.</p>

@@ -7,9 +7,11 @@ import { useGame } from "@/components/Game";
 import { useSite, useAdmin } from "@/lib/useSite";
 import { EXAM_KINDS, EXAM_INDEX, kindById } from "@/lib/exams";
 import { sfx } from "@/lib/sfx";
+import ProGuide from "@/components/exam/ProGuide";
 import { REVIEW_INDEX } from "@/components/exam/ReviewList";
 
-const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"] };
+const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "安全", "IT"] };
+const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "安全": "An toàn lao động", IT: "Dự án IT" };
 const EQ = { "4級": "N5", "3級": "N4", "2級": "N2", "1級": "N1" }; // ôn thi tương đương cho đề cũ
 const LV_KEY = "exam_level";
 const getLv = () => { try { return localStorage.getItem(LV_KEY) || ""; } catch { return ""; } };
@@ -24,7 +26,7 @@ function ExamCard({ x, S }) {
   const busy = runBusy(x.id);
   const name = x.mini ? "Đề mẫu" : `Đề ${String(x.order || 1).padStart(2, "0")}`;
   const muc = (x.note || "").replace(/^Mức\s*/i, "").split(/\s*[·(]/)[0];
-  const tag = x.mini ? "Rút gọn" : x.era === "2010" ? "Khuôn 2010–2020" : x.kind === "kyu" ? "Khuôn 2003–2009" : "Hiện hành";
+  const tag = x.mini ? "Rút gọn" : x.kind === "nghe" ? `Đỗ từ ${x.pass}%` : x.era === "2010" ? "Khuôn 2010–2020" : x.kind === "kyu" ? "Khuôn 2003–2009" : "Hiện hành";
   const state = busy ? ["run", "▶ Đang làm dở"] : me ? [me.passed ? "pass" : "done", `${me.passed ? "Đỗ · " : ""}Cao nhất ${me.best}`] : ["new", "Chưa làm"];
   return (
     <Link href={`/de-thi/bai/${x.id}`} className="panel excard2" title={x.title} onClick={() => sfx.page()}>
@@ -93,7 +95,7 @@ export default function ExamList({ kind }) {
       <div className="pagehead exlisthd" style={{ marginTop: 10 }}>
         <p style={{ letterSpacing: 3, margin: "0 0 6px" }} className="jpt">{K ? K.jp : "模擬試験 · LUYỆN ĐỀ THI"}</p>
         <h1>{K ? `${K.ico} ${K.name}` : "📝 Luyện Đề Thi"}</h1>
-        <p>Chọn cấp độ rồi chọn đề. Làm câu nào biết đúng sai ngay, hết bài chấm theo thang JLPT và CEFR.</p>
+        <p>Chọn cấp độ rồi chọn đề. Làm câu nào biết đúng sai ngay, {kind === "nghe" ? "kèm lý do từng đáp án đúng hoặc sai. Dưới mỗi đề có danh sách bài nên học." : "hết bài chấm theo thang JLPT và CEFR."}</p>
       </div>
 
       {list === undefined && <p className="hint" style={{ textAlign: "center" }}>Đang tải danh sách đề…</p>}
@@ -106,10 +108,10 @@ export default function ExamList({ kind }) {
             if (!ts.length) return null;
             return (
               <div key={k.id} className="exlvgrp">
-                {!kind && <span className="exlvlab">{k.id === "jlpt" ? "JLPT" : "Đề cũ"}</span>}
+                {!kind && <span className="exlvlab">{k.id === "jlpt" ? "JLPT" : k.id === "nghe" ? "Chuyên môn" : "Đề cũ"}</span>}
                 {ts.map((t) => (
                   <button key={t.lv} type="button" className={t.lv === lv ? "on" : ""} aria-pressed={t.lv === lv} onClick={() => pick(t.lv)}>
-                    {t.lv}<small>{t.n}</small>
+                    {LV_VI[t.lv] || t.lv}<small>{t.n}</small>
                   </button>
                 ))}
               </div>
@@ -121,7 +123,7 @@ export default function ExamList({ kind }) {
       {cur && (
         <section className="exlvsec">
           <div className="exgrid">{shown.map((x) => <ExamCard key={x.id} x={x} S={S} />)}</div>
-          <ReviewLinks lv={lv} reviews={reviews} />
+          {cur.kind === "nghe" ? <ProGuide list={shown} /> : <ReviewLinks lv={lv} reviews={reviews} />}
         </section>
       )}
       {Array.isArray(list) && !tabs.length && <p className="panel lbsec exempty">Chưa có đề nào.</p>}

@@ -12,6 +12,8 @@ import { sfx } from "@/lib/sfx";
 import { examLevelOf } from "@/lib/boards";
 import { examRw } from "@/lib/rewards";
 import { useSite, useAdmin } from "@/lib/useSite";
+import ExplainPro, { LearnRefs } from "@/components/exam/ExplainPro";
+import { StudyPlan, RealCompare } from "@/components/exam/ProGuide";
 import { Ico } from "@/components/Icons";
 
 const KEY = (id) => `exam_run_${id}`;
@@ -51,14 +53,15 @@ function Listen({ Q, qid, real, played, onPlayed }) {
   );
 }
 
-function Explain({ Q, open }) {
+function Explain({ Q, open, ans, refs }) {
   const [show, setShow] = useState(open);
   if (!Q.ex && !Q.audio?.some((l) => l.words)) return null;
   const ex = Q.ex || {};
   return (
     <div className="exex">
       <button className="lbmore" onClick={() => setShow(!show)}>{show ? "▾ Ẩn lời giải" : "▸ Xem lời giải chi tiết"}</button>
-      {show && <>
+      {show && Q.ex?.opts && <ExplainPro Q={Q} ans={ans} refs={refs} />}
+      {show && !Q.ex?.opts && <>
         {!!Q.audio?.length && <div className="exscript"><h5>🎧 Nội dung bài nghe</h5>{Q.audio.map((l, i) => (l.words ? <Sentence key={i} s={l} speaker={l.sp} /> : <p key={i} className="jpt">{l.sp ? `${l.sp}：` : ""}{l.jp}</p>))}</div>}
         {ex.s && <div className="exsent"><h5>📖 Câu hoàn chỉnh</h5><Sentence s={ex.s} defaultOpen /></div>}
         {ex.vi && <p className="exvi">💡 {ex.vi}</p>}
@@ -76,7 +79,7 @@ function Explain({ Q, open }) {
   );
 }
 
-function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlayed, review, gain }) {
+function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlayed, review, gain, refs }) {
   const done = ans != null;
   const showChoices = done || !Q.hideChoices;
   return (
@@ -87,7 +90,8 @@ function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlaye
         {done && !!gain && <span className="exgem" title="Nguyên Thạch nhận được"><Ico id="pgm" /> +{gain}</span>}
       </div>
       {!!Q.audio?.length || Q.audioUrl ? <Listen Q={Q} qid={qid} real={real} played={played} onPlayed={onPlayed} /> : null}
-      {Q.img && <img src={Q.img} alt="" className="exqimg" />}
+      {Q.img && <img src={Q.img} alt={Q.imgAlt || ""} className="exqimg" />}
+      {!!Q.scene?.length && <div className="exscene jpt">{Q.scene.map((s, i) => <p key={i}>{s.jp}</p>)}</div>}
       {Q.q && (Q.audio?.length && !Q.hideChoices && !done && !review
         ? <p className="exqhid">🎧 Câu hỏi được đọc trong bài nghe (như thi thật) — sẽ hiện sau khi bạn trả lời.</p>
         : <p className="exqtext jpt"><QText t={Q.q} /></p>)}
@@ -100,7 +104,7 @@ function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlaye
           </button>
         ))}
       </div>
-      {done && <Explain Q={Q} open={!review} />}
+      {done && <Explain Q={Q} open={!review} ans={ans} refs={refs} />}
     </div>
   );
 }
@@ -181,9 +185,9 @@ export default function ExamPaper({ E }) {
         if (!o.cert || result.total > o.cert.total) {
           const d = new Date(run.finishedAt), pad = (x) => String(x).padStart(2, "0");
           o.cert = {
-            title: E.title, level: E.level, levelLabel: E.kind === "kyu" ? `JLPT cũ ${E.level} → quy đổi ${result.eq}` : `JLPT ${E.level}`,
+            title: E.title, level: E.level, kind: E.kind, levelLabel: E.kind === "nghe" ? E.title : E.kind === "kyu" ? `JLPT cũ ${E.level} → quy đổi ${result.eq}` : `JLPT ${E.level}`,
             eq: result.eq || "", date: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`,
-            no: `TV-${(result.eq || E.level).replace("級", "K")}-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
+            no: `TV-${(E.kind === "nghe" ? "CM" : (result.eq || E.level).replace("級", "K"))}-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
             total: result.total, max: result.max, pass: result.pass, cefr: result.cefr,
             groups: result.groups.map((g) => ({ jp: g.jp, score: g.score, max: g.max })),
             old: result.old ? { total: result.old.total, max: result.old.max } : null,
@@ -220,7 +224,8 @@ export default function ExamPaper({ E }) {
   const played = (qid) => set((r) => { r.played[qid] = true; return r; });
   const reset = () => { if (!confirm("Xóa bài làm hiện tại và làm lại từ đầu?")) return; stopSpeak(); save(E.id, null); runRef.current = null; setRun(null); };
 
-  const K = kindById(E.kind);
+  const K = kindById(E.kind), pro = E.kind === "nghe";
+  const plan = pro && { cat: E.cat, learn: E.sections.flatMap((s) => s.parts.map((P) => ({ jp: P.title, vi: P.titleVi, n: P.questions.length, refs: P.learn }))) };
   const back = <Link href={`/de-thi/${E.kind}`} className="back" onClick={() => sfx.page()}>‹ {K?.name || "Luyện đề thi"}</Link>;
   if (run === undefined) return <p className="hint" style={{ textAlign: "center", marginTop: 40 }}>Đang mở đề…</p>;
   // đề bị quản trị tạm ẩn (quản trị vẫn mở được để kiểm tra)
@@ -250,19 +255,21 @@ export default function ExamPaper({ E }) {
             {sc.eq && <li>Sau đó <b>quy đổi sang JLPT mới {sc.eq}</b> (cấp tương đương chính thức): chấm lại theo thang {JLPT[sc.eq].groups.map((g) => `${g.jp} ${g.max}`).join(" · ")} (tổng 180, đỗ ≥ {JLPT[sc.eq].pass}, có điểm sàn).</li>}
             {!!sc.cefr?.length && <li>Quy đổi CEFR (khung châu Âu) theo bảng chính thức của JLPT{sc.eq ? ` ${sc.eq}` : ""}: {sc.cefr.map(([m, c]) => `≥ ${m}/180 → ${c}`).join(" · ")}</li>}
           </ul>
+          {pro && <><h3>⚖️ So với đề thật</h3><RealCompare id={E.id} /><h3>📚 Học gì để thi đề này</h3><StudyPlan x={plan} /></>}
           <h3>💎 Phần thưởng</h3>
           {(() => { const W = examRw(E, site.examMult); return (
             <ul>
               <li>Mỗi câu <b>trả lời đúng</b>: <b>+{W.first}</b> <Ico id="pgm" /> Nguyên Thạch (làm lại câu đã từng đúng: +{W.again}) và +1 vào <b>Điểm Mạo Hiểm</b>.</li>
-              <li>Nộp hết đề lần đầu: <b>+{W.done}</b> · đỗ lần đầu: <b>+{W.pass}</b> · xuất sắc (từ 90% điểm): <b>+{W.great}</b>. Đỗ còn được cộng điểm xếp hạng, và điểm đề lên bảng <b>Thi thử JLPT</b>.</li>
-              <li>{E.kind === "kyu" ? "Đề cũ 級 khó và dài hơn" : "Đề JLPT"} nên thưởng nhiều hơn các bài luyện thường (đố vui: 10 Nguyên Thạch mỗi câu).</li>
+              <li>Nộp hết đề lần đầu: <b>+{W.done}</b> · đỗ lần đầu: <b>+{W.pass}</b> · xuất sắc (từ 90% điểm): <b>+{W.great}</b>. Đỗ còn được cộng điểm xếp hạng{pro ? "" : <>, và điểm đề lên bảng <b>Thi thử JLPT</b></>}.</li>
+              <li>{pro ? "Đề chuyên môn" : E.kind === "kyu" ? "Đề cũ 級 khó và dài hơn" : "Đề JLPT"} nên thưởng nhiều hơn các bài luyện thường (đố vui: 10 Nguyên Thạch mỗi câu).</li>
             </ul>
           ); })()}
           <h3>📌 Lưu ý</h3>
           <ul>
-            <li>Chọn đáp án là <b>chốt luôn</b>: đáp án đúng và lời giải (phiên âm Latinh, dịch, tách từ) hiện ngay, <b>không sửa được</b> cho đến hết bài.</li>
+            <li>Chọn đáp án là <b>chốt luôn</b>: đáp án đúng và lời giải (phiên âm Latinh, dịch, tách từ{pro ? ", vì sao từng đáp án đúng hoặc sai" : ""}) hiện ngay, <b>không sửa được</b> cho đến hết bài.</li>
             <li>Làm xong phần nào thì nộp phần đó; không quay lại phần trước. Câu bỏ trống tính là sai.</li>
-            <li>Điểm là <b>ước tính</b> theo tỉ lệ câu đúng — JLPT thật dùng phương pháp quy đổi riêng.</li>
+            <li>Điểm là <b>ước tính</b> theo tỉ lệ câu đúng{pro ? "" : ". JLPT thật dùng phương pháp quy đổi riêng"}.</li>
+            {pro && <li>Đề luyện để học, không thay cho quy trình của nơi làm việc hay khóa đào tạo bắt buộc.</li>}
           </ul>
           <div className="exstart">
             <button className="gbtn tri" onClick={() => start("real")}><span className="c" />⏱ Thi thật (tính giờ · nghe 1 lần)</button>
@@ -316,17 +323,17 @@ export default function ExamPaper({ E }) {
                 {b.pass > 0 && <li>Đỗ lần đầu: <b>+{b.pass}</b></li>}
                 {b.great > 0 && <li>Xuất sắc (từ 90% điểm): <b>+{b.great}</b></li>}
               </ul>
-              <small>Mỗi câu đúng cũng được cộng vào <b>Điểm Mạo Hiểm</b>; đỗ đề thi cộng thêm điểm xếp hạng. {E.kind === "kyu" ? "Đề cũ 級" : "Đề JLPT"} thưởng nhiều hơn các bài luyện thường.</small>
+              <small>Mỗi câu đúng cũng được cộng vào <b>Điểm Mạo Hiểm</b>; đỗ đề thi cộng thêm điểm xếp hạng. {pro ? "Đề chuyên môn" : E.kind === "kyu" ? "Đề cũ 級" : "Đề JLPT"} thưởng nhiều hơn các bài luyện thường.</small>
             </div>
           );
         })()}
-        {R.passed && <div className="excertcta panel"><span>🎓</span><div><b>Chúc mừng bạn đã đỗ!</b><p>Bạn nhận được Giấy chứng nhận luyện thi (bố cục kiểu phiếu điểm JLPT) — tải về dạng ảnh PNG.</p></div><Link href={`/de-thi/chung-nhan/${E.id}`} className="gbtn tri" onClick={() => sfx.page()}><span className="c" />Xem giấy chứng nhận</Link></div>}
+        {R.passed && <div className="excertcta panel"><span>🎓</span><div><b>Chúc mừng bạn đã đỗ!</b><p>Bạn nhận được Giấy chứng nhận luyện thi{pro ? "" : " (bố cục kiểu phiếu điểm JLPT)"}, tải về dạng ảnh PNG.</p></div><Link href={`/de-thi/chung-nhan/${E.id}`} className="gbtn tri" onClick={() => sfx.page()}><span className="c" />Xem giấy chứng nhận</Link></div>}
         <div className="exresgrid">
-          <div className="panel excefr">
+          {!pro && <div className="panel excefr">
             <small>Trình độ CEFR (khung châu Âu){R.eq ? ` · theo JLPT ${R.eq}` : ""}</small>
             <b>{R.cefr || "—"}</b>
             <p>{R.cefr ? CEFR_VI[R.cefr] : R.passed ? "Kỳ thi này không quy đổi CEFR" : "Chưa đạt mức đỗ nên chưa quy đổi CEFR"}</p>
-          </div>
+          </div>}
           <div className="panel lbsec" style={{ margin: 0 }}>
             <h3 style={{ marginTop: 0 }}>Điểm từng phần{R.eq ? ` (thang JLPT ${R.eq})` : ""}</h3>
             <table className="vnvocab extab"><tbody>{R.groups.map((g) => (
@@ -350,8 +357,12 @@ export default function ExamPaper({ E }) {
               </tr>
             ))}
           </tbody></table>
-          <p className="hint">Điểm quy đổi tuyến tính theo tỉ lệ câu đúng (ước tính). JLPT thật dùng phương pháp quy đổi cân bằng độ khó nên điểm thật có thể chênh vài điểm.</p>
+          <p className="hint">Điểm quy đổi tuyến tính theo tỉ lệ câu đúng (ước tính).{pro ? "" : " JLPT thật dùng phương pháp quy đổi cân bằng độ khó nên điểm thật có thể chênh vài điểm."}</p>
         </div>
+        {pro && <div className="panel lbsec">
+          <h2>📚 Nên học lại</h2>
+          {R.parts.some((p) => p.wrong) ? [...R.parts].filter((p) => p.wrong).sort((a, b) => b.wrong / b.n - a.wrong / a.n).map((p) => { const P = E.sections[p.si].parts[p.pi]; return <div key={`${p.si}-${p.pi}`} className="xppart"><b>{P.titleVi} <small>sai {p.wrong}/{p.n} câu</small></b><LearnRefs refs={P.learn} label="Học:" /></div>; }) : <p>Bạn không sai phần nào.</p>}
+        </div>}
         <Review E={E} Qs={Qs} answers={run.answers} />
         <div className="lbfoot">
           <Link href={`/de-thi/${E.kind}`} className="chip dk" onClick={() => sfx.page()}>‹ Danh sách đề</Link>
@@ -379,13 +390,13 @@ export default function ExamPaper({ E }) {
         const allDone = pq.every((x) => run.answers[x.id] != null);
         return (
           <section key={pi} className="expart">
-            <h2 className="exparth"><span className="jpt">{P.jp}</span> {P.title && <small>{P.title}</small>}</h2>
+            <h2 className="exparth"><span className="jpt">{P.jp}</span> {P.title && <small>{P.title}{P.titleVi ? ` · ${P.titleVi}` : ""}</small>}</h2>
             {P.instr && <p className="exinstr jpt">{P.instr}</p>}
             {P.instrVi && <p className="exinstrvi">{P.instrVi}</p>}
             <PassageView P={P} revealed={allDone} />
             {pq.map((x) => { no++; return (
               <QuestionCard key={x.id} Q={x.Q} qid={x.id} no={x.Q.no ?? no} ans={run.answers[x.id]} onAnswer={answer}
-                gain={run.gains?.[x.id]} real={real} played={!!run.played[x.id]} onPlayed={played} />
+                refs={P.learn} gain={run.gains?.[x.id]} real={real} played={!!run.played[x.id]} onPlayed={played} />
             ); })}
           </section>
         );
@@ -414,7 +425,7 @@ function Review({ E, Qs, answers }) {
         <div key={x.id}>
           <p className="exrevwhere jpt">{E.sections[x.si].jp} · {x.P.jp}{x.P.title ? ` ${x.P.title}` : ""}</p>
           {x.P.passage && (i === 0 || list[i - 1].P !== x.P) && <PassageView P={x.P} revealed />}
-          <QuestionCard Q={x.Q} qid={x.id} no={x.Q.no ?? x.qi + 1} ans={answers[x.id]} onAnswer={() => {}} locked real={false} played={false} onPlayed={() => {}} review />
+          <QuestionCard Q={x.Q} qid={x.id} no={x.Q.no ?? x.qi + 1} ans={answers[x.id]} onAnswer={() => {}} locked real={false} played={false} onPlayed={() => {}} review refs={x.P.learn} />
         </div>
       ))}
     </section>

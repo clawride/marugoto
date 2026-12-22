@@ -41,6 +41,7 @@ const defaults = () => ({
   cons: {}, // cung mệnh đã kích hoạt: { "c:ID": 0..6 }
   bannerPick: null, // nhân vật 5★ sự kiện đang chọn
   exam: {}, // Luyện đề thi: { [đề]: { best, tries, passed, last: { t, total, passed, cefr, right, count } } }
+  prof: {}, // Chương trình chuyên môn: { p: {"sách:bài": {pct, t}}, s: {"chương trình:chặng": {pct, t}} }
   lib: {}, // Thư viện sách: { [sách]: { [bài]: thời điểm đánh dấu đã học } }
   boss: {}, // { [lesson]: { best: 0..3, cleared: bool, reward: "YYYY-MM-DD" } }
 });

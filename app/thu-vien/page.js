@@ -2,6 +2,7 @@
 // 📚 Thư viện sách: các khu sách (Tiếng Nhật IT, Tiếng Nhật Điều dưỡng…) + công cụ Đọc & Phân tích
 import Link from "next/link";
 import Shelf from "@/components/library/Shelf";
+import Tracks from "@/components/library/Tracks";
 import { CATEGORIES } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
 
@@ -26,6 +27,11 @@ export default function LibraryHome() {
           </Link>
         ))}
       </nav>
+
+      <section className="homesec">
+        <h2 className="a22th"><span>🎯 Chương trình học theo chuyên môn</span> <small>lộ trình theo nghề, có bài luyện và kiểm tra</small></h2>
+        <Tracks />
+      </section>
 
       {CATEGORIES.map((c) => (
         <section key={c.id} className="homesec lbcatsec" id={c.id} style={{ "--el": `rgb(${c.color})` }}>
