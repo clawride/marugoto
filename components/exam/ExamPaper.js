@@ -131,7 +131,10 @@ export default function ExamPaper({ E }) {
   const [run, setRun] = useState(undefined); // undefined = đang đọc lưu trữ
   const runRef = useRef(null);
   const set = useCallback((fn) => setRun((r) => { const n = fn(structuredClone(r)); runRef.current = n; save(E.id, n); return n; }), [E.id]);
-  useEffect(() => { const r = load(E.id); runRef.current = r; setRun(r); return () => stopSpeak(); }, [E.id]);
+  useEffect(() => { let r = load(E.id);
+    // đề đã được thêm câu mới sau lần làm trước: kết quả cũ thiếu câu, cho làm lại từ đầu
+    if (r?.phase === "done" && Qs.some((x) => r.answers?.[x.id] == null)) r = null;
+    runRef.current = r; setRun(r); return () => stopSpeak(); }, [E.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const S = run && E.sections[run.si];
   const secQs = run ? Qs.filter((x) => x.si === run.si) : [];

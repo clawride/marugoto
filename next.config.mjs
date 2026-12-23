@@ -26,6 +26,11 @@ const nextConfig = {
       headers: [{ key: "Service-Worker-Allowed", value: "/gadget" }, { key: "Cache-Control", value: "no-cache" }],
     }];
   },
+  // các đề nghề tách lẻ trước đây đã gộp vào đề chính của từng nghề
+  async redirects() {
+    return [...["doc", "nihongo", "kokka-a", "kokka-b", "kokka-c"].map((k) => [`kaigo-${k}-01`, "kaigo-01"]), ["an-toan-doc-01", "an-toan-01"], ["it-doc-01", "it-01"]]
+      .map(([a, b]) => ({ source: `/de-thi/bai/nghe-${a}`, destination: `/de-thi/bai/nghe-${b}`, permanent: false }));
+  },
   // /gadget → trang tĩnh public/gadget/index.html; bản offline: /vvapi → VOICEVOX Engine trên máy
   async rewrites() {
     return [

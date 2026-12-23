@@ -10,8 +10,8 @@ import { sfx } from "@/lib/sfx";
 import ProGuide from "@/components/exam/ProGuide";
 import { REVIEW_INDEX } from "@/components/exam/ReviewList";
 
-const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "介護福祉士", "安全", "建設（学科）", "建設（実技）", "IT", "介護読解・聴解", "安全読解・聴解", "IT読解・聴解"] };
-const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "介護福祉士": "Chăm sóc: thi quốc gia", "安全": "An toàn lao động", "建設（学科）": "Xây dựng: lý thuyết", "建設（実技）": "Xây dựng: thực hành", IT: "Dự án IT", "介護読解・聴解": "Chăm sóc: đọc và nghe", "安全読解・聴解": "An toàn: đọc và nghe", "IT読解・聴解": "IT: đọc và nghe" };
+const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護", "安全", "建設（学科）", "建設（実技）", "IT"] };
+const LV_VI = { "介護": "Chăm sóc", "安全": "An toàn lao động", "建設（学科）": "Xây dựng: lý thuyết", "建設（実技）": "Xây dựng: thực hành", IT: "Dự án IT" };
 const EQ = { "4級": "N5", "3級": "N4", "2級": "N2", "1級": "N1" }; // ôn thi tương đương cho đề cũ
 const LV_KEY = "exam_level";
 const getLv = () => { try { return localStorage.getItem(LV_KEY) || ""; } catch { return ""; } };
@@ -24,9 +24,8 @@ function runBusy(id) {
 function ExamCard({ x, S }) {
   const me = S?.exam?.[x.id];
   const busy = runBusy(x.id);
-  const part = x.id.match(/-kokka-([abc])-/)?.[1];
-  const name = x.mini ? "Đề mẫu" : part ? `Phần ${part.toUpperCase()}` : `Đề ${String(x.order || 1).padStart(2, "0")}`;
-  const muc = part ? "" : (x.note || "").replace(/^Mức\s*/i, "").split(/\s*[·(]/)[0];
+  const name = x.mini ? "Đề mẫu" : `Đề ${String(x.order || 1).padStart(2, "0")}`;
+  const muc = (x.note || "").replace(/^Mức\s*/i, "").split(/\s*[·(]/)[0];
   const tag = x.mini ? "Rút gọn" : x.kind === "nghe" ? `Đỗ từ ${x.pass}%` : x.era === "2010" ? "Khuôn 2010–2020" : x.kind === "kyu" ? "Khuôn 2003–2009" : "Hiện hành";
   const state = busy ? ["run", "▶ Đang làm dở"] : me ? [me.passed ? "pass" : "done", `${me.passed ? "Đỗ · " : ""}Cao nhất ${me.best}`] : ["new", "Chưa làm"];
   return (
