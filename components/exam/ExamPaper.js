@@ -6,12 +6,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useGame } from "@/components/Game";
 import Sentence, { ViewBar, say } from "@/components/library/Sentence";
-import { speakLines, stopSpeak } from "@/lib/tts";
+import { stopSpeak } from "@/lib/tts";
 import { allQuestions, gradeExam, scoringOf, fmtTime, CEFR_VI, kindById, JLPT } from "@/lib/exams";
 import { sfx } from "@/lib/sfx";
 import { examLevelOf } from "@/lib/boards";
 import { examRw } from "@/lib/rewards";
 import { useSite, useAdmin } from "@/lib/useSite";
+import { useScript, ListenBar, ScriptBox } from "@/components/exam/Script";
 import ExplainPro, { LearnRefs } from "@/components/exam/ExplainPro";
 import { StudyPlan, RealCompare } from "@/components/exam/ProGuide";
 import { Ico } from "@/components/Icons";
@@ -30,40 +31,16 @@ function QText({ t }) {
 }
 const Choice = ({ c }) => (typeof c === "string" && c.startsWith("img:") ? <img src={c.slice(4)} alt="" className="exchimg" /> : <QText t={c} />);
 
-function Listen({ Q, qid, real, played, onPlayed }) {
-  const [on, setOn] = useState(false);
-  const used = real && played;
-  const play = async () => {
-    if (on) { stopSpeak(); setOn(false); return; }
-    if (used) return;
-    setOn(true); onPlayed(qid); sfx.click();
-    if (Q.audioUrl) {
-      const a = new Audio(Q.audioUrl);
-      await new Promise((r) => { a.onended = a.onerror = r; a.play().catch(r); });
-    } else {
-      const sps = [...new Set(Q.audio.map((l) => l.sp || "A"))];
-      await speakLines(Q.audio.map((l) => ({ t: l.jp, sp: l.sp || "A", g: l.g || (sps.indexOf(l.sp || "A") % 2 ? "m" : "f") })), { rate: 0.92 });
-    }
-    setOn(false);
-  };
-  return (
-    <button className={`exlisten ${on ? "on" : ""}`} onClick={play} disabled={used && !on}>
-      {on ? "⏹ Đang phát…" : used ? "🔇 Đã nghe (thi thật: nghe 1 lần)" : "▶ Nghe"}
-    </button>
-  );
-}
-
 function Explain({ Q, open, ans, refs }) {
   const [show, setShow] = useState(open);
-  if (!Q.ex && !Q.audio?.some((l) => l.words)) return null;
-  const ex = Q.ex || {};
+  if (!Q.ex) return null;
+  const ex = Q.ex;
   return (
     <div className="exex">
       <button className="lbmore" onClick={() => setShow(!show)}>{show ? "▾ Ẩn lời giải" : "▸ Xem lời giải chi tiết"}</button>
       {show && Q.ex?.opts && <ExplainPro Q={Q} ans={ans} refs={refs} />}
       {show && !Q.ex?.opts && <>
-        {!!Q.audio?.length && <div className="exscript"><h5>🎧 Nội dung bài nghe</h5>{Q.audio.map((l, i) => (l.words ? <Sentence key={i} s={l} speaker={l.sp} /> : <p key={i} className="jpt">{l.sp ? `${l.sp}：` : ""}{l.jp}</p>))}</div>}
-        {ex.s && <div className="exsent"><h5>📖 Câu hoàn chỉnh</h5><Sentence s={ex.s} defaultOpen /></div>}
+        {ex.s && <div className="exsent"><h5>📖 Câu hoàn chỉnh</h5><Sentence s={ex.s} /></div>}
         {ex.vi && <p className="exvi">💡 {ex.vi}</p>}
         {!!ex.choices?.length && (
           <table className="exchtab"><tbody>{ex.choices.map((c, i) => (
@@ -82,6 +59,10 @@ function Explain({ Q, open, ans, refs }) {
 export function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlayed, review, gain, refs }) {
   const done = ans != null;
   const showChoices = done || !Q.hideChoices;
+  const [script, setScript] = useState(null); // null = tự mở sau khi trả lời
+  const L = useScript(Q, qid, { limited: real && !done, played, onPlayed });
+  const hasScript = !!Q.audio?.length, canShow = hasScript && (done || !real), showScript = canShow && (script ?? done);
+  const box = showScript && <ScriptBox Q={Q} L={L} done={done} />;
   return (
     <div className={`panel exq ${done ? (ans === Q.answer ? "right" : "wrong") : ""}`} id={`q-${qid}`}>
       <div className="exqhead">
@@ -89,7 +70,8 @@ export function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, 
         {done && <b className={ans === Q.answer ? "exok" : "exbad"}>{ans === Q.answer ? "✓ Đúng" : ans === -1 ? "✗ Bỏ trống" : "✗ Sai"}</b>}
         {done && !!gain && <span className="exgem" title="Nguyên Thạch nhận được"><Ico id="pgm" /> +{gain}</span>}
       </div>
-      {!!Q.audio?.length || Q.audioUrl ? <Listen Q={Q} qid={qid} real={real} played={played} onPlayed={onPlayed} /> : null}
+      {hasScript || Q.audioUrl ? <ListenBar L={L} canShow={canShow} show={showScript} onShow={setScript} /> : null}
+      {!done && box}
       {Q.img && <img src={Q.img} alt={Q.imgAlt || ""} className="exqimg" />}
       {!!Q.scene?.length && <div className="exscene jpt">{Q.scene.map((s, i) => <p key={i}>{s.jp}</p>)}</div>}
       {Q.q && (Q.audio?.length && !Q.hideChoices && !done && !review
@@ -104,6 +86,7 @@ export function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, 
           </button>
         ))}
       </div>
+      {done && box}
       {done && <Explain Q={Q} open={!review} ans={ans} refs={refs} />}
     </div>
   );

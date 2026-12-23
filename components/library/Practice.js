@@ -33,7 +33,7 @@ function Why({ q, pick }) {
         ))}</ul></> : <><h5>🧩 Thứ tự trong bài</h5>
         <p className="jpt lbwhyord">{q.chunks.join(" ／ ")}</p>
         <p className="xpwhy">Cụm bổ nghĩa đứng trước cụm được bổ nghĩa, vị ngữ đứng cuối câu. Đôi khi có thể đổi chỗ cụm chỉ thời gian hoặc nơi chốn; đây là thứ tự của câu gốc.</p></>}
-      {q.s && <><h5>📖 {["listen", "cloze", "order"].includes(q.k) ? "Câu đầy đủ" : "Từ này trong câu"}</h5><Sentence s={q.s} defaultOpen /></>}
+      {q.s && <><h5>📖 {["listen", "cloze", "order"].includes(q.k) ? "Câu đầy đủ" : "Từ này trong câu"}</h5><Sentence s={q.s} /></>}
       {g && <><h5>📐 Mẫu ngữ pháp của câu</h5><p className="lbpt"><b className="jpt">{g.p}</b>: {g.vi}{g.use ? `. ${g.use}` : ""}</p></>}
     </div>
   );

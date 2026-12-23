@@ -186,6 +186,7 @@ const lman = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "listen", "ind
 let lsLinked = 0, lsDl = 0, lsFail = 0;
 const lsTodo = [];
 for (const [key, [shard]] of Object.entries(lman)) {
+  if (shard === 0) { lsLinked++; continue; } // đi kèm mã nguồn: public/listen/x
   const d = path.join(LS, `${key}.mp3`);
   if (fs.existsSync(d)) { lsLinked++; continue; }
   const local = path.join(LISTEN_DIR, `shard-${shard}`, `${key}.mp3`);

@@ -76,7 +76,7 @@ export function WordTable({ words }) {
   );
 }
 
-export default function Sentence({ s, no, speaker, defaultOpen = null }) {
+export default function Sentence({ s, no, speaker, defaultOpen = null, onSay }) {
   const [v] = useLibView();
   const [open, setOpen] = useState(defaultOpen); // null = theo cài đặt chung
   const show = open ?? v.words;
@@ -87,11 +87,11 @@ export default function Sentence({ s, no, speaker, defaultOpen = null }) {
         {no != null && <span className="lbno">{no}</span>}
         {speaker && <span className="lbsp">{speaker}</span>}
         <span className="jpt lbtext">{<JpText s={s} furi={v.furi} />}</span>
-        <button className="lbspk" onClick={() => say(s.jp)} aria-label="Nghe câu này" title="Nghe">🔊</button>
+        <button className="lbspk" onClick={() => (onSay ? onSay() : say(s.jp))} aria-label="Nghe câu này" title="Nghe">🔊</button>
       </div>
       {v.ro && s.ro && <div className="lbro">{s.ro}</div>}
       {v.vi && s.vi && <div className="lbvi">{s.vi}</div>}
-      {hasMore && <button className="lbmore" onClick={() => setOpen(!show)} aria-expanded={show}>{show ? "▾ Ẩn phân tích" : "▸ Tách từ & ngữ pháp"}</button>}
+      {hasMore && <button className="lbmore" onClick={() => setOpen(!show)} aria-expanded={show}>{show ? "➖ Thu gọn tách từ" : "➕ Tách từ & ngữ pháp"}</button>}
       {show && (
         <div className="lbana">
           <WordTable words={s.words} />

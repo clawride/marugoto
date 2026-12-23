@@ -29,6 +29,22 @@ for (const T of TRACKS) {
   }
 }
 for (const B of TRACKS.flatMap((T) => booksIn(T.cat))) for (const x of B.extras) if (!fs.existsSync(`public/library/${B.id}/${x.id === "tu-vung" ? "vocab" : x.id}.json`)) err.push(`${B.id}: thiếu dữ liệu trang ${x.id}`);
+// câu nghe trong đề nghề: dòng nào cũng phải có Latinh, dịch, tách từ và file giọng đọc tạo sẵn
+const man = JSON.parse(fs.readFileSync("public/listen/index.json", "utf8"));
+const { listenKey } = await import(pathToFileURL(path.resolve("lib/listenKey.js")).href), { examLines } = await import("../lib/listenSources.js");
+let heard = 0;
+const walk = (o, f) => {
+  if (!o || typeof o !== "object") return;
+  if (Array.isArray(o.audio) && o.choices) {
+    heard++;
+    for (const l of o.audio) if (!l.vi || !l.ro || !l.words?.length) err.push(`${f}: dòng nghe thiếu Latinh, dịch hoặc tách từ: ${l.jp}`);
+    const k = listenKey(examLines(o));
+    if (!man[k] || !fs.existsSync(`public/listen/x/${k}.mp3`)) err.push(`${f}: chưa có file giọng đọc: ${o.q} (chạy scripts/gen-listen.mjs --exams nghe-,/ot-)`);
+  }
+  for (const k in o) walk(o[k], f);
+};
+for (const d of ["data/exams", "data/exams/on-thi"]) for (const f of fs.readdirSync(d)) if (/^(nghe-|ot-).*\.json$/.test(f)) walk(JSON.parse(fs.readFileSync(`${d}/${f}`, "utf8")), f);
+console.log(`${heard} câu nghe trong đề nghề và bài ôn`);
 console.log(`${TRACKS.length} chương trình, ${quizzes} đề thử`, kinds);
 if (err.length) { console.error([...new Set(err)].slice(0, 30).join("\n")); process.exit(1); }
 console.log("✓ Không có lỗi");

@@ -1,6 +1,7 @@
 // Tạo sẵn audio cho BÀI NGHE (kịch bản đọc bằng giọng máy) → mỗi kịch bản MỘT file mp3, mục lục public/listen/index.json
 //   node --no-warnings scripts/gen-listen.mjs --dry                       (chỉ đếm số kịch bản / câu / ký tự)
 //   node --no-warnings scripts/gen-listen.mjs --out D:/listen --limit 20   (thử 20 kịch bản đầu)
+//   node --no-warnings scripts/gen-listen.mjs --exams nghe-,/ot-            (chỉ câu nghe trong đề có tên khớp → public/listen/x, đi kèm mã nguồn)
 //   node --no-warnings scripts/gen-listen.mjs --out D:/listen              (tạo tất cả; chạy lại sẽ tiếp tục từ chỗ dừng)
 // Cần VOICEVOX Engine đang chạy (mặc định http://127.0.0.1:50021) và ffmpeg.
 // File mp3 chia vào các thư mục shard-1, shard-2… (mỗi shard ≤ 900 file, để tải lên mỗi GitHub Release `voice-listen-<n>`).
@@ -11,7 +12,7 @@ import os from "os";
 import { execFileSync } from "child_process";
 import { FAM, styleOf, tuneOf } from "../lib/voiceCast.js";
 import { castLines, listenKey, LISTEN_SPEED } from "../lib/listenKey.js";
-import { scriptLines, wordLines, notesLines, sampleLines } from "../lib/listenSources.js";
+import { scriptLines, wordLines, notesLines, sampleLines, examLines } from "../lib/listenSources.js";
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const has = (k) => process.argv.includes(`--${k}`);
@@ -26,6 +27,7 @@ const MAXL = +arg("max-lines", "0"); // sau ngần này câu MỚI thì thoát (
 let fresh = 0;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const OUT = path.resolve(arg("out", path.join(ROOT, ".tmp", "listen-out")));
+const EXAMS = arg("exams", ""), LOCAL = path.join(ROOT, "public", "listen", "x");
 const MAN = path.join(ROOT, "public", "listen", "index.json");
 
 // ——— 1. gom kịch bản từ dữ liệu ———
@@ -40,6 +42,7 @@ const isLine = (x) => x && typeof x === "object" && typeof x.t === "string";
 function walk(o, src) {
   if (Array.isArray(o)) { o.forEach((x) => walk(x, src)); return; }
   if (!o || typeof o !== "object") return;
+  if (EXAMS) { if (Array.isArray(o.audio) && o.audio.length && o.audio.every((l) => l?.jp)) add(examLines(o), src); for (const k in o) walk(o[k], src); return; }
   if (Array.isArray(o.tts) && o.tts.every(isLine)) add(o.tts, src);
   if (Array.isArray(o.lines) && o.lines.length && o.lines.every(isLine) && o.lines.some((l) => l.sp)) add(o.lines, src);
   if (Array.isArray(o.scripts)) for (const s of o.scripts) add(scriptLines(s), src);
@@ -55,8 +58,10 @@ const scan = (dir) => {
     else if (e.name.endsWith(".json")) { try { walk(JSON.parse(fs.readFileSync(p, "utf8")), path.relative(ROOT, p).replace(/\\/g, "/")); } catch { /* bỏ qua file không đọc được */ } }
   }
 };
-scan(path.join(ROOT, "data"));
-scan(path.join(ROOT, "public", "book"));
+if (EXAMS) for (const d of ["data/exams", "data/exams/on-thi"]) for (const f of fs.readdirSync(path.join(ROOT, d))) {
+  if (f.endsWith(".json") && EXAMS.split(",").some((x) => `/${f}`.includes(x))) walk(JSON.parse(fs.readFileSync(path.join(ROOT, d, f), "utf8")), `${d}/${f}`);
+}
+else { scan(path.join(ROOT, "data")); scan(path.join(ROOT, "public", "book")); }
 
 const all = [...scripts.entries()];
 const nLines = all.reduce((a, [, s]) => a + s.lines.length, 0), nChars = all.reduce((a, [, s]) => a + s.lines.reduce((b, l) => b + l.t.length, 0), 0);
@@ -76,10 +81,14 @@ fs.mkdirSync(cache, { recursive: true });
 const pcmOf = (wav) => { let p = 12; while (p < wav.length) { const id = wav.toString("ascii", p, p + 4), size = wav.readUInt32LE(p + 4); if (id === "data") return wav.subarray(p + 8, p + 8 + size); p += 8 + size + (size & 1); } throw new Error("WAV không có dữ liệu"); };
 const wavOf = (pcm, rate = 24000) => { const h = Buffer.alloc(44); h.write("RIFF", 0); h.writeUInt32LE(36 + pcm.length, 4); h.write("WAVEfmt ", 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40); return Buffer.concat([h, pcm]); };
 
+// chữ VOICEVOX đọc sai → chữ thay thế khi tạo tiếng (mã kịch bản vẫn tính theo chữ gốc)
+const READ = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "listen-read.json"), "utf8"));
+const fixRead = (t) => Object.entries(READ).reduce((a, [k, v]) => a.replaceAll(k, v), t);
 async function synthOnce(fam, text) {
   const c = { fam, p: 0, i: 1, s: LISTEN_SPEED };
   const f = FAM[fam], [style, fallbackId] = styleOf(c, undefined), tn = tuneOf(c, undefined, 1);
   const id = ids.get(`${f.n}|${style}`) ?? fallbackId;
+  text = fixRead(text);
   const rq = await fetch(`${ENGINE}/audio_query?speaker=${id}&text=${encodeURIComponent(text)}`, { method: "POST" });
   if (!rq.ok) throw new Error(`audio_query ${rq.status}`);
   const q = await rq.json();
@@ -106,7 +115,7 @@ const shardOf = (i) => Math.floor(i / PER_SHARD) + 1;
 let made = 0, skipped = 0, secs = 0;
 const t0 = Date.now();
 for (const [i, [key, s]] of todo.entries()) {
-  const shard = shardOf(i), dir = path.join(OUT, `shard-${shard}`);
+  const shard = EXAMS ? 0 : shardOf(i), dir = EXAMS ? LOCAL : path.join(OUT, `shard-${shard}`);
   fs.mkdirSync(dir, { recursive: true });
   const out = path.join(dir, `${key}.mp3`);
   if (man[key] && fs.existsSync(out)) { skipped++; continue; }
