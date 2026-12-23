@@ -1,2627 +1,4650 @@
 {
-  "n": 11,
-  "scene": "Buổi họp review source code của SuperTrans. Saitō, người review phía KMS, lần lượt chỉ ra những chỗ chưa theo quy ước lập trình: tên method viết hoa sai, thụt lề 3 khoảng trắng thay vì 4, thiếu final cho biến trong vòng for mở rộng, phần header của class viết bằng tiếng Anh thay vì tiếng Nhật, khai báo biến mà không có comment. An ghi nhận, hứa sửa và rà soát toàn bộ code để sửa các chỗ tương tự (横展開), đồng thời xin lỗi vì còn sót những lỗi cơ bản.",
-  "people": [
-    {
-      "name": "斎藤",
-      "ro": "Saitoo",
-      "role": "PM phía khách hàng KMS, người review source code và chỉ ra lỗi vi phạm quy ước"
-    },
-    {
-      "name": "アン",
-      "ro": "An",
-      "role": "PM của DKH, tiếp nhận chỉ trích, hứa sửa và rà soát toàn bộ"
-    }
-  ],
-  "goals": [
-    "Hiểu vì sao cần coding convention và năm nhóm quy ước chính (cấu trúc file, đặt tên, bố cục/thụt lề, comment, xử lý lỗi).",
-    "Đọc được bảng hỏi đáp và bảng quản lý kết quả review (ID, loại, nội dung, trả lời, trạng thái 対応済・保留・取り下げ).",
-    "Tiếp nhận chỉ trích trong buổi review code, hứa sửa, rà soát lỗi tương tự và xin lỗi đúng mực bằng tiếng Nhật."
-  ],
-  "know": [
-    "Phần lớn chi phí trong vòng đời một hệ thống không nằm ở lúc phát triển mà ở giai đoạn vận hành và bảo trì (運用保守), khi người đọc code thường không phải người viết ra nó. Coding convention (コーディング規約) giúp mọi người viết code theo cùng một kiểu, nên code dễ đọc (可読性), dễ sửa, dễ review và ít lỗi hơn. Với khách Nhật, việc tuân thủ quy ước còn được xem là thước đo độ cẩn thận của đội offshore: lỗi hình thức nhỏ cũng làm khách mất niềm tin vào chất lượng tổng thể.",
-    "Một bộ quy ước thường gồm năm nhóm: cấu trúc file (một file một class, thứ tự khai báo, header của file/class), đặt tên (命名規約: camelCase cho biến và method, PascalCase cho class, hằng số viết hoa…), bố cục (thụt lề bao nhiêu khoảng trắng, độ dài dòng tối đa, vị trí dấu ngoặc), comment (viết gì, viết bằng ngôn ngữ nào, comment cho method công khai) và xử lý lỗi/ngoại lệ (không bắt Exception chung chung, không bỏ trống khối catch, giải phóng tài nguyên). Nhiều khách Nhật yêu cầu comment và header viết bằng tiếng Nhật vì người bảo trì sau này là người Nhật.",
-    "Trước khi code, hai bên nên thống nhất các điểm chưa rõ của quy ước qua bảng hỏi đáp (Q&A表). Sau mỗi buổi review, kết quả được ghi vào bảng quản lý chỉ trích: ID, loại chỉ trích (vi phạm quy ước, lỗi logic, đề xuất cải thiện…), nội dung, câu trả lời của bên sửa, trạng thái (対応済 = đã sửa, 保留 = tạm hoãn, 取り下げ = người review rút lại). Khi bị chỉ ra một lỗi, phải 横展開 (= 水平展開): tìm và sửa tất cả các chỗ tương tự trong toàn bộ source, không chỉ đúng dòng được chỉ ra.",
-    "Cách hiệu quả nhất là đưa quy ước vào công cụ: formatter tự định dạng khi lưu file, linter và công cụ phân tích tĩnh (静的解析) chạy trong CI để chặn lỗi trước khi tạo pull request. Như vậy buổi review với khách có thể tập trung vào logic và thiết kế, thay vì những lỗi máy có thể bắt được."
-  ],
-  "terms": [
-    {
-      "w": "コーディング規約",
-      "r": "コーディングきやく",
-      "ro": "koodingu kiyaku",
-      "en": "coding convention",
-      "vi": "Bộ quy tắc chung về cách viết code trong dự án: đặt tên, thụt lề, comment, xử lý lỗi… Thường do khách hàng đưa ra dưới dạng file Excel hoặc Word."
-    },
-    {
-      "w": "命名規約",
-      "r": "めいめいきやく",
-      "ro": "meimei kiyaku",
-      "en": "naming convention",
-      "vi": "Quy tắc đặt tên cho class, method, biến, hằng số, file. Ví dụ: class viết PascalCase (UserService), method và biến viết camelCase (getUserName), hằng số viết hoa (MAX_RETRY)."
-    },
-    {
-      "w": "可読性",
-      "r": "かどくせい",
-      "ro": "kadokusei",
-      "en": "readability",
-      "vi": "Mức độ dễ đọc, dễ hiểu của source code. Tên biến rõ nghĩa, hàm ngắn, comment đúng chỗ giúp tăng 可読性 và giảm chi phí bảo trì."
-    },
-    {
-      "w": "横展開",
-      "r": "よこてんかい",
-      "ro": "yokotenkai",
-      "en": "horizontal deployment (of a fix)",
-      "vi": "Khi phát hiện một lỗi, tìm và áp dụng cách sửa cho tất cả các chỗ tương tự trong hệ thống. Ví dụ: bị chỉ ra một method thiếu kiểm tra null thì rà soát mọi method cùng kiểu. Còn gọi là 水平展開."
-    },
-    {
-      "w": "クラス・メソッド・変数",
-      "r": "クラス・メソッド・へんすう",
-      "ro": "kurasu, mesoddo, hensuu",
-      "en": "class, method, variable",
-      "vi": "Ba đơn vị cơ bản của code hướng đối tượng: class là khuôn mẫu, method là hành vi (hàm) của class, biến là nơi chứa giá trị. Mỗi loại có quy tắc đặt tên riêng trong 命名規約."
-    },
-    {
-      "w": "コンパイラ",
-      "r": "",
-      "ro": "konpaira",
-      "en": "compiler",
-      "vi": "Chương trình dịch source code sang mã máy hoặc bytecode. Cảnh báo của compiler (warning) cũng nên được xử lý hết trước khi giao code cho khách."
-    },
-    {
-      "w": "静的解析",
-      "r": "せいてきかいせき",
-      "ro": "seiteki kaiseki",
-      "en": "static analysis",
-      "vi": "Phân tích source code mà không cần chạy chương trình, để tìm vi phạm quy ước và lỗi tiềm ẩn. Ví dụ: Checkstyle, ESLint, SonarQube chạy tự động trong CI."
-    }
-  ],
-  "grammar": [
-    {
-      "no": 1,
-      "p": "原則として、〇〇。",
-      "ro": "Gensoku to shite, 〇〇.",
-      "vi": "Theo nguyên tắc, 〇〇.",
-      "form": "原則として + câu nêu quy định chung",
-      "use": "Nêu quy tắc chung áp dụng cho đa số trường hợp, đồng thời ngầm hiểu là có thể có ngoại lệ. Hay dùng khi giải thích quy ước, quy định dự án.",
-      "notes": [
-        "Hay đi với 〜ことになっている, 〜とする, 〜してください.",
-        "Muốn nêu ngoại lệ: ただし、〜の場合はこの限りではありません。"
-      ],
-      "ex": [
-        {
-          "jp": "原則として、変数名はキャメルケースで書くことになっています。",
-          "ro": "Gensoku to shite, hensuumei wa kyamerukeesu de kaku koto ni natte imasu.",
-          "vi": "Theo nguyên tắc, tên biến được quy định là viết theo kiểu camelCase.",
-          "pt": "原則として đứng đầu câu, báo hiệu đây là quy tắc chung; 〜ことになっています nói về quy định đã có sẵn.",
-          "words": [
-            {
-              "w": "原則",
-              "r": "げんそく",
-              "ro": "gensoku",
-              "pos": "danh từ",
-              "vi": "nguyên tắc"
-            },
-            {
-              "w": "として",
-              "ro": "to shite",
-              "pos": "trợ từ",
-              "vi": "với tư cách là (原則として = theo nguyên tắc)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "変数名",
-              "r": "へんすうめい",
-              "ro": "hensuumei",
-              "pos": "danh từ",
-              "vi": "tên biến"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "キャメルケース",
-              "ro": "kyamerukeesu",
-              "pos": "danh từ",
-              "vi": "kiểu viết camelCase"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ từ",
-              "vi": "bằng (cách thức)"
-            },
-            {
-              "w": "書く",
-              "r": "かく",
-              "ro": "kaku",
-              "pos": "động từ",
-              "vi": "viết"
-            },
-            {
-              "w": "ことになっています",
-              "ro": "koto ni natte imasu",
-              "pos": "cụm cố định",
-              "vi": "được quy định là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "原則として、マジックナンバーは使わず、定数として定義してください。",
-          "ro": "Gensoku to shite, majikku nanbaa wa tsukawazu, teisuu to shite teigi shite kudasai.",
-          "vi": "Theo nguyên tắc, không dùng số viết thẳng trong code mà hãy định nghĩa thành hằng số.",
-          "pt": "〜ず、〜 là cách nói trang trọng của 〜ないで; として thứ hai nghĩa là 'như là, dưới dạng'.",
-          "words": [
-            {
-              "w": "原則",
-              "r": "げんそく",
-              "ro": "gensoku",
-              "pos": "danh từ",
-              "vi": "nguyên tắc"
-            },
-            {
-              "w": "として",
-              "ro": "to shite",
-              "pos": "trợ từ",
-              "vi": "theo"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "マジックナンバー",
-              "ro": "majikku nanbaa",
-              "pos": "danh từ",
-              "vi": "số \"ma thuật\" (giá trị số viết thẳng trong code)"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "使わず",
-              "r": "つかわず",
-              "ro": "tsukawazu",
-              "pos": "động từ",
-              "base": "使う",
-              "vi": "không dùng (văn viết của 使わないで)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "定数",
-              "r": "ていすう",
-              "ro": "teisuu",
-              "pos": "danh từ",
-              "vi": "hằng số"
-            },
-            {
-              "w": "として",
-              "ro": "to shite",
-              "pos": "trợ từ",
-              "vi": "như là"
-            },
-            {
-              "w": "定義して",
-              "r": "ていぎして",
-              "ro": "teigi shite",
-              "pos": "động từ",
-              "base": "定義する",
-              "vi": "định nghĩa"
-            },
-            {
-              "w": "ください",
-              "ro": "kudasai",
-              "pos": "động từ",
-              "base": "くださる",
-              "vi": "xin hãy"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "p": "〇〇ないか見直します。",
-      "ro": "〇〇 nai ka minaoshimasu.",
-      "vi": "Rà soát lại xem có 〇〇 hay không.",
-      "form": "Danh từ + が + ないか / động từ thể ない + か + 見直す (確認する・チェックする)",
-      "use": "Dùng khi hứa hoặc yêu cầu kiểm tra lại toàn bộ để tìm lỗi tương tự. Nghe chủ động và có trách nhiệm, rất hợp sau khi bị chỉ ra lỗi.",
-      "notes": [
-        "ないか ở đây không phải phủ định mà là 'liệu có … không' (lo rằng có thể có).",
-        "Gần nghĩa: 〜ないかチェックする, 〜ないか確認する, 〜ないか洗い出す."
-      ],
-      "ex": [
-        {
-          "jp": "ほかのクラスにも同じ命名ミスがないか見直します。",
-          "ro": "Hoka no kurasu ni mo onaji meimei misu ga nai ka minaoshimasu.",
-          "vi": "Chúng tôi sẽ rà soát xem các class khác có lỗi đặt tên tương tự không.",
-          "pt": "〜がないか見直す: hứa tìm lỗi cùng loại ở chỗ khác (横展開).",
-          "words": [
-            {
-              "w": "ほか",
-              "ro": "hoka",
-              "pos": "danh từ",
-              "vi": "khác"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "クラス",
-              "ro": "kurasu",
-              "pos": "danh từ",
-              "vi": "lớp (class)"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "ở"
-            },
-            {
-              "w": "も",
-              "ro": "mo",
-              "pos": "trợ từ",
-              "vi": "cũng"
-            },
-            {
-              "w": "同じ",
-              "r": "おなじ",
-              "ro": "onaji",
-              "pos": "tính từ な",
-              "vi": "giống"
-            },
-            {
-              "w": "命名",
-              "r": "めいめい",
-              "ro": "meimei",
-              "pos": "danh từ",
-              "vi": "đặt tên"
-            },
-            {
-              "w": "ミス",
-              "ro": "misu",
-              "pos": "danh từ",
-              "vi": "lỗi"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "ない",
-              "ro": "nai",
-              "pos": "tính từ い",
-              "vi": "không có"
-            },
-            {
-              "w": "か",
-              "ro": "ka",
-              "pos": "trợ từ",
-              "vi": "hay không"
-            },
-            {
-              "w": "見直します",
-              "r": "みなおします",
-              "ro": "minaoshimasu",
-              "pos": "động từ",
-              "base": "見直す",
-              "vi": "rà soát lại"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "リリース前に、ログにパスワードが出力されていないか見直してください。",
-          "ro": "Ririisu mae ni, rogu ni pasuwaado ga shutsuryoku sarete inai ka minaoshite kudasai.",
-          "vi": "Trước khi phát hành, hãy rà soát xem mật khẩu có bị ghi ra log không.",
-          "pt": "Động từ thể ない + か + 見直す; dạng nhờ người khác: 見直してください.",
-          "words": [
-            {
-              "w": "リリース",
-              "ro": "ririisu",
-              "pos": "danh từ",
-              "vi": "phát hành (release)"
-            },
-            {
-              "w": "前",
-              "r": "まえ",
-              "ro": "mae",
-              "pos": "danh từ",
-              "vi": "trước"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "chỉ thời điểm"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "ログ",
-              "ro": "rogu",
-              "pos": "danh từ",
-              "vi": "log"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "vào"
-            },
-            {
-              "w": "パスワード",
-              "ro": "pasuwaado",
-              "pos": "danh từ",
-              "vi": "mật khẩu"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "出力されて",
-              "r": "しゅつりょくされて",
-              "ro": "shutsuryoku sarete",
-              "pos": "động từ",
-              "base": "出力する",
-              "vi": "bị xuất ra"
-            },
-            {
-              "w": "いない",
-              "ro": "inai",
-              "pos": "động từ",
-              "base": "いる",
-              "vi": "không (đang ở trạng thái)"
-            },
-            {
-              "w": "か",
-              "ro": "ka",
-              "pos": "trợ từ",
-              "vi": "hay không"
-            },
-            {
-              "w": "見直して",
-              "r": "みなおして",
-              "ro": "minaoshite",
-              "pos": "động từ",
-              "base": "見直す",
-              "vi": "rà soát"
-            },
-            {
-              "w": "ください",
-              "ro": "kudasai",
-              "pos": "động từ",
-              "base": "くださる",
-              "vi": "xin hãy"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "p": "〇〇次第、〇〇。",
-      "ro": "〇〇 shidai, 〇〇.",
-      "vi": "Ngay khi 〇〇 xong thì 〇〇.",
-      "form": "Động từ thể ます bỏ ます / danh động từ + 次第、+ hành động tiếp theo",
-      "use": "Hứa sẽ làm việc B ngay sau khi việc A xong. Lịch sự, rất hay dùng trong email và họp để báo kế hoạch xử lý.",
-      "notes": [
-        "Vế sau là ý chí hoặc yêu cầu (〜します、〜いたします、〜ください), không dùng để kể chuyện đã xảy ra.",
-        "Hay gặp: 確認次第, 完了次第, 決まり次第, 終わり次第, 分かり次第."
-      ],
-      "ex": [
-        {
-          "jp": "修正が終わり次第、プルリクエストを出します。",
-          "ro": "Shuusei ga owari shidai, puru rikuesuto o dashimasu.",
-          "vi": "Ngay khi sửa xong, tôi sẽ gửi pull request.",
-          "pt": "終わり (thể ます bỏ ます) + 次第: việc sau làm ngay khi việc trước hoàn tất.",
-          "words": [
-            {
-              "w": "修正",
-              "r": "しゅうせい",
-              "ro": "shuusei",
-              "pos": "danh từ",
-              "vi": "việc sửa"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "終わり",
-              "r": "おわり",
-              "ro": "owari",
-              "pos": "động từ",
-              "base": "終わる",
-              "vi": "kết thúc (thể ます bỏ ます)"
-            },
-            {
-              "w": "次第",
-              "r": "しだい",
-              "ro": "shidai",
-              "pos": "hậu tố",
-              "vi": "ngay khi"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "プルリクエスト",
-              "ro": "puru rikuesuto",
-              "pos": "danh từ",
-              "vi": "pull request"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ đối tượng"
-            },
-            {
-              "w": "出します",
-              "r": "だします",
-              "ro": "dashimasu",
-              "pos": "động từ",
-              "base": "出す",
-              "vi": "gửi, đưa ra"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "指摘内容を確認次第、管理表に回答を記入します。",
-          "ro": "Shiteki naiyoo o kakunin shidai, kanrihyoo ni kaitoo o kinyuu shimasu.",
-          "vi": "Ngay khi xác nhận xong nội dung chỉ trích, tôi sẽ ghi câu trả lời vào bảng quản lý.",
-          "pt": "Danh động từ 確認 + 次第 (không cần する). Câu điển hình khi xử lý bảng quản lý kết quả review.",
-          "words": [
-            {
-              "w": "指摘",
-              "r": "してき",
-              "ro": "shiteki",
-              "pos": "danh từ",
-              "vi": "điểm được chỉ ra"
-            },
-            {
-              "w": "内容",
-              "r": "ないよう",
-              "ro": "naiyoo",
-              "pos": "danh từ",
-              "vi": "nội dung"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ đối tượng"
-            },
-            {
-              "w": "確認",
-              "r": "かくにん",
-              "ro": "kakunin",
-              "pos": "danh từ",
-              "vi": "xác nhận"
-            },
-            {
-              "w": "次第",
-              "r": "しだい",
-              "ro": "shidai",
-              "pos": "hậu tố",
-              "vi": "ngay khi"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "管理表",
-              "r": "かんりひょう",
-              "ro": "kanrihyoo",
-              "pos": "danh từ",
-              "vi": "bảng quản lý"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "vào"
-            },
-            {
-              "w": "回答",
-              "r": "かいとう",
-              "ro": "kaitoo",
-              "pos": "danh từ",
-              "vi": "câu trả lời"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ đối tượng"
-            },
-            {
-              "w": "記入します",
-              "r": "きにゅうします",
-              "ro": "kinyuu shimasu",
-              "pos": "động từ",
-              "base": "記入する",
-              "vi": "ghi vào"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 4,
-      "p": "本来であれば、〇〇べき〇〇も残っており、申し訳ございませんでした。",
-      "ro": "Honrai de areba, 〇〇 beki 〇〇 mo nokotte ori, mooshiwake gozaimasen deshita.",
-      "vi": "Lẽ ra phải 〇〇, vậy mà vẫn còn sót 〇〇, chúng tôi thành thật xin lỗi.",
-      "form": "本来であれば、+ động từ thể từ điển + べき + danh từ (lỗi, điểm…) + も残っており、申し訳ございませんでした",
-      "use": "Xin lỗi về những lỗi lẽ ra bên mình phải tự phát hiện và sửa trước khi giao cho khách. Thể hiện mình hiểu rõ trách nhiệm, không chỉ xin lỗi chung chung.",
-      "notes": [
-        "本来 = vốn dĩ, đáng lẽ; であれば là dạng trang trọng của なら.",
-        "残っており là thể nối trang trọng của 残っていて (おる = khiêm nhường ngữ của いる).",
-        "する + べき có thể nói すべき hoặc するべき."
-      ],
-      "ex": [
-        {
-          "jp": "本来であれば、社内レビューで直すべき初歩的な指摘も残っており、申し訳ございませんでした。",
-          "ro": "Honrai de areba, shanai rebyuu de naosu beki shohoteki na shiteki mo nokotte ori, mooshiwake gozaimasen deshita.",
-          "vi": "Lẽ ra phải sửa trong buổi review nội bộ, vậy mà vẫn còn những lỗi sơ đẳng bị chỉ ra, chúng tôi thành thật xin lỗi.",
-          "pt": "直すべき bổ nghĩa cho 指摘: 'những điểm lẽ ra phải sửa'. も nhấn mạnh 'đến cả những lỗi như vậy'.",
-          "words": [
-            {
-              "w": "本来",
-              "r": "ほんらい",
-              "ro": "honrai",
-              "pos": "danh từ",
-              "vi": "vốn dĩ, đáng lẽ"
-            },
-            {
-              "w": "であれば",
-              "ro": "de areba",
-              "pos": "trợ động từ",
-              "base": "である",
-              "vi": "nếu là (trang trọng)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "社内",
-              "r": "しゃない",
-              "ro": "shanai",
-              "pos": "danh từ",
-              "vi": "nội bộ công ty"
-            },
-            {
-              "w": "レビュー",
-              "ro": "rebyuu",
-              "pos": "danh từ",
-              "vi": "review"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ từ",
-              "vi": "trong, tại"
-            },
-            {
-              "w": "直す",
-              "r": "なおす",
-              "ro": "naosu",
-              "pos": "động từ",
-              "vi": "sửa"
-            },
-            {
-              "w": "べき",
-              "ro": "beki",
-              "pos": "trợ động từ",
-              "vi": "nên, phải"
-            },
-            {
-              "w": "初歩的な",
-              "r": "しょほてきな",
-              "ro": "shohoteki na",
-              "pos": "tính từ な",
-              "base": "初歩的",
-              "vi": "sơ đẳng, cơ bản"
-            },
-            {
-              "w": "指摘",
-              "r": "してき",
-              "ro": "shiteki",
-              "pos": "danh từ",
-              "vi": "điểm bị chỉ ra"
-            },
-            {
-              "w": "も",
-              "ro": "mo",
-              "pos": "trợ từ",
-              "vi": "cũng"
-            },
-            {
-              "w": "残っており",
-              "r": "のこっており",
-              "ro": "nokotte ori",
-              "pos": "động từ",
-              "base": "残る",
-              "vi": "vẫn còn (thể nối khiêm nhường)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "申し訳ございませんでした",
-              "r": "もうしわけございませんでした",
-              "ro": "mooshiwake gozaimasen deshita",
-              "pos": "cụm cố định",
-              "vi": "thành thật xin lỗi"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "本来であれば、提出前に確認するべきインデントの不備も残っており、申し訳ございませんでした。",
-          "ro": "Honrai de areba, teishutsu mae ni kakunin suru beki indento no fubi mo nokotte ori, mooshiwake gozaimasen deshita.",
-          "vi": "Lẽ ra phải kiểm tra trước khi nộp, vậy mà vẫn còn thiếu sót về thụt lề, chúng tôi thành thật xin lỗi.",
-          "pt": "確認するべき = 確認すべき. Nêu rõ loại lỗi (インデントの不備) giúp lời xin lỗi cụ thể và đáng tin.",
-          "words": [
-            {
-              "w": "本来",
-              "r": "ほんらい",
-              "ro": "honrai",
-              "pos": "danh từ",
-              "vi": "đáng lẽ"
-            },
-            {
-              "w": "であれば",
-              "ro": "de areba",
-              "pos": "trợ động từ",
-              "base": "である",
-              "vi": "nếu là"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "提出",
-              "r": "ていしゅつ",
-              "ro": "teishutsu",
-              "pos": "danh từ",
-              "vi": "việc nộp"
-            },
-            {
-              "w": "前",
-              "r": "まえ",
-              "ro": "mae",
-              "pos": "danh từ",
-              "vi": "trước"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "chỉ thời điểm"
-            },
-            {
-              "w": "確認する",
-              "r": "かくにんする",
-              "ro": "kakunin suru",
-              "pos": "động từ",
-              "vi": "kiểm tra"
-            },
-            {
-              "w": "べき",
-              "ro": "beki",
-              "pos": "trợ động từ",
-              "vi": "nên, phải"
-            },
-            {
-              "w": "インデント",
-              "ro": "indento",
-              "pos": "danh từ",
-              "vi": "thụt lề"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "不備",
-              "r": "ふび",
-              "ro": "fubi",
-              "pos": "danh từ",
-              "vi": "thiếu sót"
-            },
-            {
-              "w": "も",
-              "ro": "mo",
-              "pos": "trợ từ",
-              "vi": "cũng"
-            },
-            {
-              "w": "残っており",
-              "r": "のこっており",
-              "ro": "nokotte ori",
-              "pos": "động từ",
-              "base": "残る",
-              "vi": "vẫn còn"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "申し訳ございませんでした",
-              "r": "もうしわけございませんでした",
-              "ro": "mooshiwake gozaimasen deshita",
-              "pos": "cụm cố định",
-              "vi": "thành thật xin lỗi"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "dialog": {
-    "title": "Review code hệ thống đặt lịch khám",
-    "setting": "Họp trực tuyến review source code hệ thống đặt lịch khám bệnh: chị Satō (người review phía bệnh viện) trao đổi với Nam (PM đội offshore).",
-    "lines": [
-      {
-        "sp": "佐藤",
-        "jp": "それでは、レビュー結果をご説明します。まず、メソッド名が大文字で始まっている箇所が散見されます。",
-        "ro": "Sore de wa, rebyuu kekka o gosetsumei shimasu. Mazu, mesoddo mei ga oomoji de hajimatte iru kasho ga sanken saremasu.",
-        "vi": "Vậy tôi xin giải thích kết quả review. Trước hết, có khá nhiều chỗ tên method bắt đầu bằng chữ hoa.",
-        "pt": "散見される = thấy rải rác ở nhiều nơi, cách nói trang trọng trong nhận xét review.",
-        "words": [
-          {
-            "w": "それでは",
-            "ro": "sore de wa",
-            "pos": "liên từ",
-            "vi": "vậy thì, bây giờ"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "レビュー",
-            "ro": "rebyuu",
-            "pos": "danh từ",
-            "vi": "review"
-          },
-          {
-            "w": "結果",
-            "r": "けっか",
-            "ro": "kekka",
-            "pos": "danh từ",
-            "vi": "kết quả"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ đối tượng"
-          },
-          {
-            "w": "ご説明します",
-            "r": "ごせつめいします",
-            "ro": "gosetsumei shimasu",
-            "pos": "động từ",
-            "base": "説明する",
-            "vi": "xin giải thích (khiêm nhường ngữ)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "まず",
-            "ro": "mazu",
-            "pos": "phó từ",
-            "vi": "trước hết"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "メソッド",
-            "ro": "mesoddo",
-            "pos": "danh từ",
-            "vi": "phương thức (method)"
-          },
-          {
-            "w": "名",
-            "r": "めい",
-            "ro": "mei",
-            "pos": "hậu tố",
-            "vi": "tên"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "大文字",
-            "r": "おおもじ",
-            "ro": "oomoji",
-            "pos": "danh từ",
-            "vi": "chữ hoa"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "bằng"
-          },
-          {
-            "w": "始まって",
-            "r": "はじまって",
-            "ro": "hajimatte",
-            "pos": "động từ",
-            "base": "始まる",
-            "vi": "bắt đầu"
-          },
-          {
-            "w": "いる",
-            "ro": "iru",
-            "pos": "động từ",
-            "vi": "(trạng thái)"
-          },
-          {
-            "w": "箇所",
-            "r": "かしょ",
-            "ro": "kasho",
-            "pos": "danh từ",
-            "vi": "chỗ, vị trí"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "散見されます",
-            "r": "さんけんされます",
-            "ro": "sanken saremasu",
-            "pos": "động từ",
-            "base": "散見する",
-            "vi": "thấy rải rác nhiều chỗ"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "ナム",
-        "jp": "申し訳ございません。命名規約では、原則として小文字で始めることになっています。",
-        "ro": "Mooshiwake gozaimasen. Meimei kiyaku de wa, gensoku to shite komoji de hajimeru koto ni natte imasu.",
-        "vi": "Xin lỗi chị. Theo quy ước đặt tên, nguyên tắc là phải bắt đầu bằng chữ thường.",
-        "pt": "Mẫu ①: xác nhận lại quy tắc để cho thấy mình hiểu đúng lỗi.",
-        "words": [
-          {
-            "w": "申し訳ございません",
-            "r": "もうしわけございません",
-            "ro": "mooshiwake gozaimasen",
-            "pos": "cụm cố định",
-            "vi": "xin lỗi"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "命名規約",
-            "r": "めいめいきやく",
-            "ro": "meimei kiyaku",
-            "pos": "danh từ",
-            "vi": "quy ước đặt tên"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "trong"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "chủ đề"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "原則",
-            "r": "げんそく",
-            "ro": "gensoku",
-            "pos": "danh từ",
-            "vi": "nguyên tắc"
-          },
-          {
-            "w": "として",
-            "ro": "to shite",
-            "pos": "trợ từ",
-            "vi": "theo"
-          },
-          {
-            "w": "小文字",
-            "r": "こもじ",
-            "ro": "komoji",
-            "pos": "danh từ",
-            "vi": "chữ thường"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "bằng"
-          },
-          {
-            "w": "始める",
-            "r": "はじめる",
-            "ro": "hajimeru",
-            "pos": "động từ",
-            "vi": "bắt đầu"
-          },
-          {
-            "w": "ことになっています",
-            "ro": "koto ni natte imasu",
-            "pos": "cụm cố định",
-            "vi": "được quy định là"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "それから、インデントが半角スペース二つになっているファイルもありました。",
-        "ro": "Sorekara, indento ga hankaku supeesu futatsu ni natte iru fairu mo arimashita.",
-        "vi": "Tiếp theo, cũng có những file thụt lề bằng hai dấu cách half-width.",
-        "pt": "〜になっている mô tả trạng thái hiện tại của code.",
-        "words": [
-          {
-            "w": "それから",
-            "ro": "sorekara",
-            "pos": "liên từ",
-            "vi": "tiếp theo"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "インデント",
-            "ro": "indento",
-            "pos": "danh từ",
-            "vi": "thụt lề"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "半角",
-            "r": "はんかく",
-            "ro": "hankaku",
-            "pos": "danh từ",
-            "vi": "nửa độ rộng (half-width)"
-          },
-          {
-            "w": "スペース",
-            "ro": "supeesu",
-            "pos": "danh từ",
-            "vi": "dấu cách"
-          },
-          {
-            "w": "二つ",
-            "r": "ふたつ",
-            "ro": "futatsu",
-            "pos": "danh từ",
-            "vi": "hai cái"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "chỉ kết quả"
-          },
-          {
-            "w": "なって",
-            "ro": "natte",
-            "pos": "động từ",
-            "base": "なる",
-            "vi": "trở thành"
-          },
-          {
-            "w": "いる",
-            "ro": "iru",
-            "pos": "động từ",
-            "vi": "(trạng thái)"
-          },
-          {
-            "w": "ファイル",
-            "ro": "fairu",
-            "pos": "danh từ",
-            "vi": "tệp"
-          },
-          {
-            "w": "も",
-            "ro": "mo",
-            "pos": "trợ từ",
-            "vi": "cũng"
-          },
-          {
-            "w": "ありました",
-            "ro": "arimashita",
-            "pos": "động từ",
-            "base": "ある",
-            "vi": "đã có"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "ナム",
-        "jp": "規約では四つですので、すぐに修正いたします。",
-        "ro": "Kiyaku de wa yottsu desu node, sugu ni shuusei itashimasu.",
-        "vi": "Quy ước là bốn dấu cách nên chúng tôi sẽ sửa ngay.",
-        "pt": "Trả lời ngắn, nêu căn cứ (規約) rồi hứa hành động.",
-        "words": [
-          {
-            "w": "規約",
-            "r": "きやく",
-            "ro": "kiyaku",
-            "pos": "danh từ",
-            "vi": "quy ước"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "trong"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "chủ đề"
-          },
-          {
-            "w": "四つ",
-            "r": "よっつ",
-            "ro": "yottsu",
-            "pos": "danh từ",
-            "vi": "bốn cái"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "là"
-          },
-          {
-            "w": "ので",
-            "ro": "node",
-            "pos": "trợ từ",
-            "vi": "vì"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "すぐに",
-            "ro": "sugu ni",
-            "pos": "phó từ",
-            "vi": "ngay"
-          },
-          {
-            "w": "修正いたします",
-            "r": "しゅうせいいたします",
-            "ro": "shuusei itashimasu",
-            "pos": "động từ",
-            "base": "修正する",
-            "vi": "sửa (khiêm nhường ngữ)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "また、例外をキャッチした後、何も処理していない箇所も見受けられました。",
-        "ro": "Mata, reigai o kyatchi shita ato, nanimo shori shite inai kasho mo miukeraremashita.",
-        "vi": "Ngoài ra, tôi cũng thấy có chỗ bắt exception xong mà không xử lý gì cả.",
-        "pt": "見受けられる: cách nói mềm, khách quan khi chỉ ra vấn đề của người khác.",
-        "words": [
-          {
-            "w": "また",
-            "ro": "mata",
-            "pos": "liên từ",
-            "vi": "ngoài ra"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "例外",
-            "r": "れいがい",
-            "ro": "reigai",
-            "pos": "danh từ",
-            "vi": "ngoại lệ (exception)"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ đối tượng"
-          },
-          {
-            "w": "キャッチした",
-            "ro": "kyatchi shita",
-            "pos": "động từ",
-            "base": "キャッチする",
-            "vi": "đã bắt (catch)"
-          },
-          {
-            "w": "後",
-            "r": "あと",
-            "ro": "ato",
-            "pos": "danh từ",
-            "vi": "sau khi"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "何も",
-            "r": "なにも",
-            "ro": "nanimo",
-            "pos": "phó từ",
-            "vi": "(không) gì cả"
-          },
-          {
-            "w": "処理して",
-            "r": "しょりして",
-            "ro": "shori shite",
-            "pos": "động từ",
-            "base": "処理する",
-            "vi": "xử lý"
-          },
-          {
-            "w": "いない",
-            "ro": "inai",
-            "pos": "động từ",
-            "base": "いる",
-            "vi": "không (trạng thái)"
-          },
-          {
-            "w": "箇所",
-            "r": "かしょ",
-            "ro": "kasho",
-            "pos": "danh từ",
-            "vi": "chỗ"
-          },
-          {
-            "w": "も",
-            "ro": "mo",
-            "pos": "trợ từ",
-            "vi": "cũng"
-          },
-          {
-            "w": "見受けられました",
-            "r": "みうけられました",
-            "ro": "miukeraremashita",
-            "pos": "động từ",
-            "base": "見受けられる",
-            "vi": "nhận thấy có (trang trọng)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "ナム",
-        "jp": "ご指摘ありがとうございます。ほかのモジュールにも同じ問題がないか、チーム全員で見直します。",
-        "ro": "Goshiteki arigatoo gozaimasu. Hoka no mojuuru ni mo onaji mondai ga nai ka, chiimu zen'in de minaoshimasu.",
-        "vi": "Cảm ơn chị đã chỉ ra. Cả đội sẽ rà soát xem các mô-đun khác có vấn đề tương tự không.",
-        "pt": "Mẫu ②: cảm ơn trước (ご指摘ありがとうございます), rồi hứa 横展開.",
-        "words": [
-          {
-            "w": "ご指摘",
-            "r": "ごしてき",
-            "ro": "goshiteki",
-            "pos": "danh từ",
-            "vi": "lời chỉ ra (của anh/chị)"
-          },
-          {
-            "w": "ありがとうございます",
-            "ro": "arigatoo gozaimasu",
-            "pos": "cụm chào hỏi",
-            "vi": "xin cảm ơn"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "ほか",
-            "ro": "hoka",
-            "pos": "danh từ",
-            "vi": "khác"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "モジュール",
-            "ro": "mojuuru",
-            "pos": "danh từ",
-            "vi": "mô-đun"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "ở"
-          },
-          {
-            "w": "も",
-            "ro": "mo",
-            "pos": "trợ từ",
-            "vi": "cũng"
-          },
-          {
-            "w": "同じ",
-            "r": "おなじ",
-            "ro": "onaji",
-            "pos": "tính từ な",
-            "vi": "giống"
-          },
-          {
-            "w": "問題",
-            "r": "もんだい",
-            "ro": "mondai",
-            "pos": "danh từ",
-            "vi": "vấn đề"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "ない",
-            "ro": "nai",
-            "pos": "tính từ い",
-            "vi": "không có"
-          },
-          {
-            "w": "か",
-            "ro": "ka",
-            "pos": "trợ từ",
-            "vi": "hay không"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "チーム",
-            "ro": "chiimu",
-            "pos": "danh từ",
-            "vi": "đội"
-          },
-          {
-            "w": "全員",
-            "r": "ぜんいん",
-            "ro": "zen'in",
-            "pos": "danh từ",
-            "vi": "tất cả mọi người"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "(cùng làm)"
-          },
-          {
-            "w": "見直します",
-            "r": "みなおします",
-            "ro": "minaoshimasu",
-            "pos": "động từ",
-            "base": "見直す",
-            "vi": "rà soát"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "修正版はいつごろ出せそうですか。",
-        "ro": "Shuuseiban wa itsugoro dasesoo desu ka.",
-        "vi": "Khoảng khi nào anh có thể gửi bản đã sửa?",
-        "pt": "〜そうですか hỏi dự đoán, mềm hơn いつ出しますか.",
-        "words": [
-          {
-            "w": "修正版",
-            "r": "しゅうせいばん",
-            "ro": "shuuseiban",
-            "pos": "danh từ",
-            "vi": "bản đã sửa"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "chủ đề"
-          },
-          {
-            "w": "いつごろ",
-            "ro": "itsugoro",
-            "pos": "đại từ",
-            "vi": "khoảng khi nào"
-          },
-          {
-            "w": "出せそう",
-            "r": "だせそう",
-            "ro": "dasesoo",
-            "pos": "động từ",
-            "base": "出せる",
-            "vi": "có vẻ có thể gửi"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "là"
-          },
-          {
-            "w": "か",
-            "ro": "ka",
-            "pos": "trợ từ",
-            "vi": "(câu hỏi)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "ナム",
-        "jp": "横展開の確認が終わり次第、指摘管理表を更新してご連絡いたします。",
-        "ro": "Yokotenkai no kakunin ga owari shidai, shiteki kanrihyoo o kooshin shite gorenraku itashimasu.",
-        "vi": "Ngay khi kiểm tra 横展開 xong, tôi sẽ cập nhật bảng quản lý chỉ trích và liên lạc với chị.",
-        "pt": "Mẫu ③: không hứa ngày cụ thể khi chưa chắc, nhưng nói rõ điều kiện và việc sẽ làm.",
-        "words": [
-          {
-            "w": "横展開",
-            "r": "よこてんかい",
-            "ro": "yokotenkai",
-            "pos": "danh từ",
-            "vi": "áp dụng sửa cho các chỗ tương tự"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "確認",
-            "r": "かくにん",
-            "ro": "kakunin",
-            "pos": "danh từ",
-            "vi": "kiểm tra"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "終わり",
-            "r": "おわり",
-            "ro": "owari",
-            "pos": "động từ",
-            "base": "終わる",
-            "vi": "kết thúc"
-          },
-          {
-            "w": "次第",
-            "r": "しだい",
-            "ro": "shidai",
-            "pos": "hậu tố",
-            "vi": "ngay khi"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "指摘",
-            "r": "してき",
-            "ro": "shiteki",
-            "pos": "danh từ",
-            "vi": "chỉ trích"
-          },
-          {
-            "w": "管理表",
-            "r": "かんりひょう",
-            "ro": "kanrihyoo",
-            "pos": "danh từ",
-            "vi": "bảng quản lý"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ đối tượng"
-          },
-          {
-            "w": "更新して",
-            "r": "こうしんして",
-            "ro": "kooshin shite",
-            "pos": "động từ",
-            "base": "更新する",
-            "vi": "cập nhật"
-          },
-          {
-            "w": "ご連絡いたします",
-            "r": "ごれんらくいたします",
-            "ro": "gorenraku itashimasu",
-            "pos": "động từ",
-            "base": "連絡する",
-            "vi": "xin liên lạc (khiêm nhường ngữ)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "ナム",
-        "jp": "本来であれば、社内レビューで防ぐべき基本的なミスも残っており、申し訳ございませんでした。",
-        "ro": "Honrai de areba, shanai rebyuu de fusegu beki kihonteki na misu mo nokotte ori, mooshiwake gozaimasen deshita.",
-        "vi": "Đáng lẽ phải chặn được trong review nội bộ, vậy mà vẫn còn sót những lỗi cơ bản, chúng tôi thành thật xin lỗi.",
-        "pt": "Mẫu ④: xin lỗi về chất lượng quy trình nội bộ, không chỉ về từng lỗi.",
-        "words": [
-          {
-            "w": "本来",
-            "r": "ほんらい",
-            "ro": "honrai",
-            "pos": "danh từ",
-            "vi": "đáng lẽ"
-          },
-          {
-            "w": "であれば",
-            "ro": "de areba",
-            "pos": "trợ động từ",
-            "base": "である",
-            "vi": "nếu là"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "社内",
-            "r": "しゃない",
-            "ro": "shanai",
-            "pos": "danh từ",
-            "vi": "nội bộ"
-          },
-          {
-            "w": "レビュー",
-            "ro": "rebyuu",
-            "pos": "danh từ",
-            "vi": "review"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "trong"
-          },
-          {
-            "w": "防ぐ",
-            "r": "ふせぐ",
-            "ro": "fusegu",
-            "pos": "động từ",
-            "vi": "ngăn chặn"
-          },
-          {
-            "w": "べき",
-            "ro": "beki",
-            "pos": "trợ động từ",
-            "vi": "nên, phải"
-          },
-          {
-            "w": "基本的な",
-            "r": "きほんてきな",
-            "ro": "kihonteki na",
-            "pos": "tính từ な",
-            "base": "基本的",
-            "vi": "cơ bản"
-          },
-          {
-            "w": "ミス",
-            "ro": "misu",
-            "pos": "danh từ",
-            "vi": "lỗi"
-          },
-          {
-            "w": "も",
-            "ro": "mo",
-            "pos": "trợ từ",
-            "vi": "cũng"
-          },
-          {
-            "w": "残っており",
-            "r": "のこっており",
-            "ro": "nokotte ori",
-            "pos": "động từ",
-            "base": "残る",
-            "vi": "vẫn còn"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "申し訳ございませんでした",
-            "r": "もうしわけございませんでした",
-            "ro": "mooshiwake gozaimasen deshita",
-            "pos": "cụm cố định",
-            "vi": "thành thật xin lỗi"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "次回からは、提出前に静的解析ツールでもチェックしてくださいね。",
-        "ro": "Jikai kara wa, teishutsu mae ni seiteki kaiseki tsuuru de mo chekku shite kudasai ne.",
-        "vi": "Từ lần sau, trước khi nộp hãy kiểm tra cả bằng công cụ phân tích tĩnh nhé.",
-        "pt": "Khách đề nghị cơ chế phòng tái diễn; ね làm lời yêu cầu nhẹ nhàng hơn.",
-        "words": [
-          {
-            "w": "次回",
-            "r": "じかい",
-            "ro": "jikai",
-            "pos": "danh từ",
-            "vi": "lần sau"
-          },
-          {
-            "w": "から",
-            "ro": "kara",
-            "pos": "trợ từ",
-            "vi": "từ"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "chủ đề"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "提出",
-            "r": "ていしゅつ",
-            "ro": "teishutsu",
-            "pos": "danh từ",
-            "vi": "việc nộp"
-          },
-          {
-            "w": "前",
-            "r": "まえ",
-            "ro": "mae",
-            "pos": "danh từ",
-            "vi": "trước"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "chỉ thời điểm"
-          },
-          {
-            "w": "静的解析",
-            "r": "せいてきかいせき",
-            "ro": "seiteki kaiseki",
-            "pos": "danh từ",
-            "vi": "phân tích tĩnh"
-          },
-          {
-            "w": "ツール",
-            "ro": "tsuuru",
-            "pos": "danh từ",
-            "vi": "công cụ"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "bằng"
-          },
-          {
-            "w": "も",
-            "ro": "mo",
-            "pos": "trợ từ",
-            "vi": "cũng"
-          },
-          {
-            "w": "チェックして",
-            "ro": "chekku shite",
-            "pos": "động từ",
-            "base": "チェックする",
-            "vi": "kiểm tra"
-          },
-          {
-            "w": "ください",
-            "ro": "kudasai",
-            "pos": "động từ",
-            "base": "くださる",
-            "vi": "xin hãy"
-          },
-          {
-            "w": "ね",
-            "ro": "ne",
-            "pos": "trợ từ",
-            "vi": "nhé"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      }
-    ]
+ "n": 11,
+ "scene": "Buổi họp review source code của SuperTrans. Saitō, người review phía KMS, lần lượt chỉ ra những chỗ chưa theo quy ước lập trình: tên method viết hoa sai, thụt lề 3 khoảng trắng thay vì 4, thiếu final cho biến trong vòng for mở rộng, phần header của class viết bằng tiếng Anh thay vì tiếng Nhật, khai báo biến mà không có comment. An ghi nhận, hứa sửa và rà soát toàn bộ code để sửa các chỗ tương tự (横展開), đồng thời xin lỗi vì còn sót những lỗi cơ bản.",
+ "people": [
+  {
+   "name": "斎藤",
+   "ro": "Saitoo",
+   "role": "PM phía khách hàng KMS, người review source code và chỉ ra lỗi vi phạm quy ước"
   },
-  "phrases": [
+  {
+   "name": "アン",
+   "ro": "An",
+   "role": "PM của DKH, tiếp nhận góp ý, hứa sửa và rà soát toàn bộ"
+  }
+ ],
+ "goals": [
+  "Hiểu vì sao cần coding convention và năm nhóm quy ước chính (cấu trúc file, đặt tên, bố cục/thụt lề, comment, xử lý lỗi).",
+  "Đọc được bảng hỏi đáp và bảng quản lý kết quả review (ID, loại, nội dung, trả lời, trạng thái 対応済・保留・取り下げ).",
+  "Tiếp nhận góp ý trong buổi review code, hứa sửa, rà soát lỗi tương tự và xin lỗi đúng mực bằng tiếng Nhật."
+ ],
+ "know": [
+  "Phần lớn chi phí trong vòng đời một hệ thống không nằm ở lúc phát triển mà ở giai đoạn vận hành và bảo trì (運用保守), khi người đọc code thường không phải người viết ra nó. Coding convention (コーディング規約) giúp mọi người viết code theo cùng một kiểu, nên code dễ đọc (可読性), dễ sửa, dễ review và ít lỗi hơn. Với khách Nhật, việc tuân thủ quy ước còn được xem là thước đo độ cẩn thận của đội offshore: lỗi hình thức nhỏ cũng làm khách mất niềm tin vào chất lượng tổng thể.",
+  "Một bộ quy ước thường gồm năm nhóm: cấu trúc file (một file một class, thứ tự khai báo, header của file/class), đặt tên (命名規約: camelCase cho biến và method, PascalCase cho class, hằng số viết hoa…), bố cục (thụt lề bao nhiêu khoảng trắng, độ dài dòng tối đa, vị trí dấu ngoặc), comment (viết gì, viết bằng ngôn ngữ nào, comment cho method công khai) và xử lý lỗi/ngoại lệ (không bắt Exception chung chung, không bỏ trống khối catch, giải phóng tài nguyên). Nhiều khách Nhật yêu cầu comment và header viết bằng tiếng Nhật vì người bảo trì sau này là người Nhật.",
+  "Trước khi code, hai bên nên thống nhất các điểm chưa rõ của quy ước qua bảng hỏi đáp (Q&A表). Sau mỗi buổi review, kết quả được ghi vào bảng quản lý góp ý: ID, loại góp ý (vi phạm quy ước, lỗi logic, đề xuất cải thiện…), nội dung, câu trả lời của bên sửa, trạng thái (対応済 = đã sửa, 保留 = tạm hoãn, 取り下げ = người review rút lại). Khi bị chỉ ra một lỗi, phải 横展開 (= 水平展開): tìm và sửa tất cả các chỗ tương tự trong toàn bộ source, không chỉ đúng dòng được chỉ ra.",
+  "Cách hiệu quả nhất là đưa quy ước vào công cụ: formatter tự định dạng khi lưu file, linter và công cụ phân tích tĩnh (静的解析) chạy trong CI để chặn lỗi trước khi tạo pull request. Như vậy buổi review với khách có thể tập trung vào logic và thiết kế, thay vì những lỗi máy có thể bắt được."
+ ],
+ "terms": [
+  {
+   "w": "コーディング規約",
+   "r": "コーディングきやく",
+   "ro": "koodingu kiyaku",
+   "en": "coding convention",
+   "vi": "Bộ quy tắc chung về cách viết code trong dự án: đặt tên, thụt lề, comment, xử lý lỗi… Thường do khách hàng đưa ra dưới dạng file Excel hoặc Word."
+  },
+  {
+   "w": "命名規約",
+   "r": "めいめいきやく",
+   "ro": "meimei kiyaku",
+   "en": "naming convention",
+   "vi": "Quy tắc đặt tên cho class, method, biến, hằng số, file. Ví dụ: class viết PascalCase (UserService), method và biến viết camelCase (getUserName), hằng số viết hoa (MAX_RETRY)."
+  },
+  {
+   "w": "可読性",
+   "r": "かどくせい",
+   "ro": "kadokusei",
+   "en": "readability",
+   "vi": "Mức độ dễ đọc, dễ hiểu của source code. Tên biến rõ nghĩa, hàm ngắn, comment đúng chỗ giúp tăng 可読性 và giảm chi phí bảo trì."
+  },
+  {
+   "w": "横展開",
+   "r": "よこてんかい",
+   "ro": "yokotenkai",
+   "en": "horizontal deployment (of a fix)",
+   "vi": "Khi phát hiện một lỗi, tìm và áp dụng cách sửa cho tất cả các chỗ tương tự trong hệ thống. Ví dụ: bị chỉ ra một method thiếu kiểm tra null thì rà soát mọi method cùng kiểu. Còn gọi là 水平展開."
+  },
+  {
+   "w": "クラス・メソッド・変数",
+   "r": "クラス・メソッド・へんすう",
+   "ro": "kurasu, mesoddo, hensuu",
+   "en": "class, method, variable",
+   "vi": "Ba đơn vị cơ bản của code hướng đối tượng: class là khuôn mẫu, method là hành vi (hàm) của class, biến là nơi chứa giá trị. Mỗi loại có quy tắc đặt tên riêng trong 命名規約."
+  },
+  {
+   "w": "コンパイラ",
+   "r": "",
+   "ro": "konpaira",
+   "en": "compiler",
+   "vi": "Chương trình dịch source code sang mã máy hoặc bytecode. Cảnh báo của compiler (warning) cũng nên được xử lý hết trước khi giao code cho khách."
+  },
+  {
+   "w": "静的解析",
+   "r": "せいてきかいせき",
+   "ro": "seiteki kaiseki",
+   "en": "static analysis",
+   "vi": "Phân tích source code mà không cần chạy chương trình, để tìm vi phạm quy ước và lỗi tiềm ẩn. Ví dụ: Checkstyle, ESLint, SonarQube chạy tự động trong CI."
+  }
+ ],
+ "grammar": [
+  {
+   "no": 1,
+   "p": "原則として、〇〇。",
+   "ro": "Gensoku to shite, 〇〇.",
+   "vi": "Theo nguyên tắc, 〇〇.",
+   "form": "原則として + câu nêu quy định chung",
+   "use": "Nêu quy tắc chung áp dụng cho đa số trường hợp, đồng thời ngầm hiểu là có thể có ngoại lệ. Hay dùng khi giải thích quy ước, quy định dự án.",
+   "notes": [
+    "Hay đi với 〜ことになっている, 〜とする, 〜してください.",
+    "Muốn nêu ngoại lệ: ただし、〜の場合はこの限りではありません。"
+   ],
+   "ex": [
     {
-      "h": "Khi chỉ ra vấn đề trong buổi review code (phía người review)",
-      "items": [
-        {
-          "jp": "この関数は長すぎるので、二つに分けたほうが読みやすいと思います。",
-          "ro": "Kono kansuu wa nagasugiru node, futatsu ni waketa hoo ga yomiyasui to omoimasu.",
-          "vi": "Hàm này quá dài, tôi nghĩ chia làm hai sẽ dễ đọc hơn.",
-          "pt": "〜たほうが〜と思います: góp ý mềm, nêu lý do trước bằng ので.",
-          "words": [
-            {
-              "w": "この",
-              "ro": "kono",
-              "pos": "đại từ",
-              "vi": "này"
-            },
-            {
-              "w": "関数",
-              "r": "かんすう",
-              "ro": "kansuu",
-              "pos": "danh từ",
-              "vi": "hàm (function)"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "長すぎる",
-              "r": "ながすぎる",
-              "ro": "nagasugiru",
-              "pos": "động từ",
-              "vi": "quá dài"
-            },
-            {
-              "w": "ので",
-              "ro": "node",
-              "pos": "trợ từ",
-              "vi": "vì"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "二つ",
-              "r": "ふたつ",
-              "ro": "futatsu",
-              "pos": "danh từ",
-              "vi": "hai phần"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "thành"
-            },
-            {
-              "w": "分けた",
-              "r": "わけた",
-              "ro": "waketa",
-              "pos": "động từ",
-              "base": "分ける",
-              "vi": "chia"
-            },
-            {
-              "w": "ほう",
-              "ro": "hoo",
-              "pos": "danh từ",
-              "vi": "phía (〜たほうが = nên)"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "読みやすい",
-              "r": "よみやすい",
-              "ro": "yomiyasui",
-              "pos": "tính từ い",
-              "vi": "dễ đọc"
-            },
-            {
-              "w": "と",
-              "ro": "to",
-              "pos": "trợ từ",
-              "vi": "(trích dẫn)"
-            },
-            {
-              "w": "思います",
-              "r": "おもいます",
-              "ro": "omoimasu",
-              "pos": "động từ",
-              "base": "思う",
-              "vi": "nghĩ"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "変数名からは、何のデータが入っているのか分かりにくいです。",
-          "ro": "Hensuumei kara wa, nan no deeta ga haitte iru no ka wakarinikui desu.",
-          "vi": "Nhìn tên biến thì khó biết bên trong chứa dữ liệu gì.",
-          "pt": "Chỉ ra vấn đề về 可読性 bằng cảm nhận của người đọc, không trách trực tiếp.",
-          "words": [
-            {
-              "w": "変数名",
-              "r": "へんすうめい",
-              "ro": "hensuumei",
-              "pos": "danh từ",
-              "vi": "tên biến"
-            },
-            {
-              "w": "から",
-              "ro": "kara",
-              "pos": "trợ từ",
-              "vi": "từ"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề (nhấn)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "何",
-              "r": "なん",
-              "ro": "nan",
-              "pos": "đại từ",
-              "vi": "gì"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "データ",
-              "ro": "deeta",
-              "pos": "danh từ",
-              "vi": "dữ liệu"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "入って",
-              "r": "はいって",
-              "ro": "haitte",
-              "pos": "động từ",
-              "base": "入る",
-              "vi": "được chứa vào"
-            },
-            {
-              "w": "いる",
-              "ro": "iru",
-              "pos": "động từ",
-              "vi": "(trạng thái)"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "danh từ hóa"
-            },
-            {
-              "w": "か",
-              "ro": "ka",
-              "pos": "trợ từ",
-              "vi": "hay không"
-            },
-            {
-              "w": "分かりにくい",
-              "r": "わかりにくい",
-              "ro": "wakarinikui",
-              "pos": "tính từ い",
-              "vi": "khó hiểu"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "この処理は共通クラスにまとめて、再利用できるようにしてください。",
-          "ro": "Kono shori wa kyootsuu kurasu ni matomete, sairiyoo dekiru yoo ni shite kudasai.",
-          "vi": "Hãy gom xử lý này vào class dùng chung để có thể tái sử dụng.",
-          "pt": "〜ようにしてください = hãy làm sao cho …",
-          "words": [
-            {
-              "w": "この",
-              "ro": "kono",
-              "pos": "đại từ",
-              "vi": "này"
-            },
-            {
-              "w": "処理",
-              "r": "しょり",
-              "ro": "shori",
-              "pos": "danh từ",
-              "vi": "xử lý"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "共通",
-              "r": "きょうつう",
-              "ro": "kyootsuu",
-              "pos": "danh từ",
-              "vi": "dùng chung"
-            },
-            {
-              "w": "クラス",
-              "ro": "kurasu",
-              "pos": "danh từ",
-              "vi": "class"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "vào"
-            },
-            {
-              "w": "まとめて",
-              "ro": "matomete",
-              "pos": "động từ",
-              "base": "まとめる",
-              "vi": "gom lại"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "再利用",
-              "r": "さいりよう",
-              "ro": "sairiyoo",
-              "pos": "danh từ",
-              "vi": "tái sử dụng"
-            },
-            {
-              "w": "できる",
-              "ro": "dekiru",
-              "pos": "động từ",
-              "base": "できる",
-              "vi": "có thể"
-            },
-            {
-              "w": "よう",
-              "ro": "yoo",
-              "pos": "danh từ",
-              "vi": "sao cho"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "(ように)"
-            },
-            {
-              "w": "して",
-              "ro": "shite",
-              "pos": "động từ",
-              "base": "する",
-              "vi": "làm"
-            },
-            {
-              "w": "ください",
-              "ro": "kudasai",
-              "pos": "động từ",
-              "base": "くださる",
-              "vi": "xin hãy"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
+     "jp": "原則として、変数名はキャメルケースで書くことになっています。",
+     "ro": "Gensoku to shite, hensuumei wa kyamerukeesu de kaku koto ni natte imasu.",
+     "vi": "Theo nguyên tắc, tên biến được quy định là viết theo kiểu camelCase.",
+     "pt": "原則として đứng đầu câu, báo hiệu đây là quy tắc chung; 〜ことになっています nói về quy định đã có sẵn.",
+     "words": [
+      {
+       "w": "原則",
+       "r": "げんそく",
+       "ro": "gensoku",
+       "pos": "danh từ",
+       "vi": "nguyên tắc"
+      },
+      {
+       "w": "として",
+       "ro": "to shite",
+       "pos": "trợ từ",
+       "vi": "với tư cách là (原則として = theo nguyên tắc)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "変数名",
+       "r": "へんすうめい",
+       "ro": "hensuumei",
+       "pos": "danh từ",
+       "vi": "tên biến"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "キャメルケース",
+       "ro": "kyamerukeesu",
+       "pos": "danh từ",
+       "vi": "kiểu viết camelCase"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ từ",
+       "vi": "bằng (cách thức)"
+      },
+      {
+       "w": "書く",
+       "r": "かく",
+       "ro": "kaku",
+       "pos": "động từ",
+       "vi": "viết"
+      },
+      {
+       "w": "ことになっています",
+       "ro": "koto ni natte imasu",
+       "pos": "cụm cố định",
+       "vi": "được quy định là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     },
     {
-      "h": "Khi trả lời chỉ trích (phía được review)",
-      "items": [
-        {
-          "jp": "ご指摘の点は、本日中に修正いたします。",
-          "ro": "Goshiteki no ten wa, honjitsuchuu ni shuusei itashimasu.",
-          "vi": "Những điểm anh/chị chỉ ra, chúng tôi sẽ sửa trong hôm nay.",
-          "pt": "本日中に = trong ngày hôm nay, cách nói trang trọng của 今日中に.",
-          "words": [
-            {
-              "w": "ご指摘",
-              "r": "ごしてき",
-              "ro": "goshiteki",
-              "pos": "danh từ",
-              "vi": "lời chỉ ra"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "点",
-              "r": "てん",
-              "ro": "ten",
-              "pos": "danh từ",
-              "vi": "điểm"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "本日中",
-              "r": "ほんじつちゅう",
-              "ro": "honjitsuchuu",
-              "pos": "danh từ",
-              "vi": "trong hôm nay"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "chỉ thời hạn"
-            },
-            {
-              "w": "修正いたします",
-              "r": "しゅうせいいたします",
-              "ro": "shuusei itashimasu",
-              "pos": "động từ",
-              "base": "修正する",
-              "vi": "sửa (khiêm nhường ngữ)"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "この書き方は意図的なもので、理由を管理表に記載しました。",
-          "ro": "Kono kakikata wa itoteki na mono de, riyuu o kanrihyoo ni kisai shimashita.",
-          "vi": "Cách viết này là có chủ ý, chúng tôi đã ghi lý do vào bảng quản lý.",
-          "pt": "Khi không đồng ý với chỉ trích: giải thích bình tĩnh, có văn bản, để người review cân nhắc 取り下げ.",
-          "words": [
-            {
-              "w": "この",
-              "ro": "kono",
-              "pos": "đại từ",
-              "vi": "này"
-            },
-            {
-              "w": "書き方",
-              "r": "かきかた",
-              "ro": "kakikata",
-              "pos": "danh từ",
-              "vi": "cách viết"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "chủ đề"
-            },
-            {
-              "w": "意図的な",
-              "r": "いとてきな",
-              "ro": "itoteki na",
-              "pos": "tính từ な",
-              "base": "意図的",
-              "vi": "có chủ ý"
-            },
-            {
-              "w": "もの",
-              "ro": "mono",
-              "pos": "danh từ",
-              "vi": "cái, điều"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ động từ",
-              "base": "だ",
-              "vi": "là (thể nối)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "理由",
-              "r": "りゆう",
-              "ro": "riyuu",
-              "pos": "danh từ",
-              "vi": "lý do"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ đối tượng"
-            },
-            {
-              "w": "管理表",
-              "r": "かんりひょう",
-              "ro": "kanrihyoo",
-              "pos": "danh từ",
-              "vi": "bảng quản lý"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "vào"
-            },
-            {
-              "w": "記載しました",
-              "r": "きさいしました",
-              "ro": "kisai shimashita",
-              "pos": "động từ",
-              "base": "記載する",
-              "vi": "đã ghi"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "確認したところ、同様の箇所がほかに十二か所ありました。",
-          "ro": "Kakunin shita tokoro, dooyoo no kasho ga hoka ni juuni kasho arimashita.",
-          "vi": "Sau khi kiểm tra, chúng tôi thấy có thêm 12 chỗ tương tự ở nơi khác.",
-          "pt": "Báo kết quả 横展開 bằng con số cụ thể; 〜たところ = sau khi làm thì phát hiện.",
-          "words": [
-            {
-              "w": "確認した",
-              "r": "かくにんした",
-              "ro": "kakunin shita",
-              "pos": "động từ",
-              "base": "確認する",
-              "vi": "đã kiểm tra"
-            },
-            {
-              "w": "ところ",
-              "ro": "tokoro",
-              "pos": "danh từ",
-              "vi": "(〜たところ = khi làm thì thấy)"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "同様",
-              "r": "どうよう",
-              "ro": "dooyoo",
-              "pos": "tính từ な",
-              "vi": "tương tự"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "箇所",
-              "r": "かしょ",
-              "ro": "kasho",
-              "pos": "danh từ",
-              "vi": "chỗ"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "ほか",
-              "ro": "hoka",
-              "pos": "danh từ",
-              "vi": "chỗ khác"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "ở"
-            },
-            {
-              "w": "十二か所",
-              "r": "じゅうにかしょ",
-              "ro": "juuni kasho",
-              "pos": "danh từ",
-              "vi": "12 chỗ"
-            },
-            {
-              "w": "ありました",
-              "ro": "arimashita",
-              "pos": "động từ",
-              "base": "ある",
-              "vi": "đã có"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
+     "jp": "原則として、マジックナンバーは使わず、定数として定義してください。",
+     "ro": "Gensoku to shite, majikku nanbaa wa tsukawazu, teisuu to shite teigi shite kudasai.",
+     "vi": "Theo nguyên tắc, không dùng số viết thẳng trong code mà hãy định nghĩa thành hằng số.",
+     "pt": "〜ず、〜 là cách nói trang trọng của 〜ないで; として thứ hai nghĩa là 'như là, dưới dạng'.",
+     "words": [
+      {
+       "w": "原則",
+       "r": "げんそく",
+       "ro": "gensoku",
+       "pos": "danh từ",
+       "vi": "nguyên tắc"
+      },
+      {
+       "w": "として",
+       "ro": "to shite",
+       "pos": "trợ từ",
+       "vi": "theo"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "マジックナンバー",
+       "ro": "majikku nanbaa",
+       "pos": "danh từ",
+       "vi": "số \"ma thuật\" (giá trị số viết thẳng trong code)"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "使わず",
+       "r": "つかわず",
+       "ro": "tsukawazu",
+       "pos": "động từ",
+       "base": "使う",
+       "vi": "không dùng (văn viết của 使わないで)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "定数",
+       "r": "ていすう",
+       "ro": "teisuu",
+       "pos": "danh từ",
+       "vi": "hằng số"
+      },
+      {
+       "w": "として",
+       "ro": "to shite",
+       "pos": "trợ từ",
+       "vi": "như là"
+      },
+      {
+       "w": "定義して",
+       "r": "ていぎして",
+       "ro": "teigi shite",
+       "pos": "động từ",
+       "base": "定義する",
+       "vi": "định nghĩa"
+      },
+      {
+       "w": "ください",
+       "ro": "kudasai",
+       "pos": "động từ",
+       "base": "くださる",
+       "vi": "xin hãy"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     }
-  ],
-  "vocab": [
+   ]
+  },
+  {
+   "no": 2,
+   "p": "〇〇ないか見直します。",
+   "ro": "〇〇 nai ka minaoshimasu.",
+   "vi": "Rà soát lại xem có 〇〇 hay không.",
+   "form": "Danh từ + が + ないか / động từ thể ない + か + 見直す (確認する・チェックする)",
+   "use": "Dùng khi hứa hoặc yêu cầu kiểm tra lại toàn bộ để tìm lỗi tương tự. Nghe chủ động và có trách nhiệm, rất hợp sau khi bị chỉ ra lỗi.",
+   "notes": [
+    "ないか ở đây không phải phủ định mà là 'liệu có … không' (lo rằng có thể có).",
+    "Gần nghĩa: 〜ないかチェックする, 〜ないか確認する, 〜ないか洗い出す."
+   ],
+   "ex": [
     {
-      "w": "規約",
-      "r": "きやく",
-      "ro": "kiyaku",
-      "vi": "quy ước, quy định",
-      "en": "convention"
+     "jp": "ほかのクラスにも同じ命名ミスがないか見直します。",
+     "ro": "Hoka no kurasu ni mo onaji meimei misu ga nai ka minaoshimasu.",
+     "vi": "Chúng tôi sẽ rà soát xem các class khác có lỗi đặt tên tương tự không.",
+     "pt": "〜がないか見直す: hứa tìm lỗi cùng loại ở chỗ khác (横展開).",
+     "words": [
+      {
+       "w": "ほか",
+       "ro": "hoka",
+       "pos": "danh từ",
+       "vi": "khác"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "クラス",
+       "ro": "kurasu",
+       "pos": "danh từ",
+       "vi": "lớp (class)"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "ở"
+      },
+      {
+       "w": "も",
+       "ro": "mo",
+       "pos": "trợ từ",
+       "vi": "cũng"
+      },
+      {
+       "w": "同じ",
+       "r": "おなじ",
+       "ro": "onaji",
+       "pos": "tính từ な",
+       "vi": "giống"
+      },
+      {
+       "w": "命名",
+       "r": "めいめい",
+       "ro": "meimei",
+       "pos": "danh từ",
+       "vi": "đặt tên"
+      },
+      {
+       "w": "ミス",
+       "ro": "misu",
+       "pos": "danh từ",
+       "vi": "lỗi"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "ない",
+       "ro": "nai",
+       "pos": "tính từ い",
+       "vi": "không có"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "pos": "trợ từ",
+       "vi": "hay không"
+      },
+      {
+       "w": "見直します",
+       "r": "みなおします",
+       "ro": "minaoshimasu",
+       "pos": "động từ",
+       "base": "見直す",
+       "vi": "rà soát lại"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     },
     {
-      "w": "コーディング規約",
-      "r": "コーディングきやく",
-      "ro": "koodingu kiyaku",
-      "vi": "quy ước lập trình",
-      "en": "coding convention"
+     "jp": "リリース前に、ログにパスワードが出力されていないか見直してください。",
+     "ro": "Ririisu mae ni, rogu ni pasuwaado ga shutsuryoku sarete inai ka minaoshite kudasai.",
+     "vi": "Trước khi phát hành, hãy rà soát xem mật khẩu có bị ghi ra log không.",
+     "pt": "Động từ thể ない + か + 見直す; dạng nhờ người khác: 見直してください.",
+     "words": [
+      {
+       "w": "リリース",
+       "ro": "ririisu",
+       "pos": "danh từ",
+       "vi": "phát hành (release)"
+      },
+      {
+       "w": "前",
+       "r": "まえ",
+       "ro": "mae",
+       "pos": "danh từ",
+       "vi": "trước"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "chỉ thời điểm"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "ログ",
+       "ro": "rogu",
+       "pos": "danh từ",
+       "vi": "log"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "vào"
+      },
+      {
+       "w": "パスワード",
+       "ro": "pasuwaado",
+       "pos": "danh từ",
+       "vi": "mật khẩu"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "出力されて",
+       "r": "しゅつりょくされて",
+       "ro": "shutsuryoku sarete",
+       "pos": "động từ",
+       "base": "出力する",
+       "vi": "bị xuất ra"
+      },
+      {
+       "w": "いない",
+       "ro": "inai",
+       "pos": "động từ",
+       "base": "いる",
+       "vi": "không (đang ở trạng thái)"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "pos": "trợ từ",
+       "vi": "hay không"
+      },
+      {
+       "w": "見直して",
+       "r": "みなおして",
+       "ro": "minaoshite",
+       "pos": "động từ",
+       "base": "見直す",
+       "vi": "rà soát"
+      },
+      {
+       "w": "ください",
+       "ro": "kudasai",
+       "pos": "động từ",
+       "base": "くださる",
+       "vi": "xin hãy"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "p": "〇〇次第、〇〇。",
+   "ro": "〇〇 shidai, 〇〇.",
+   "vi": "Ngay khi 〇〇 xong thì 〇〇.",
+   "form": "Động từ thể ます bỏ ます / danh động từ + 次第、+ hành động tiếp theo",
+   "use": "Hứa sẽ làm việc B ngay sau khi việc A xong. Lịch sự, rất hay dùng trong email và họp để báo kế hoạch xử lý.",
+   "notes": [
+    "Vế sau là ý chí hoặc yêu cầu (〜します、〜いたします、〜ください), không dùng để kể chuyện đã xảy ra.",
+    "Hay gặp: 確認次第, 完了次第, 決まり次第, 終わり次第, 分かり次第."
+   ],
+   "ex": [
+    {
+     "jp": "修正が終わり次第、プルリクエストを出します。",
+     "ro": "Shuusei ga owari shidai, puru rikuesuto o dashimasu.",
+     "vi": "Ngay khi sửa xong, tôi sẽ gửi pull request.",
+     "pt": "終わり (thể ます bỏ ます) + 次第: việc sau làm ngay khi việc trước hoàn tất.",
+     "words": [
+      {
+       "w": "修正",
+       "r": "しゅうせい",
+       "ro": "shuusei",
+       "pos": "danh từ",
+       "vi": "việc sửa"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "終わり",
+       "r": "おわり",
+       "ro": "owari",
+       "pos": "động từ",
+       "base": "終わる",
+       "vi": "kết thúc (thể ます bỏ ます)"
+      },
+      {
+       "w": "次第",
+       "r": "しだい",
+       "ro": "shidai",
+       "pos": "hậu tố",
+       "vi": "ngay khi"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "プルリクエスト",
+       "ro": "puru rikuesuto",
+       "pos": "danh từ",
+       "vi": "pull request"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ đối tượng"
+      },
+      {
+       "w": "出します",
+       "r": "だします",
+       "ro": "dashimasu",
+       "pos": "động từ",
+       "base": "出す",
+       "vi": "gửi, đưa ra"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     },
     {
-      "w": "命名規約",
-      "r": "めいめいきやく",
-      "ro": "meimei kiyaku",
-      "vi": "quy ước đặt tên",
-      "en": "naming convention"
+     "jp": "指摘内容を確認次第、管理表に回答を記入します。",
+     "ro": "Shiteki naiyoo o kakunin shidai, kanrihyoo ni kaitoo o kinyuu shimasu.",
+     "vi": "Ngay khi xác nhận xong nội dung góp ý, tôi sẽ ghi câu trả lời vào bảng quản lý.",
+     "pt": "Danh động từ 確認 + 次第 (không cần する). Câu điển hình khi xử lý bảng quản lý kết quả review.",
+     "words": [
+      {
+       "w": "指摘",
+       "r": "してき",
+       "ro": "shiteki",
+       "pos": "danh từ",
+       "vi": "điểm được chỉ ra"
+      },
+      {
+       "w": "内容",
+       "r": "ないよう",
+       "ro": "naiyoo",
+       "pos": "danh từ",
+       "vi": "nội dung"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ đối tượng"
+      },
+      {
+       "w": "確認",
+       "r": "かくにん",
+       "ro": "kakunin",
+       "pos": "danh từ",
+       "vi": "xác nhận"
+      },
+      {
+       "w": "次第",
+       "r": "しだい",
+       "ro": "shidai",
+       "pos": "hậu tố",
+       "vi": "ngay khi"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "管理表",
+       "r": "かんりひょう",
+       "ro": "kanrihyoo",
+       "pos": "danh từ",
+       "vi": "bảng quản lý"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "vào"
+      },
+      {
+       "w": "回答",
+       "r": "かいとう",
+       "ro": "kaitoo",
+       "pos": "danh từ",
+       "vi": "câu trả lời"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ đối tượng"
+      },
+      {
+       "w": "記入します",
+       "r": "きにゅうします",
+       "ro": "kinyuu shimasu",
+       "pos": "động từ",
+       "base": "記入する",
+       "vi": "ghi vào"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "p": "本来であれば、〇〇べき〇〇も残っており、申し訳ございませんでした。",
+   "ro": "Honrai de areba, 〇〇 beki 〇〇 mo nokotte ori, mooshiwake gozaimasen deshita.",
+   "vi": "Lẽ ra phải 〇〇, vậy mà vẫn còn sót 〇〇, chúng tôi thành thật xin lỗi.",
+   "form": "本来であれば、+ động từ thể từ điển + べき + danh từ (lỗi, điểm…) + も残っており、申し訳ございませんでした",
+   "use": "Xin lỗi về những lỗi lẽ ra bên mình phải tự phát hiện và sửa trước khi giao cho khách. Thể hiện mình hiểu rõ trách nhiệm, không chỉ xin lỗi chung chung.",
+   "notes": [
+    "本来 = vốn dĩ, đáng lẽ; であれば là dạng trang trọng của なら.",
+    "残っており là thể nối trang trọng của 残っていて (おる = khiêm nhường ngữ của いる).",
+    "する + べき có thể nói すべき hoặc するべき."
+   ],
+   "ex": [
+    {
+     "jp": "本来であれば、社内レビューで直すべき初歩的な指摘も残っており、申し訳ございませんでした。",
+     "ro": "Honrai de areba, shanai rebyuu de naosu beki shohoteki na shiteki mo nokotte ori, mooshiwake gozaimasen deshita.",
+     "vi": "Lẽ ra phải sửa trong buổi review nội bộ, vậy mà vẫn còn những lỗi sơ đẳng bị chỉ ra, chúng tôi thành thật xin lỗi.",
+     "pt": "直すべき bổ nghĩa cho 指摘: 'những điểm lẽ ra phải sửa'. も nhấn mạnh 'đến cả những lỗi như vậy'.",
+     "words": [
+      {
+       "w": "本来",
+       "r": "ほんらい",
+       "ro": "honrai",
+       "pos": "danh từ",
+       "vi": "vốn dĩ, đáng lẽ"
+      },
+      {
+       "w": "であれば",
+       "ro": "de areba",
+       "pos": "trợ động từ",
+       "base": "である",
+       "vi": "nếu là (trang trọng)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "社内",
+       "r": "しゃない",
+       "ro": "shanai",
+       "pos": "danh từ",
+       "vi": "nội bộ công ty"
+      },
+      {
+       "w": "レビュー",
+       "ro": "rebyuu",
+       "pos": "danh từ",
+       "vi": "review"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ từ",
+       "vi": "trong, tại"
+      },
+      {
+       "w": "直す",
+       "r": "なおす",
+       "ro": "naosu",
+       "pos": "động từ",
+       "vi": "sửa"
+      },
+      {
+       "w": "べき",
+       "ro": "beki",
+       "pos": "trợ động từ",
+       "vi": "nên, phải"
+      },
+      {
+       "w": "初歩的な",
+       "r": "しょほてきな",
+       "ro": "shohoteki na",
+       "pos": "tính từ な",
+       "base": "初歩的",
+       "vi": "sơ đẳng, cơ bản"
+      },
+      {
+       "w": "指摘",
+       "r": "してき",
+       "ro": "shiteki",
+       "pos": "danh từ",
+       "vi": "điểm bị chỉ ra"
+      },
+      {
+       "w": "も",
+       "ro": "mo",
+       "pos": "trợ từ",
+       "vi": "cũng"
+      },
+      {
+       "w": "残っており",
+       "r": "のこっており",
+       "ro": "nokotte ori",
+       "pos": "động từ",
+       "base": "残る",
+       "vi": "vẫn còn (thể nối khiêm nhường)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "申し訳ございませんでした",
+       "r": "もうしわけございませんでした",
+       "ro": "mooshiwake gozaimasen deshita",
+       "pos": "cụm cố định",
+       "vi": "thành thật xin lỗi"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     },
     {
-      "w": "運用保守",
-      "r": "うんようほしゅ",
-      "ro": "un'yoo hoshu",
-      "vi": "vận hành và bảo trì",
-      "en": "operation and maintenance"
-    },
-    {
-      "w": "可読性",
-      "r": "かどくせい",
-      "ro": "kadokusei",
-      "vi": "tính dễ đọc (của code)",
-      "en": "readability"
-    },
-    {
-      "w": "不備",
-      "r": "ふび",
-      "ro": "fubi",
-      "vi": "thiếu sót, chỗ chưa hoàn chỉnh"
-    },
-    {
-      "w": "インデント",
-      "r": "",
-      "ro": "indento",
-      "vi": "thụt lề",
-      "en": "indent"
-    },
-    {
-      "w": "案件",
-      "r": "あんけん",
-      "ro": "anken",
-      "vi": "dự án, vụ việc (đơn hàng)"
-    },
-    {
-      "w": "〜行目",
-      "r": "〜ぎょうめ",
-      "ro": "gyoome",
-      "vi": "dòng thứ ~"
-    },
-    {
-      "w": "半角",
-      "r": "はんかく",
-      "ro": "hankaku",
-      "vi": "ký tự nửa độ rộng",
-      "en": "half-width"
-    },
-    {
-      "w": "全角",
-      "r": "ぜんかく",
-      "ro": "zenkaku",
-      "vi": "ký tự đủ độ rộng",
-      "en": "full-width"
-    },
-    {
-      "w": "宣言",
-      "r": "せんげん",
-      "ro": "sengen",
-      "vi": "khai báo",
-      "en": "declaration"
-    },
-    {
-      "w": "コメント",
-      "r": "",
-      "ro": "komento",
-      "vi": "chú thích trong code",
-      "en": "comment"
-    },
-    {
-      "w": "確認事項",
-      "r": "かくにんじこう",
-      "ro": "kakunin jikoo",
-      "vi": "các điểm cần xác nhận"
-    },
-    {
-      "w": "横展開",
-      "r": "よこてんかい",
-      "ro": "yokotenkai",
-      "vi": "áp dụng cách sửa cho mọi chỗ tương tự"
-    },
-    {
-      "w": "水平展開",
-      "r": "すいへいてんかい",
-      "ro": "suihei tenkai",
-      "vi": "như 横展開"
-    },
-    {
-      "w": "クラス",
-      "r": "",
-      "ro": "kurasu",
-      "vi": "lớp",
-      "en": "class"
-    },
-    {
+     "jp": "本来であれば、提出前に確認するべきインデントの不備も残っており、申し訳ございませんでした。",
+     "ro": "Honrai de areba, teishutsu mae ni kakunin suru beki indento no fubi mo nokotte ori, mooshiwake gozaimasen deshita.",
+     "vi": "Lẽ ra phải kiểm tra trước khi nộp, vậy mà vẫn còn thiếu sót về thụt lề, chúng tôi thành thật xin lỗi.",
+     "pt": "確認するべき = 確認すべき. Nêu rõ loại lỗi (インデントの不備) giúp lời xin lỗi cụ thể và đáng tin.",
+     "words": [
+      {
+       "w": "本来",
+       "r": "ほんらい",
+       "ro": "honrai",
+       "pos": "danh từ",
+       "vi": "đáng lẽ"
+      },
+      {
+       "w": "であれば",
+       "ro": "de areba",
+       "pos": "trợ động từ",
+       "base": "である",
+       "vi": "nếu là"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "提出",
+       "r": "ていしゅつ",
+       "ro": "teishutsu",
+       "pos": "danh từ",
+       "vi": "việc nộp"
+      },
+      {
+       "w": "前",
+       "r": "まえ",
+       "ro": "mae",
+       "pos": "danh từ",
+       "vi": "trước"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "chỉ thời điểm"
+      },
+      {
+       "w": "確認する",
+       "r": "かくにんする",
+       "ro": "kakunin suru",
+       "pos": "động từ",
+       "vi": "kiểm tra"
+      },
+      {
+       "w": "べき",
+       "ro": "beki",
+       "pos": "trợ động từ",
+       "vi": "nên, phải"
+      },
+      {
+       "w": "インデント",
+       "ro": "indento",
+       "pos": "danh từ",
+       "vi": "thụt lề"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "不備",
+       "r": "ふび",
+       "ro": "fubi",
+       "pos": "danh từ",
+       "vi": "thiếu sót"
+      },
+      {
+       "w": "も",
+       "ro": "mo",
+       "pos": "trợ từ",
+       "vi": "cũng"
+      },
+      {
+       "w": "残っており",
+       "r": "のこっており",
+       "ro": "nokotte ori",
+       "pos": "động từ",
+       "base": "残る",
+       "vi": "vẫn còn"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "申し訳ございませんでした",
+       "r": "もうしわけございませんでした",
+       "ro": "mooshiwake gozaimasen deshita",
+       "pos": "cụm cố định",
+       "vi": "thành thật xin lỗi"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dialog": {
+  "title": "Review code hệ thống đặt lịch khám",
+  "setting": "Họp trực tuyến review source code hệ thống đặt lịch khám bệnh: chị Satō (người review phía bệnh viện) trao đổi với Nam (PM đội offshore).",
+  "lines": [
+   {
+    "sp": "佐藤",
+    "jp": "それでは、レビュー結果をご説明します。まず、メソッド名が大文字で始まっている箇所が散見されます。",
+    "ro": "Sore de wa, rebyuu kekka o gosetsumei shimasu. Mazu, mesoddo mei ga oomoji de hajimatte iru kasho ga sanken saremasu.",
+    "vi": "Vậy tôi xin giải thích kết quả review. Trước hết, rải rác có những chỗ tên method bắt đầu bằng chữ hoa.",
+    "pt": "散見される = thấy rải rác ở nhiều nơi, cách nói trang trọng trong nhận xét review.",
+    "words": [
+     {
+      "w": "それでは",
+      "ro": "sore de wa",
+      "pos": "liên từ",
+      "vi": "vậy thì, bây giờ"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "レビュー",
+      "ro": "rebyuu",
+      "pos": "danh từ",
+      "vi": "review"
+     },
+     {
+      "w": "結果",
+      "r": "けっか",
+      "ro": "kekka",
+      "pos": "danh từ",
+      "vi": "kết quả"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ đối tượng"
+     },
+     {
+      "w": "ご説明します",
+      "r": "ごせつめいします",
+      "ro": "gosetsumei shimasu",
+      "pos": "động từ",
+      "base": "説明する",
+      "vi": "xin giải thích (khiêm nhường ngữ)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "まず",
+      "ro": "mazu",
+      "pos": "phó từ",
+      "vi": "trước hết"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
       "w": "メソッド",
-      "r": "",
       "ro": "mesoddo",
-      "vi": "phương thức",
-      "en": "method"
-    },
-    {
-      "w": "変数",
-      "r": "へんすう",
-      "ro": "hensuu",
-      "vi": "biến",
-      "en": "variable"
-    },
-    {
-      "w": "コンパイラ",
-      "r": "",
-      "ro": "konpaira",
-      "vi": "trình biên dịch",
-      "en": "compiler"
-    },
-    {
-      "w": "則る",
-      "r": "のっとる",
-      "ro": "nottoru",
-      "vi": "tuân theo, dựa theo (quy tắc)"
-    },
-    {
-      "w": "散見",
-      "r": "さんけん",
-      "ro": "sanken",
-      "vi": "thấy rải rác ở nhiều chỗ"
-    },
-    {
-      "w": "解放する",
-      "r": "かいほうする",
-      "ro": "kaihoo suru",
-      "vi": "giải phóng (bộ nhớ, tài nguyên)",
-      "en": "release"
-    },
-    {
-      "w": "見受けられる",
-      "r": "みうけられる",
-      "ro": "miukerareru",
-      "vi": "nhận thấy, thấy có"
-    },
-    {
-      "w": "区切り",
-      "r": "くぎり",
-      "ro": "kugiri",
-      "vi": "chỗ ngắt, dấu phân cách",
-      "en": "delimiter"
-    },
-    {
-      "w": "初歩的",
-      "r": "しょほてき",
-      "ro": "shohoteki",
-      "vi": "sơ đẳng, cơ bản"
-    },
-    {
-      "w": "代入",
-      "r": "だいにゅう",
-      "ro": "dainyuu",
-      "vi": "gán giá trị",
-      "en": "assignment"
-    },
-    {
-      "w": "不慣れ",
-      "r": "ふなれ",
-      "ro": "funare",
-      "vi": "chưa quen"
-    },
-    {
-      "w": "指摘",
-      "r": "してき",
-      "ro": "shiteki",
-      "vi": "chỉ ra (lỗi, vấn đề)"
-    },
-    {
-      "w": "違反",
-      "r": "いはん",
-      "ro": "ihan",
-      "vi": "vi phạm",
-      "en": "violation"
-    },
-    {
-      "w": "対応済",
-      "r": "たいおうずみ",
-      "ro": "taioozumi",
-      "vi": "đã xử lý xong"
-    },
-    {
-      "w": "取り下げ",
-      "r": "とりさげ",
-      "ro": "torisage",
-      "vi": "rút lại (ý kiến chỉ trích)",
-      "en": "withdrawn"
-    },
-    {
-      "w": "処理漏れ",
-      "r": "しょりもれ",
-      "ro": "shorimore",
-      "vi": "bỏ sót xử lý"
-    },
-    {
+      "pos": "danh từ",
+      "vi": "phương thức (method)"
+     },
+     {
+      "w": "名",
+      "r": "めい",
+      "ro": "mei",
+      "pos": "hậu tố",
+      "vi": "tên"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
       "w": "大文字",
       "r": "おおもじ",
       "ro": "oomoji",
-      "vi": "chữ hoa",
-      "en": "uppercase"
-    },
-    {
-      "w": "小文字",
-      "r": "こもじ",
-      "ro": "komoji",
-      "vi": "chữ thường",
-      "en": "lowercase"
-    },
-    {
-      "w": "再利用",
-      "r": "さいりよう",
-      "ro": "sairiyoo",
-      "vi": "tái sử dụng",
-      "en": "reuse"
-    },
-    {
-      "w": "一時ファイル",
-      "r": "いちじファイル",
-      "ro": "ichiji fairu",
-      "vi": "tệp tạm",
-      "en": "temporary file"
-    },
-    {
-      "w": "引数",
-      "r": "ひきすう",
-      "ro": "hikisuu",
-      "vi": "đối số truyền vào hàm",
-      "en": "argument"
-    },
-    {
+      "pos": "danh từ",
+      "vi": "chữ hoa"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "bằng"
+     },
+     {
+      "w": "始まって",
+      "r": "はじまって",
+      "ro": "hajimatte",
+      "pos": "động từ",
+      "base": "始まる",
+      "vi": "bắt đầu"
+     },
+     {
+      "w": "いる",
+      "ro": "iru",
+      "pos": "động từ",
+      "vi": "(trạng thái)"
+     },
+     {
+      "w": "箇所",
+      "r": "かしょ",
+      "ro": "kasho",
+      "pos": "danh từ",
+      "vi": "chỗ, vị trí"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
+      "w": "散見されます",
+      "r": "さんけんされます",
+      "ro": "sanken saremasu",
+      "pos": "động từ",
+      "base": "散見する",
+      "vi": "thấy rải rác nhiều chỗ"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "ナム",
+    "jp": "申し訳ございません。命名規約では、原則として小文字で始めることになっています。",
+    "ro": "Mooshiwake gozaimasen. Meimei kiyaku de wa, gensoku to shite komoji de hajimeru koto ni natte imasu.",
+    "vi": "Xin lỗi chị. Theo quy ước đặt tên, nguyên tắc là phải bắt đầu bằng chữ thường.",
+    "pt": "Mẫu ①: xác nhận lại quy tắc để cho thấy mình hiểu đúng lỗi.",
+    "words": [
+     {
+      "w": "申し訳ございません",
+      "r": "もうしわけございません",
+      "ro": "mooshiwake gozaimasen",
+      "pos": "cụm cố định",
+      "vi": "xin lỗi"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "命名規約",
+      "r": "めいめいきやく",
+      "ro": "meimei kiyaku",
+      "pos": "danh từ",
+      "vi": "quy ước đặt tên"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "trong"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "chủ đề"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
       "w": "原則",
       "r": "げんそく",
       "ro": "gensoku",
+      "pos": "danh từ",
       "vi": "nguyên tắc"
-    },
-    {
+     },
+     {
+      "w": "として",
+      "ro": "to shite",
+      "pos": "trợ từ",
+      "vi": "theo"
+     },
+     {
+      "w": "小文字",
+      "r": "こもじ",
+      "ro": "komoji",
+      "pos": "danh từ",
+      "vi": "chữ thường"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "bằng"
+     },
+     {
+      "w": "始める",
+      "r": "はじめる",
+      "ro": "hajimeru",
+      "pos": "động từ",
+      "vi": "bắt đầu"
+     },
+     {
+      "w": "ことになっています",
+      "ro": "koto ni natte imasu",
+      "pos": "cụm cố định",
+      "vi": "được quy định là"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "それから、インデントが半角スペース二つになっているファイルもありました。",
+    "ro": "Sorekara, indento ga hankaku supeesu futatsu ni natte iru fairu mo arimashita.",
+    "vi": "Tiếp theo, cũng có những file thụt lề bằng hai dấu cách half-width.",
+    "pt": "〜になっている mô tả trạng thái hiện tại của code.",
+    "words": [
+     {
+      "w": "それから",
+      "ro": "sorekara",
+      "pos": "liên từ",
+      "vi": "tiếp theo"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "インデント",
+      "ro": "indento",
+      "pos": "danh từ",
+      "vi": "thụt lề"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
+      "w": "半角",
+      "r": "はんかく",
+      "ro": "hankaku",
+      "pos": "danh từ",
+      "vi": "nửa độ rộng (half-width)"
+     },
+     {
+      "w": "スペース",
+      "ro": "supeesu",
+      "pos": "danh từ",
+      "vi": "dấu cách"
+     },
+     {
+      "w": "二つ",
+      "r": "ふたつ",
+      "ro": "futatsu",
+      "pos": "danh từ",
+      "vi": "hai cái"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "chỉ kết quả"
+     },
+     {
+      "w": "なって",
+      "ro": "natte",
+      "pos": "động từ",
+      "base": "なる",
+      "vi": "trở thành"
+     },
+     {
+      "w": "いる",
+      "ro": "iru",
+      "pos": "động từ",
+      "vi": "(trạng thái)"
+     },
+     {
+      "w": "ファイル",
+      "ro": "fairu",
+      "pos": "danh từ",
+      "vi": "tệp"
+     },
+     {
+      "w": "も",
+      "ro": "mo",
+      "pos": "trợ từ",
+      "vi": "cũng"
+     },
+     {
+      "w": "ありました",
+      "ro": "arimashita",
+      "pos": "động từ",
+      "base": "ある",
+      "vi": "đã có"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "ナム",
+    "jp": "規約では四つですので、すぐに修正いたします。",
+    "ro": "Kiyaku de wa yottsu desu node, sugu ni shuusei itashimasu.",
+    "vi": "Quy ước là bốn dấu cách nên chúng tôi sẽ sửa ngay.",
+    "pt": "Trả lời ngắn, nêu căn cứ (規約) rồi hứa hành động.",
+    "words": [
+     {
+      "w": "規約",
+      "r": "きやく",
+      "ro": "kiyaku",
+      "pos": "danh từ",
+      "vi": "quy ước"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "trong"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "chủ đề"
+     },
+     {
+      "w": "四つ",
+      "r": "よっつ",
+      "ro": "yottsu",
+      "pos": "danh từ",
+      "vi": "bốn cái"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "là"
+     },
+     {
+      "w": "ので",
+      "ro": "node",
+      "pos": "trợ từ",
+      "vi": "vì"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "すぐに",
+      "ro": "sugu ni",
+      "pos": "phó từ",
+      "vi": "ngay"
+     },
+     {
+      "w": "修正いたします",
+      "r": "しゅうせいいたします",
+      "ro": "shuusei itashimasu",
+      "pos": "động từ",
+      "base": "修正する",
+      "vi": "sửa (khiêm nhường ngữ)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "また、例外をキャッチした後、何も処理していない箇所も見受けられました。",
+    "ro": "Mata, reigai o kyatchi shita ato, nanimo shori shite inai kasho mo miukeraremashita.",
+    "vi": "Ngoài ra, tôi cũng thấy có chỗ bắt exception xong mà không xử lý gì cả.",
+    "pt": "見受けられる: cách nói mềm, khách quan khi chỉ ra vấn đề của người khác.",
+    "words": [
+     {
+      "w": "また",
+      "ro": "mata",
+      "pos": "liên từ",
+      "vi": "ngoài ra"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "例外",
+      "r": "れいがい",
+      "ro": "reigai",
+      "pos": "danh từ",
+      "vi": "ngoại lệ (exception)"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ đối tượng"
+     },
+     {
+      "w": "キャッチした",
+      "ro": "kyatchi shita",
+      "pos": "động từ",
+      "base": "キャッチする",
+      "vi": "đã bắt (catch)"
+     },
+     {
+      "w": "後",
+      "r": "あと",
+      "ro": "ato",
+      "pos": "danh từ",
+      "vi": "sau khi"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "何も",
+      "r": "なにも",
+      "ro": "nanimo",
+      "pos": "phó từ",
+      "vi": "(không) gì cả"
+     },
+     {
+      "w": "処理して",
+      "r": "しょりして",
+      "ro": "shori shite",
+      "pos": "động từ",
+      "base": "処理する",
+      "vi": "xử lý"
+     },
+     {
+      "w": "いない",
+      "ro": "inai",
+      "pos": "động từ",
+      "base": "いる",
+      "vi": "không (trạng thái)"
+     },
+     {
+      "w": "箇所",
+      "r": "かしょ",
+      "ro": "kasho",
+      "pos": "danh từ",
+      "vi": "chỗ"
+     },
+     {
+      "w": "も",
+      "ro": "mo",
+      "pos": "trợ từ",
+      "vi": "cũng"
+     },
+     {
+      "w": "見受けられました",
+      "r": "みうけられました",
+      "ro": "miukeraremashita",
+      "pos": "động từ",
+      "base": "見受けられる",
+      "vi": "nhận thấy có (trang trọng)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "ナム",
+    "jp": "ご指摘ありがとうございます。ほかのモジュールにも同じ問題がないか、チーム全員で見直します。",
+    "ro": "Goshiteki arigatoo gozaimasu. Hoka no mojuuru ni mo onaji mondai ga nai ka, chiimu zen'in de minaoshimasu.",
+    "vi": "Cảm ơn chị đã chỉ ra. Cả đội sẽ rà soát xem các mô-đun khác có vấn đề tương tự không.",
+    "pt": "Mẫu ②: cảm ơn trước (ご指摘ありがとうございます), rồi hứa 横展開.",
+    "words": [
+     {
+      "w": "ご指摘",
+      "r": "ごしてき",
+      "ro": "goshiteki",
+      "pos": "danh từ",
+      "vi": "lời chỉ ra (của anh/chị)"
+     },
+     {
+      "w": "ありがとうございます",
+      "ro": "arigatoo gozaimasu",
+      "pos": "cụm chào hỏi",
+      "vi": "xin cảm ơn"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "ほか",
+      "ro": "hoka",
+      "pos": "danh từ",
+      "vi": "khác"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "モジュール",
+      "ro": "mojuuru",
+      "pos": "danh từ",
+      "vi": "mô-đun"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "ở"
+     },
+     {
+      "w": "も",
+      "ro": "mo",
+      "pos": "trợ từ",
+      "vi": "cũng"
+     },
+     {
+      "w": "同じ",
+      "r": "おなじ",
+      "ro": "onaji",
+      "pos": "tính từ な",
+      "vi": "giống"
+     },
+     {
+      "w": "問題",
+      "r": "もんだい",
+      "ro": "mondai",
+      "pos": "danh từ",
+      "vi": "vấn đề"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
+      "w": "ない",
+      "ro": "nai",
+      "pos": "tính từ い",
+      "vi": "không có"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "pos": "trợ từ",
+      "vi": "hay không"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "チーム",
+      "ro": "chiimu",
+      "pos": "danh từ",
+      "vi": "đội"
+     },
+     {
+      "w": "全員",
+      "r": "ぜんいん",
+      "ro": "zen'in",
+      "pos": "danh từ",
+      "vi": "tất cả mọi người"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "(cùng làm)"
+     },
+     {
+      "w": "見直します",
+      "r": "みなおします",
+      "ro": "minaoshimasu",
+      "pos": "động từ",
+      "base": "見直す",
+      "vi": "rà soát"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "修正版はいつごろ出せそうですか。",
+    "ro": "Shuuseiban wa itsugoro dasesoo desu ka.",
+    "vi": "Khoảng khi nào anh có thể gửi bản đã sửa?",
+    "pt": "〜そうですか hỏi dự đoán, mềm hơn いつ出しますか.",
+    "words": [
+     {
+      "w": "修正版",
+      "r": "しゅうせいばん",
+      "ro": "shuuseiban",
+      "pos": "danh từ",
+      "vi": "bản đã sửa"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "chủ đề"
+     },
+     {
+      "w": "いつごろ",
+      "ro": "itsugoro",
+      "pos": "đại từ",
+      "vi": "khoảng khi nào"
+     },
+     {
+      "w": "出せそう",
+      "r": "だせそう",
+      "ro": "dasesoo",
+      "pos": "động từ",
+      "base": "出せる",
+      "vi": "có vẻ có thể gửi"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "là"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "pos": "trợ từ",
+      "vi": "(câu hỏi)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "ナム",
+    "jp": "横展開の確認が終わり次第、指摘管理表を更新してご連絡いたします。",
+    "ro": "Yokotenkai no kakunin ga owari shidai, shiteki kanrihyoo o kooshin shite gorenraku itashimasu.",
+    "vi": "Ngay khi kiểm tra 横展開 xong, tôi sẽ cập nhật bảng quản lý góp ý và liên lạc với chị.",
+    "pt": "Mẫu ③: không hứa ngày cụ thể khi chưa chắc, nhưng nói rõ điều kiện và việc sẽ làm.",
+    "words": [
+     {
+      "w": "横展開",
+      "r": "よこてんかい",
+      "ro": "yokotenkai",
+      "pos": "danh từ",
+      "vi": "áp dụng sửa cho các chỗ tương tự"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "確認",
+      "r": "かくにん",
+      "ro": "kakunin",
+      "pos": "danh từ",
+      "vi": "kiểm tra"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
+      "w": "終わり",
+      "r": "おわり",
+      "ro": "owari",
+      "pos": "động từ",
+      "base": "終わる",
+      "vi": "kết thúc"
+     },
+     {
+      "w": "次第",
+      "r": "しだい",
+      "ro": "shidai",
+      "pos": "hậu tố",
+      "vi": "ngay khi"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "指摘",
+      "r": "してき",
+      "ro": "shiteki",
+      "pos": "danh từ",
+      "vi": "chỉ trích"
+     },
+     {
+      "w": "管理表",
+      "r": "かんりひょう",
+      "ro": "kanrihyoo",
+      "pos": "danh từ",
+      "vi": "bảng quản lý"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ đối tượng"
+     },
+     {
+      "w": "更新して",
+      "r": "こうしんして",
+      "ro": "kooshin shite",
+      "pos": "động từ",
+      "base": "更新する",
+      "vi": "cập nhật"
+     },
+     {
+      "w": "ご連絡いたします",
+      "r": "ごれんらくいたします",
+      "ro": "gorenraku itashimasu",
+      "pos": "động từ",
+      "base": "連絡する",
+      "vi": "xin liên lạc (khiêm nhường ngữ)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "ナム",
+    "jp": "本来であれば、社内レビューで防ぐべき基本的なミスも残っており、申し訳ございませんでした。",
+    "ro": "Honrai de areba, shanai rebyuu de fusegu beki kihonteki na misu mo nokotte ori, mooshiwake gozaimasen deshita.",
+    "vi": "Đáng lẽ phải chặn được trong review nội bộ, vậy mà vẫn còn sót những lỗi cơ bản, chúng tôi thành thật xin lỗi.",
+    "pt": "Mẫu ④: xin lỗi về chất lượng quy trình nội bộ, không chỉ về từng lỗi.",
+    "words": [
+     {
       "w": "本来",
       "r": "ほんらい",
       "ro": "honrai",
-      "vi": "vốn dĩ, đáng lẽ"
-    },
-    {
-      "w": "例外処理",
-      "r": "れいがいしょり",
-      "ro": "reigai shori",
-      "vi": "xử lý ngoại lệ",
-      "en": "exception handling"
-    },
-    {
-      "w": "定数",
-      "r": "ていすう",
-      "ro": "teisuu",
-      "vi": "hằng số",
-      "en": "constant"
-    }
-  ],
-  "tips": [
-    "Khách Nhật thường có bộ quy ước riêng rất chi tiết, kể cả việc comment và header viết bằng tiếng Nhật. Hãy đọc kỹ trước khi code, gom các điểm chưa rõ vào bảng Q&A và hỏi sớm, thay vì tự suy đoán rồi bị chỉ ra hàng loạt lúc review.",
-    "Khi bị chỉ ra một lỗi, đừng chỉ sửa đúng dòng đó. Hãy 横展開: tìm mọi chỗ tương tự, sửa hết và báo lại con số cụ thể (ví dụ: 'ngoài chỗ được chỉ ra, đã sửa thêm 12 chỗ'). Khách Nhật đánh giá rất cao thái độ này.",
-    "Đưa quy ước vào công cụ (formatter, linter, phân tích tĩnh chạy trong CI) để lỗi hình thức không bao giờ đến tay người review phía khách; buổi review khi đó tập trung vào logic và thiết kế."
-  ],
-  "discuss": [
-    {
-      "jp": "あなたのチームのコーディング規約で、一番大切だと思うルールは何ですか。",
-      "vi": "Trong quy ước lập trình của đội bạn, quy tắc nào bạn cho là quan trọng nhất?"
-    },
-    {
-      "jp": "規約違反をレビューで指摘されないようにするには、何をすればいいと思いますか。",
-      "vi": "Theo bạn, cần làm gì để không bị chỉ ra lỗi vi phạm quy ước trong buổi review?"
-    },
-    {
-      "jp": "お客様の規約とチームの習慣が違うとき、どのように合わせますか。",
-      "vi": "Khi quy ước của khách và thói quen của đội khác nhau, bạn sẽ điều chỉnh như thế nào?"
-    }
+      "pos": "danh từ",
+      "vi": "đáng lẽ"
+     },
+     {
+      "w": "であれば",
+      "ro": "de areba",
+      "pos": "trợ động từ",
+      "base": "である",
+      "vi": "nếu là"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "社内",
+      "r": "しゃない",
+      "ro": "shanai",
+      "pos": "danh từ",
+      "vi": "nội bộ"
+     },
+     {
+      "w": "レビュー",
+      "ro": "rebyuu",
+      "pos": "danh từ",
+      "vi": "review"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "trong"
+     },
+     {
+      "w": "防ぐ",
+      "r": "ふせぐ",
+      "ro": "fusegu",
+      "pos": "động từ",
+      "vi": "ngăn chặn"
+     },
+     {
+      "w": "べき",
+      "ro": "beki",
+      "pos": "trợ động từ",
+      "vi": "nên, phải"
+     },
+     {
+      "w": "基本的な",
+      "r": "きほんてきな",
+      "ro": "kihonteki na",
+      "pos": "tính từ な",
+      "base": "基本的",
+      "vi": "cơ bản"
+     },
+     {
+      "w": "ミス",
+      "ro": "misu",
+      "pos": "danh từ",
+      "vi": "lỗi"
+     },
+     {
+      "w": "も",
+      "ro": "mo",
+      "pos": "trợ từ",
+      "vi": "cũng"
+     },
+     {
+      "w": "残っており",
+      "r": "のこっており",
+      "ro": "nokotte ori",
+      "pos": "động từ",
+      "base": "残る",
+      "vi": "vẫn còn"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "申し訳ございませんでした",
+      "r": "もうしわけございませんでした",
+      "ro": "mooshiwake gozaimasen deshita",
+      "pos": "cụm cố định",
+      "vi": "thành thật xin lỗi"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "次回からは、提出前に静的解析ツールでもチェックしてくださいね。",
+    "ro": "Jikai kara wa, teishutsu mae ni seiteki kaiseki tsuuru de mo chekku shite kudasai ne.",
+    "vi": "Từ lần sau, trước khi nộp hãy kiểm tra cả bằng công cụ phân tích tĩnh nhé.",
+    "pt": "Khách đề nghị cơ chế phòng tái diễn; ね làm lời yêu cầu nhẹ nhàng hơn.",
+    "words": [
+     {
+      "w": "次回",
+      "r": "じかい",
+      "ro": "jikai",
+      "pos": "danh từ",
+      "vi": "lần sau"
+     },
+     {
+      "w": "から",
+      "ro": "kara",
+      "pos": "trợ từ",
+      "vi": "từ"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "chủ đề"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "提出",
+      "r": "ていしゅつ",
+      "ro": "teishutsu",
+      "pos": "danh từ",
+      "vi": "việc nộp"
+     },
+     {
+      "w": "前",
+      "r": "まえ",
+      "ro": "mae",
+      "pos": "danh từ",
+      "vi": "trước"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "chỉ thời điểm"
+     },
+     {
+      "w": "静的解析",
+      "r": "せいてきかいせき",
+      "ro": "seiteki kaiseki",
+      "pos": "danh từ",
+      "vi": "phân tích tĩnh"
+     },
+     {
+      "w": "ツール",
+      "ro": "tsuuru",
+      "pos": "danh từ",
+      "vi": "công cụ"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "bằng"
+     },
+     {
+      "w": "も",
+      "ro": "mo",
+      "pos": "trợ từ",
+      "vi": "cũng"
+     },
+     {
+      "w": "チェックして",
+      "ro": "chekku shite",
+      "pos": "động từ",
+      "base": "チェックする",
+      "vi": "kiểm tra"
+     },
+     {
+      "w": "ください",
+      "ro": "kudasai",
+      "pos": "động từ",
+      "base": "くださる",
+      "vi": "xin hãy"
+     },
+     {
+      "w": "ね",
+      "ro": "ne",
+      "pos": "trợ từ",
+      "vi": "nhé"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   }
   ]
+ },
+ "phrases": [
+  {
+   "h": "Khi chỉ ra vấn đề trong buổi review code (phía người review)",
+   "items": [
+    {
+     "jp": "この関数は長すぎるので、二つに分けたほうが読みやすいと思います。",
+     "ro": "Kono kansuu wa nagasugiru node, futatsu ni waketa hoo ga yomiyasui to omoimasu.",
+     "vi": "Hàm này quá dài, tôi nghĩ chia làm hai sẽ dễ đọc hơn.",
+     "pt": "〜たほうが〜と思います: góp ý mềm, nêu lý do trước bằng ので.",
+     "words": [
+      {
+       "w": "この",
+       "ro": "kono",
+       "pos": "đại từ",
+       "vi": "này"
+      },
+      {
+       "w": "関数",
+       "r": "かんすう",
+       "ro": "kansuu",
+       "pos": "danh từ",
+       "vi": "hàm (function)"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "長すぎる",
+       "r": "ながすぎる",
+       "ro": "nagasugiru",
+       "pos": "động từ",
+       "vi": "quá dài"
+      },
+      {
+       "w": "ので",
+       "ro": "node",
+       "pos": "trợ từ",
+       "vi": "vì"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "二つ",
+       "r": "ふたつ",
+       "ro": "futatsu",
+       "pos": "danh từ",
+       "vi": "hai phần"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "thành"
+      },
+      {
+       "w": "分けた",
+       "r": "わけた",
+       "ro": "waketa",
+       "pos": "động từ",
+       "base": "分ける",
+       "vi": "chia"
+      },
+      {
+       "w": "ほう",
+       "ro": "hoo",
+       "pos": "danh từ",
+       "vi": "phía (〜たほうが = nên)"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "読みやすい",
+       "r": "よみやすい",
+       "ro": "yomiyasui",
+       "pos": "tính từ い",
+       "vi": "dễ đọc"
+      },
+      {
+       "w": "と",
+       "ro": "to",
+       "pos": "trợ từ",
+       "vi": "(trích dẫn)"
+      },
+      {
+       "w": "思います",
+       "r": "おもいます",
+       "ro": "omoimasu",
+       "pos": "động từ",
+       "base": "思う",
+       "vi": "nghĩ"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "変数名からは、何のデータが入っているのか分かりにくいです。",
+     "ro": "Hensuumei kara wa, nan no deeta ga haitte iru no ka wakarinikui desu.",
+     "vi": "Nhìn tên biến thì khó biết bên trong chứa dữ liệu gì.",
+     "pt": "Chỉ ra vấn đề về 可読性 bằng cảm nhận của người đọc, không trách trực tiếp.",
+     "words": [
+      {
+       "w": "変数名",
+       "r": "へんすうめい",
+       "ro": "hensuumei",
+       "pos": "danh từ",
+       "vi": "tên biến"
+      },
+      {
+       "w": "から",
+       "ro": "kara",
+       "pos": "trợ từ",
+       "vi": "từ"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề (nhấn)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "何",
+       "r": "なん",
+       "ro": "nan",
+       "pos": "đại từ",
+       "vi": "gì"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "データ",
+       "ro": "deeta",
+       "pos": "danh từ",
+       "vi": "dữ liệu"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "入って",
+       "r": "はいって",
+       "ro": "haitte",
+       "pos": "động từ",
+       "base": "入る",
+       "vi": "được chứa vào"
+      },
+      {
+       "w": "いる",
+       "ro": "iru",
+       "pos": "động từ",
+       "vi": "(trạng thái)"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "danh từ hóa"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "pos": "trợ từ",
+       "vi": "hay không"
+      },
+      {
+       "w": "分かりにくい",
+       "r": "わかりにくい",
+       "ro": "wakarinikui",
+       "pos": "tính từ い",
+       "vi": "khó hiểu"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "この処理は共通クラスにまとめて、再利用できるようにしてください。",
+     "ro": "Kono shori wa kyootsuu kurasu ni matomete, sairiyoo dekiru yoo ni shite kudasai.",
+     "vi": "Hãy gom xử lý này vào class dùng chung để có thể tái sử dụng.",
+     "pt": "〜ようにしてください = hãy làm sao cho …",
+     "words": [
+      {
+       "w": "この",
+       "ro": "kono",
+       "pos": "đại từ",
+       "vi": "này"
+      },
+      {
+       "w": "処理",
+       "r": "しょり",
+       "ro": "shori",
+       "pos": "danh từ",
+       "vi": "xử lý"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "共通",
+       "r": "きょうつう",
+       "ro": "kyootsuu",
+       "pos": "danh từ",
+       "vi": "dùng chung"
+      },
+      {
+       "w": "クラス",
+       "ro": "kurasu",
+       "pos": "danh từ",
+       "vi": "class"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "vào"
+      },
+      {
+       "w": "まとめて",
+       "ro": "matomete",
+       "pos": "động từ",
+       "base": "まとめる",
+       "vi": "gom lại"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "再利用",
+       "r": "さいりよう",
+       "ro": "sairiyoo",
+       "pos": "danh từ",
+       "vi": "tái sử dụng"
+      },
+      {
+       "w": "できる",
+       "ro": "dekiru",
+       "pos": "động từ",
+       "base": "できる",
+       "vi": "có thể"
+      },
+      {
+       "w": "よう",
+       "ro": "yoo",
+       "pos": "danh từ",
+       "vi": "sao cho"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "(ように)"
+      },
+      {
+       "w": "して",
+       "ro": "shite",
+       "pos": "động từ",
+       "base": "する",
+       "vi": "làm"
+      },
+      {
+       "w": "ください",
+       "ro": "kudasai",
+       "pos": "động từ",
+       "base": "くださる",
+       "vi": "xin hãy"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Khi trả lời góp ý (phía được review)",
+   "items": [
+    {
+     "jp": "ご指摘の点は、本日中に修正いたします。",
+     "ro": "Goshiteki no ten wa, honjitsuchuu ni shuusei itashimasu.",
+     "vi": "Những điểm anh/chị chỉ ra, chúng tôi sẽ sửa trong hôm nay.",
+     "pt": "本日中に = trong ngày hôm nay, cách nói trang trọng của 今日中に.",
+     "words": [
+      {
+       "w": "ご指摘",
+       "r": "ごしてき",
+       "ro": "goshiteki",
+       "pos": "danh từ",
+       "vi": "lời chỉ ra"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "点",
+       "r": "てん",
+       "ro": "ten",
+       "pos": "danh từ",
+       "vi": "điểm"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "本日中",
+       "r": "ほんじつちゅう",
+       "ro": "honjitsuchuu",
+       "pos": "danh từ",
+       "vi": "trong hôm nay"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "chỉ thời hạn"
+      },
+      {
+       "w": "修正いたします",
+       "r": "しゅうせいいたします",
+       "ro": "shuusei itashimasu",
+       "pos": "động từ",
+       "base": "修正する",
+       "vi": "sửa (khiêm nhường ngữ)"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "この書き方は意図的なもので、理由を管理表に記載しました。",
+     "ro": "Kono kakikata wa itoteki na mono de, riyuu o kanrihyoo ni kisai shimashita.",
+     "vi": "Cách viết này là có chủ ý, chúng tôi đã ghi lý do vào bảng quản lý.",
+     "pt": "Khi không đồng ý với góp ý: giải thích bình tĩnh, có văn bản, để người review cân nhắc 取り下げ.",
+     "words": [
+      {
+       "w": "この",
+       "ro": "kono",
+       "pos": "đại từ",
+       "vi": "này"
+      },
+      {
+       "w": "書き方",
+       "r": "かきかた",
+       "ro": "kakikata",
+       "pos": "danh từ",
+       "vi": "cách viết"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "chủ đề"
+      },
+      {
+       "w": "意図的な",
+       "r": "いとてきな",
+       "ro": "itoteki na",
+       "pos": "tính từ な",
+       "base": "意図的",
+       "vi": "có chủ ý"
+      },
+      {
+       "w": "もの",
+       "ro": "mono",
+       "pos": "danh từ",
+       "vi": "cái, điều"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ động từ",
+       "base": "だ",
+       "vi": "là (thể nối)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "理由",
+       "r": "りゆう",
+       "ro": "riyuu",
+       "pos": "danh từ",
+       "vi": "lý do"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ đối tượng"
+      },
+      {
+       "w": "管理表",
+       "r": "かんりひょう",
+       "ro": "kanrihyoo",
+       "pos": "danh từ",
+       "vi": "bảng quản lý"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "vào"
+      },
+      {
+       "w": "記載しました",
+       "r": "きさいしました",
+       "ro": "kisai shimashita",
+       "pos": "động từ",
+       "base": "記載する",
+       "vi": "đã ghi"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "確認したところ、同様の箇所がほかに十二か所ありました。",
+     "ro": "Kakunin shita tokoro, dooyoo no kasho ga hoka ni juuni kasho arimashita.",
+     "vi": "Sau khi kiểm tra, chúng tôi thấy có thêm 12 chỗ tương tự ở nơi khác.",
+     "pt": "Báo kết quả 横展開 bằng con số cụ thể; 〜たところ = sau khi làm thì phát hiện.",
+     "words": [
+      {
+       "w": "確認した",
+       "r": "かくにんした",
+       "ro": "kakunin shita",
+       "pos": "động từ",
+       "base": "確認する",
+       "vi": "đã kiểm tra"
+      },
+      {
+       "w": "ところ",
+       "ro": "tokoro",
+       "pos": "danh từ",
+       "vi": "(〜たところ = khi làm thì thấy)"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "同様",
+       "r": "どうよう",
+       "ro": "dooyoo",
+       "pos": "tính từ な",
+       "vi": "tương tự"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "箇所",
+       "r": "かしょ",
+       "ro": "kasho",
+       "pos": "danh từ",
+       "vi": "chỗ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "ほか",
+       "ro": "hoka",
+       "pos": "danh từ",
+       "vi": "chỗ khác"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "ở"
+      },
+      {
+       "w": "十二か所",
+       "r": "じゅうにかしょ",
+       "ro": "juuni kasho",
+       "pos": "danh từ",
+       "vi": "12 chỗ"
+      },
+      {
+       "w": "ありました",
+       "ro": "arimashita",
+       "pos": "động từ",
+       "base": "ある",
+       "vi": "đã có"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vocab": [
+  {
+   "w": "規約",
+   "r": "きやく",
+   "ro": "kiyaku",
+   "vi": "quy ước, quy định",
+   "en": "convention"
+  },
+  {
+   "w": "コーディング規約",
+   "r": "コーディングきやく",
+   "ro": "koodingu kiyaku",
+   "vi": "quy ước lập trình",
+   "en": "coding convention"
+  },
+  {
+   "w": "命名規約",
+   "r": "めいめいきやく",
+   "ro": "meimei kiyaku",
+   "vi": "quy ước đặt tên",
+   "en": "naming convention"
+  },
+  {
+   "w": "運用保守",
+   "r": "うんようほしゅ",
+   "ro": "un'yoo hoshu",
+   "vi": "vận hành và bảo trì",
+   "en": "operation and maintenance"
+  },
+  {
+   "w": "可読性",
+   "r": "かどくせい",
+   "ro": "kadokusei",
+   "vi": "tính dễ đọc (của code)",
+   "en": "readability"
+  },
+  {
+   "w": "不備",
+   "r": "ふび",
+   "ro": "fubi",
+   "vi": "thiếu sót, chỗ chưa hoàn chỉnh"
+  },
+  {
+   "w": "インデント",
+   "r": "",
+   "ro": "indento",
+   "vi": "thụt lề",
+   "en": "indent"
+  },
+  {
+   "w": "案件",
+   "r": "あんけん",
+   "ro": "anken",
+   "vi": "dự án, vụ việc (đơn hàng)"
+  },
+  {
+   "w": "〜行目",
+   "r": "〜ぎょうめ",
+   "ro": "gyoome",
+   "vi": "dòng thứ ~"
+  },
+  {
+   "w": "半角",
+   "r": "はんかく",
+   "ro": "hankaku",
+   "vi": "ký tự nửa độ rộng",
+   "en": "half-width"
+  },
+  {
+   "w": "全角",
+   "r": "ぜんかく",
+   "ro": "zenkaku",
+   "vi": "ký tự đủ độ rộng",
+   "en": "full-width"
+  },
+  {
+   "w": "宣言",
+   "r": "せんげん",
+   "ro": "sengen",
+   "vi": "khai báo",
+   "en": "declaration"
+  },
+  {
+   "w": "コメント",
+   "r": "",
+   "ro": "komento",
+   "vi": "chú thích trong code",
+   "en": "comment"
+  },
+  {
+   "w": "確認事項",
+   "r": "かくにんじこう",
+   "ro": "kakunin jikoo",
+   "vi": "các điểm cần xác nhận"
+  },
+  {
+   "w": "横展開",
+   "r": "よこてんかい",
+   "ro": "yokotenkai",
+   "vi": "áp dụng cách sửa cho mọi chỗ tương tự"
+  },
+  {
+   "w": "水平展開",
+   "r": "すいへいてんかい",
+   "ro": "suihei tenkai",
+   "vi": "như 横展開"
+  },
+  {
+   "w": "クラス",
+   "r": "",
+   "ro": "kurasu",
+   "vi": "lớp",
+   "en": "class"
+  },
+  {
+   "w": "メソッド",
+   "r": "",
+   "ro": "mesoddo",
+   "vi": "phương thức",
+   "en": "method"
+  },
+  {
+   "w": "変数",
+   "r": "へんすう",
+   "ro": "hensuu",
+   "vi": "biến",
+   "en": "variable"
+  },
+  {
+   "w": "コンパイラ",
+   "r": "",
+   "ro": "konpaira",
+   "vi": "trình biên dịch",
+   "en": "compiler"
+  },
+  {
+   "w": "則る",
+   "r": "のっとる",
+   "ro": "nottoru",
+   "vi": "tuân theo, dựa theo (quy tắc)"
+  },
+  {
+   "w": "散見",
+   "r": "さんけん",
+   "ro": "sanken",
+   "vi": "thấy rải rác ở nhiều chỗ"
+  },
+  {
+   "w": "解放する",
+   "r": "かいほうする",
+   "ro": "kaihoo suru",
+   "vi": "giải phóng (bộ nhớ, tài nguyên)",
+   "en": "release"
+  },
+  {
+   "w": "見受けられる",
+   "r": "みうけられる",
+   "ro": "miukerareru",
+   "vi": "nhận thấy, thấy có"
+  },
+  {
+   "w": "区切り",
+   "r": "くぎり",
+   "ro": "kugiri",
+   "vi": "chỗ ngắt, dấu phân cách",
+   "en": "delimiter"
+  },
+  {
+   "w": "初歩的",
+   "r": "しょほてき",
+   "ro": "shohoteki",
+   "vi": "sơ đẳng, cơ bản"
+  },
+  {
+   "w": "代入",
+   "r": "だいにゅう",
+   "ro": "dainyuu",
+   "vi": "gán giá trị",
+   "en": "assignment"
+  },
+  {
+   "w": "不慣れ",
+   "r": "ふなれ",
+   "ro": "funare",
+   "vi": "chưa quen"
+  },
+  {
+   "w": "指摘",
+   "r": "してき",
+   "ro": "shiteki",
+   "vi": "chỉ ra (lỗi, vấn đề)"
+  },
+  {
+   "w": "違反",
+   "r": "いはん",
+   "ro": "ihan",
+   "vi": "vi phạm",
+   "en": "violation"
+  },
+  {
+   "w": "対応済",
+   "r": "たいおうずみ",
+   "ro": "taioozumi",
+   "vi": "đã xử lý xong"
+  },
+  {
+   "w": "取り下げ",
+   "r": "とりさげ",
+   "ro": "torisage",
+   "vi": "rút lại (góp ý)",
+   "en": "withdrawn"
+  },
+  {
+   "w": "処理漏れ",
+   "r": "しょりもれ",
+   "ro": "shorimore",
+   "vi": "bỏ sót xử lý"
+  },
+  {
+   "w": "大文字",
+   "r": "おおもじ",
+   "ro": "oomoji",
+   "vi": "chữ hoa",
+   "en": "uppercase"
+  },
+  {
+   "w": "小文字",
+   "r": "こもじ",
+   "ro": "komoji",
+   "vi": "chữ thường",
+   "en": "lowercase"
+  },
+  {
+   "w": "再利用",
+   "r": "さいりよう",
+   "ro": "sairiyoo",
+   "vi": "tái sử dụng",
+   "en": "reuse"
+  },
+  {
+   "w": "一時ファイル",
+   "r": "いちじファイル",
+   "ro": "ichiji fairu",
+   "vi": "tệp tạm",
+   "en": "temporary file"
+  },
+  {
+   "w": "引数",
+   "r": "ひきすう",
+   "ro": "hikisuu",
+   "vi": "đối số truyền vào hàm",
+   "en": "argument"
+  },
+  {
+   "w": "原則",
+   "r": "げんそく",
+   "ro": "gensoku",
+   "vi": "nguyên tắc"
+  },
+  {
+   "w": "本来",
+   "r": "ほんらい",
+   "ro": "honrai",
+   "vi": "vốn dĩ, đáng lẽ"
+  },
+  {
+   "w": "例外処理",
+   "r": "れいがいしょり",
+   "ro": "reigai shori",
+   "vi": "xử lý ngoại lệ",
+   "en": "exception handling"
+  },
+  {
+   "w": "定数",
+   "r": "ていすう",
+   "ro": "teisuu",
+   "vi": "hằng số",
+   "en": "constant"
+  }
+ ],
+ "tips": [
+  "Khách Nhật thường có bộ quy ước riêng rất chi tiết, kể cả việc comment và header viết bằng tiếng Nhật. Hãy đọc kỹ trước khi code, gom các điểm chưa rõ vào bảng Q&A và hỏi sớm, thay vì tự suy đoán rồi bị chỉ ra hàng loạt lúc review.",
+  "Khi bị chỉ ra một lỗi, đừng chỉ sửa đúng dòng đó. Hãy 横展開: tìm mọi chỗ tương tự, sửa hết và báo lại con số cụ thể (ví dụ: 'ngoài chỗ được chỉ ra, đã sửa thêm 12 chỗ'). Khách Nhật đánh giá rất cao thái độ này.",
+  "Đưa quy ước vào công cụ (formatter, linter, phân tích tĩnh chạy trong CI) để lỗi hình thức không bao giờ đến tay người review phía khách; buổi review khi đó tập trung vào logic và thiết kế."
+ ],
+ "discuss": [
+  {
+   "jp": "あなたのチームのコーディング規約で、一番大切だと思うルールは何ですか。",
+   "vi": "Trong quy ước lập trình của đội bạn, quy tắc nào bạn cho là quan trọng nhất?"
+  },
+  {
+   "jp": "規約違反をレビューで指摘されないようにするには、何をすればいいと思いますか。",
+   "vi": "Theo bạn, cần làm gì để không bị chỉ ra lỗi vi phạm quy ước trong buổi review?"
+  },
+  {
+   "jp": "お客様の規約とチームの習慣が違うとき、どのように合わせますか。",
+   "vi": "Khi quy ước của khách và thói quen của đội khác nhau, bạn sẽ điều chỉnh như thế nào?"
+  }
+ ],
+ "full": [
+  {
+   "no": "11-0",
+   "p": 121,
+   "jp": "レッスン11の目標",
+   "vi": "Mục tiêu bài 11",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Ba mục tiêu: hiểu vì sao コーディング規約 (quy ước viết mã) quan trọng; hiểu nội dung và mục đích của 確認事項管理票 (bảng quản lý câu hỏi) và レビュー結果管理票 (bảng quản lý kết quả review), qua đó nắm tình hình trao đổi hai bên; giao tiếp được trong họp review mã nguồn."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "コーディング規約",
+     "r": "コーディングきやく",
+     "ro": "koodingukiyaku"
+    },
+    {
+     "w": "確認事項管理票",
+     "r": "かくにんじこうかんりひょう",
+     "ro": "kakuninjikookanrihyoo"
+    },
+    {
+     "w": "レビュー結果管理票",
+     "r": "レビューけっかかんりひょう",
+     "ro": "rebyuukekkakanrihyoo"
+    }
+   ]
+  },
+  {
+   "no": "11-1",
+   "p": 122,
+   "jp": "コーディング規約の大切さ",
+   "vi": "Vì sao cần quy ước viết mã, gồm 5 nhóm",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Sách dẫn một khảo sát: 75%以上 (hơn 75%) chi phí cả vòng đời (ライフサイクルコスト) của phần mềm nằm ở 運用保守 (vận hành, bảo trì). Mà hiếm khi người bảo trì lại chính là người viết ban đầu.",
+      "Có quy ước chung thì 可読性 (độ dễ đọc) tăng: người mới vào hiểu nhanh và đủ, dễ 再利用 (dùng lại) mã, dễ 不備検出 (tìm ra chỗ thiếu sót)."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Năm nhóm quy ước thường có (tr.122)",
+     "head": [
+      "Nhóm",
+      "Cách đọc",
+      "Quy định gì",
+      "Ví dụ (thêm)"
+     ],
+     "rows": [
+      [
+       "ファイル構成",
+       "ファイルこうせい",
+       "Một file gồm phần nào, thứ tự ra sao",
+       "Mỗi file một class"
+      ],
+      [
+       "命名規約",
+       "めいめいきやく",
+       "Cách đặt tên: パッケージ名, クラス名, インターフェース名, メソッド名, 変数名",
+       "Class viết hoa đầu từ: OrderList. Method: getOrderCount"
+      ],
+      [
+       "レイアウト規約",
+       "レイアウトきやく",
+       "インデント (thụt đầu dòng), ヘッダー形式 (dạng phần đầu file)",
+       "Thụt 4 dấu cách"
+      ],
+      [
+       "コメント規約",
+       "コメントきやく",
+       "Ghi chú ở đâu, bằng tiếng gì",
+       "Mỗi class có ghi chú mục đích"
+      ],
+      [
+       "エラーおよび例外処理規約",
+       "エラーおよびれいがいしょりきやく",
+       "Xử lý lỗi và ngoại lệ thế nào",
+       "Không để trống phần bắt lỗi"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Trình tự trong dự án mẫu: lúc chuẩn bị, hai bên hỏi đáp và thống nhất quy ước. Đến công đoạn lập trình, mã nguồn gửi khách review. Trong ソースコードレビュー, khách chỉ ra lỗi 処理ロジック (logic xử lý), lỗi 規約違反 (vi phạm quy ước) và cả yêu cầu thay đổi, tất cả ghi vào bảng kết quả review. Đội offshore dựa vào đó để kiểm tra, sửa."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "ライフサイクルコスト",
+     "r": "ライフサイクルコスト",
+     "ro": "raifusaikurukosuto"
+    },
+    {
+     "w": "運用保守",
+     "r": "うんようほしゅ",
+     "ro": "un'yoohoshu"
+    },
+    {
+     "w": "可読性",
+     "r": "かどくせい",
+     "ro": "kadokusei"
+    },
+    {
+     "w": "再利用",
+     "r": "さいりよう",
+     "ro": "sairiyoo"
+    },
+    {
+     "w": "不備検出",
+     "r": "ふびけんしゅつ",
+     "ro": "fubikenshutsu"
+    },
+    {
+     "w": "ファイル構成",
+     "r": "ファイルこうせい",
+     "ro": "fairukoosei"
+    },
+    {
+     "w": "命名規約",
+     "r": "めいめいきやく",
+     "ro": "meimeikiyaku"
+    },
+    {
+     "w": "パッケージ名",
+     "r": "パッケージめい",
+     "ro": "pakkeejimei"
+    },
+    {
+     "w": "クラス名",
+     "r": "クラスめい",
+     "ro": "kurasumei"
+    },
+    {
+     "w": "インターフェース名",
+     "r": "インターフェースめい",
+     "ro": "intaafeesumei"
+    },
+    {
+     "w": "メソッド名",
+     "r": "メソッドめい",
+     "ro": "mesoddomei"
+    },
+    {
+     "w": "変数名",
+     "r": "へんすうめい",
+     "ro": "hensuumei"
+    },
+    {
+     "w": "レイアウト規約",
+     "r": "レイアウトきやく",
+     "ro": "reiautokiyaku"
+    },
+    {
+     "w": "インデント",
+     "r": "インデント",
+     "ro": "indento"
+    },
+    {
+     "w": "ヘッダー形式",
+     "r": "ヘッダーけいしき",
+     "ro": "heddaakeishiki"
+    },
+    {
+     "w": "コメント規約",
+     "r": "コメントきやく",
+     "ro": "komentokiyaku"
+    },
+    {
+     "w": "エラーおよび例外処理規約",
+     "r": "エラーおよびれいがいしょりきやく",
+     "ro": "eraaoyobireigaishorikiyaku"
+    },
+    {
+     "w": "ソースコードレビュー",
+     "r": "ソースコードレビュー",
+     "ro": "soosukoodorebyuu"
+    },
+    {
+     "w": "処理ロジック",
+     "r": "しょりロジック",
+     "ro": "shorirojikku"
+    },
+    {
+     "w": "規約違反",
+     "r": "きやくいはん",
+     "ro": "kiyakuihan"
+    }
+   ]
+  },
+  {
+   "no": "11-2",
+   "p": 123,
+   "jp": "表1 確認事項管理台帳",
+   "vi": "Bảng quản lý câu hỏi (Q&A)",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Sáu cột (tr.123)",
+     "head": [
+      "Cột",
+      "Ghi gì"
+     ],
+     "rows": [
+      [
+       "ID",
+       "Số câu hỏi"
+      ],
+      [
+       "カテゴリ",
+       "Loại, ví dụ コーディング規約"
+      ],
+      [
+       "内容",
+       "Câu hỏi. Hỏi tiếp thì ghi thêm bên dưới, có 【ngày, tên】"
+      ],
+      [
+       "作成者",
+       "Người hỏi"
+      ],
+      [
+       "回答",
+       "Trả lời, cũng ghi 【ngày, tên】, nối dần xuống"
+      ],
+      [
+       "状態",
+       "Trạng thái. クローズ là đã xong, đóng lại"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "steps",
+     "h": "Cuộc hỏi đáp mẫu đi tới thống nhất thế nào",
+     "items": [
+      "PM hỏi: dự án có quy ước riêng không, có thì xin tài liệu.",
+      "Khách: không có riêng, dùng quy ước Java thông thường. Tuần này sẽ gửi サンプルソース (mã mẫu) của dự án khác, viết theo mẫu đó.",
+      "PM: vậy theo quy ước chung của Oracle, được không? Khách: được.",
+      "Vài ngày sau khách báo: mã mẫu có chỗ thay đổi, bản mới để ở 共有フォルダ (thư mục chung)."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Chi tiết cuối cùng rất quan trọng: đội phát triển dùng nhầm bản mẫu CŨ nên sau bị góp ý ở bảng 2. Khi khách nói có bản mới, phải báo cho mọi người và bỏ bản cũ đi."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "確認事項管理台帳",
+     "r": "かくにんじこうかんりだいちょう",
+     "ro": "kakuninjikookanridaichoo"
+    },
+    {
+     "w": "カテゴリ",
+     "r": "カテゴリ",
+     "ro": "kategori"
+    },
+    {
+     "w": "内容",
+     "r": "ないよう",
+     "ro": "naiyoo"
+    },
+    {
+     "w": "作成者",
+     "r": "さくせいしゃ",
+     "ro": "sakuseisha"
+    },
+    {
+     "w": "回答",
+     "r": "かいとう",
+     "ro": "kaitoo"
+    },
+    {
+     "w": "状態",
+     "r": "じょうたい",
+     "ro": "jootai"
+    },
+    {
+     "w": "クローズ",
+     "r": "クローズ",
+     "ro": "kuroozu"
+    },
+    {
+     "w": "サンプルソース",
+     "r": "サンプルソース",
+     "ro": "sanpurusoosu"
+    },
+    {
+     "w": "共有フォルダ",
+     "r": "きょうゆうフォルダ",
+     "ro": "kyooyuuforuda"
+    }
+   ]
+  },
+  {
+   "no": "11-3",
+   "p": 124,
+   "jp": "表2 レビュー結果管理票",
+   "vi": "Bảng kết quả review mã nguồn",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bảng có sáu cột: ID, カテゴリ, 内容 (mở đầu bằng 【対象箇所】 chỗ cần sửa: tên file, dòng mấy viết là ～行目), 作成日 (ngày viết), 確認・回答 (bên nhận trả lời), 状態."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bốn góp ý mẫu, nói gọn (tr.124)",
+     "head": [
+      "カテゴリ",
+      "Góp ý",
+      "Bên nhận trả lời",
+      "状態"
+     ],
+     "rows": [
+      [
+       "命名規約",
+       "Tên method có hai từ tiếng Anh mà từ sau không viết hoa. 原則 (nguyên tắc): đầu mỗi từ ở chỗ 区切り (ranh giới từ) phải là 大文字 (chữ hoa)",
+       "Đã sửa, nhờ xem lại. Khách xác nhận xong",
+       "クローズ"
+      ],
+      [
+       "インデント",
+       "Dòng 1 đến 8 đang thụt 半角スペース3文字分 (3 dấu cách), phải là 半角スペース4文字分",
+       "Đã sửa",
+       "対応済 (đã xử lý, chờ khách xem)"
+      ],
+      [
+       "コメント",
+       "Phần đầu class (クラスヘッダー) viết tiếng Anh, cần 日本語化 (đổi sang tiếng Nhật), và 横展開 ra toàn bộ mã",
+       "Đang làm giống file mẫu đã nhận, nhờ xác nhận. Khách: hãy theo bản mẫu ĐÃ SỬA gửi sau",
+       "確認中 (đang xác nhận)"
+      ],
+      [
+       "コメント",
+       "Chỗ 変数宣言 (khai báo biến) cần 追記 (viết thêm) ghi chú",
+       "Do 仕様変更 nên biến này sẽ sửa, chốt cách làm xong nếu còn cần thì ghi thêm",
+       "保留"
+      ]
+     ],
+     "jp": [
+      0
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Phân biệt các trạng thái",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "対応中",
+       "たいおうちゅう",
+       "Đang sửa"
+      ],
+      [
+       "対応済",
+       "たいおうずみ",
+       "Bên nhận sửa xong, khách chưa xác nhận"
+      ],
+      [
+       "確認中",
+       "かくにんちゅう",
+       "Đang chờ làm rõ"
+      ],
+      [
+       "保留",
+       "ほりゅう",
+       "Để lại, chờ điều kiện khác"
+      ],
+      [
+       "取り下げ",
+       "とりさげ",
+       "Người góp ý rút lại, không cần sửa"
+      ],
+      [
+       "クローズ",
+       "クローズ",
+       "Khách đã xác nhận, đóng"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "レビュー結果管理票",
+     "r": "レビューけっかかんりひょう",
+     "ro": "rebyuukekkakanrihyoo"
+    },
+    {
+     "w": "対象箇所",
+     "r": "たいしょうかしょ",
+     "ro": "taishookasho"
+    },
+    {
+     "w": "行目",
+     "r": "ぎょうめ",
+     "ro": "gyoome"
+    },
+    {
+     "w": "作成日",
+     "r": "さくせいび",
+     "ro": "sakuseibi"
+    },
+    {
+     "w": "確認・回答",
+     "r": "かくにん・かいとう",
+     "ro": "kakunin/kaitoo"
+    },
+    {
+     "w": "対応済",
+     "r": "たいおうずみ",
+     "ro": "taioozumi"
+    },
+    {
+     "w": "確認中",
+     "r": "かくにんちゅう",
+     "ro": "kakuninchuu"
+    },
+    {
+     "w": "保留",
+     "r": "ほりゅう",
+     "ro": "horyuu"
+    },
+    {
+     "w": "クローズ",
+     "r": "クローズ",
+     "ro": "kuroozu"
+    },
+    {
+     "w": "区切り",
+     "r": "くぎり",
+     "ro": "kugiri"
+    },
+    {
+     "w": "大文字",
+     "r": "おおもじ",
+     "ro": "oomoji"
+    },
+    {
+     "w": "クラスヘッダー",
+     "r": "クラスヘッダー",
+     "ro": "kurasuheddaa"
+    },
+    {
+     "w": "日本語化",
+     "r": "にほんごか",
+     "ro": "nihongoka"
+    },
+    {
+     "w": "横展開",
+     "r": "よこてんかい",
+     "ro": "yokotenkai"
+    },
+    {
+     "w": "変数宣言",
+     "r": "へんすうせんげん",
+     "ro": "hensuusengen"
+    },
+    {
+     "w": "追記",
+     "r": "ついき",
+     "ro": "tsuiki"
+    },
+    {
+     "w": "仕様変更",
+     "r": "しようへんこう",
+     "ro": "shiyoohenkoo"
+    },
+    {
+     "w": "対応中",
+     "r": "たいおうちゅう",
+     "ro": "taioochuu"
+    },
+    {
+     "w": "取り下げ",
+     "r": "とりさげ",
+     "ro": "torisage"
+    }
+   ]
+  },
+  {
+   "no": "11-4",
+   "p": 125,
+   "jp": "ポイント・語彙（読解）",
+   "vi": "Thuật ngữ và từ vựng phần đọc",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Ba thuật ngữ trọng tâm",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Tiếng Anh",
+      "Hiểu thế nào"
+     ],
+     "rows": [
+      [
+       "コメント",
+       "コメント",
+       "Comment",
+       "Lời giải thích cho dòng hoặc đoạn mã. Trình biên dịch bỏ qua"
+      ],
+      [
+       "確認事項",
+       "かくにんじこう",
+       "Confirmation items",
+       "Điều hai bên cần hỏi nhau, thường bằng văn bản hoặc nói trong họp rồi ghi vào biên bản"
+      ],
+      [
+       "横展開",
+       "よこてんかい",
+       "Horizontal expansion",
+       "Còn gọi là 水平展開 (すいへいてんかい). Sửa một chỗ thì tìm và áp dụng cho mọi chỗ TƯƠNG TỰ, để tất cả thống nhất"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Từ vựng phần đọc (tr.125)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "規約",
+       "きやく",
+       "Quy ước, quy tắc"
+      ],
+      [
+       "運用保守",
+       "うんようほしゅ",
+       "Vận hành và bảo trì"
+      ],
+      [
+       "可読性",
+       "かどくせい",
+       "Tính dễ đọc"
+      ],
+      [
+       "不備",
+       "ふび",
+       "Thiếu sót, chưa hoàn chỉnh"
+      ],
+      [
+       "インデント",
+       "インデント",
+       "Thụt đầu dòng"
+      ],
+      [
+       "案件",
+       "あんけん",
+       "Dự án, vụ việc"
+      ],
+      [
+       "～行目",
+       "～ぎょうめ",
+       "Dòng thứ…"
+      ],
+      [
+       "半角",
+       "はんかく",
+       "Ký tự nửa ô (1 byte)"
+      ],
+      [
+       "対応",
+       "たいおう",
+       "Xử lý"
+      ],
+      [
+       "宣言",
+       "せんげん",
+       "Khai báo"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Chủ đề thảo luận: không có quy ước thì sinh chuyện gì. Gợi ý (thêm): mỗi người một kiểu, đọc code của nhau rất lâu; review toàn cãi về dấu cách; người mới sửa một chỗ làm hỏng chỗ khác; người viết nghỉ việc thì không ai dám sửa."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "コメント",
+     "r": "コメント",
+     "ro": "komento"
+    },
+    {
+     "w": "確認事項",
+     "r": "かくにんじこう",
+     "ro": "kakuninjikoo"
+    },
+    {
+     "w": "横展開",
+     "r": "よこてんかい",
+     "ro": "yokotenkai"
+    },
+    {
+     "w": "水平展開",
+     "r": "すいへいてんかい",
+     "ro": "suiheitenkai"
+    },
+    {
+     "w": "規約",
+     "r": "きやく",
+     "ro": "kiyaku"
+    },
+    {
+     "w": "運用保守",
+     "r": "うんようほしゅ",
+     "ro": "un'yoohoshu"
+    },
+    {
+     "w": "可読性",
+     "r": "かどくせい",
+     "ro": "kadokusei"
+    },
+    {
+     "w": "不備",
+     "r": "ふび",
+     "ro": "fubi"
+    },
+    {
+     "w": "インデント",
+     "r": "インデント",
+     "ro": "indento"
+    },
+    {
+     "w": "案件",
+     "r": "あんけん",
+     "ro": "anken"
+    },
+    {
+     "w": "半角",
+     "r": "はんかく",
+     "ro": "hankaku"
+    },
+    {
+     "w": "対応",
+     "r": "たいおう",
+     "ro": "taioo"
+    },
+    {
+     "w": "宣言",
+     "r": "せんげん",
+     "ro": "sengen"
+    }
+   ]
+  },
+  {
+   "no": "11-5",
+   "p": 126,
+   "jp": "モデル会話：ソースコードレビュー",
+   "vi": "Hội thoại mẫu: họp review mã nguồn",
+   "blocks": [
+    {
+     "t": "steps",
+     "h": "Diễn biến hội thoại",
+     "items": [
+      "Khách nói khái quát: đã review một phần, thấy chỗ 違反 (trái) quy ước: tên class, method không đúng; ghi chú không 統一 (thống nhất); リソース (tài nguyên) dùng xong không giải phóng. Hôm nay ピックアップ (chọn ra) vài điểm để nói.",
+      "PM cảm ơn vì đã review.",
+      "Điểm 1, メソッド名 (tên method): từ sau phải viết hoa. PM không chỉ nhận sửa mà nói sẽ rà xem chỗ khác có lỗi giống vậy không (横展開).",
+      "Điểm 2, インデント chỉ 3 dấu cách, lỗi rất cơ bản. PM: sửa thành 4 theo quy ước.",
+      "Điểm 3, 拡張for文 (vòng lặp for-each): biến lặp phải final宣言 (khai báo final), để コンパイラ phát hiện nếu có ai 代入 (gán) giá trị vào biến đó.",
+      "Điểm 4, クラスのヘッダー viết tiếng Anh: đổi sang 日本語 vì người bên khách không quen tiếng Anh, khó nhìn nhanh. PM giải thích: đã làm theo mẫu nhận 2月23日, nhưng nếu muốn tiếng Nhật thì sẽ đổi. Khách sẽ gửi lại 更新版 (bản mới).",
+      "Điểm 5, khai báo biến có chỗ có ghi chú, có chỗ không: phải ghi hết. PM: biến này đang đổi đặc tả, 修正案 (phương án sửa) chốt xong sẽ làm ngay, và rà toàn bộ.",
+      "Khách sẽ gửi bản tổng hợp, nhờ điền 対応策 (cách xử lý). PM cảm ơn vì xem kỹ, xin lỗi vì còn sót lỗi cơ bản đáng lẽ phải tự giải quyết trong công ty."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Câu trả lời tốt khi bị góp ý gồm ba phần: nhận (承知しました) → sửa chỗ này → rà các chỗ tương tự. Khi mình có lý do (làm theo mẫu cũ) thì nói sự thật một câu, rồi đề nghị cách xử lý, không cãi."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bốn thuật ngữ trong hội thoại (tr.128)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Tiếng Anh",
+      "Hiểu thế nào"
+     ],
+     "rows": [
+      [
+       "クラス",
+       "クラス",
+       "Class",
+       "Khuôn mô tả đối tượng trong lập trình hướng đối tượng: có tên, dữ liệu và method. Ví dụ class Sản phẩm: dữ liệu là mã, tên, giá; method là tính giá sau thuế"
+      ],
+      [
+       "メソッド",
+       "メソッド",
+       "Method",
+       "Nhóm câu lệnh làm một việc của class, có trong Java, C#"
+      ],
+      [
+       "変数",
+       "へんすう",
+       "Variable",
+       "Chỗ trong bộ nhớ giữ một giá trị, đổi được khi chạy. Ví dụ int count = 5; kiểu số nguyên, tên count, giá trị đầu là 5"
+      ],
+      [
+       "コンパイラ",
+       "コンパイラ",
+       "Compiler",
+       "Chương trình dịch ngôn ngữ bậc cao sang ngôn ngữ đích như ngôn ngữ máy"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "違反",
+     "r": "いはん",
+     "ro": "ihan"
+    },
+    {
+     "w": "統一",
+     "r": "とういつ",
+     "ro": "tooitsu"
+    },
+    {
+     "w": "リソース",
+     "r": "リソース",
+     "ro": "risoosu"
+    },
+    {
+     "w": "ピックアップ",
+     "r": "ピックアップ",
+     "ro": "pikkuappu"
+    },
+    {
+     "w": "メソッド名",
+     "r": "メソッドめい",
+     "ro": "mesoddomei"
+    },
+    {
+     "w": "インデント",
+     "r": "インデント",
+     "ro": "indento"
+    },
+    {
+     "w": "拡張for文",
+     "r": "かくちょうフォーぶん",
+     "ro": "kakuchoofoobun"
+    },
+    {
+     "w": "final宣言",
+     "r": "ファイナルせんげん",
+     "ro": "fainarusengen"
+    },
+    {
+     "w": "コンパイラ",
+     "r": "コンパイラ",
+     "ro": "konpaira"
+    },
+    {
+     "w": "代入",
+     "r": "だいにゅう",
+     "ro": "dainyuu"
+    },
+    {
+     "w": "クラスのヘッダー",
+     "r": "クラスのヘッダー",
+     "ro": "kurasunoheddaa"
+    },
+    {
+     "w": "日本語",
+     "r": "にほんご",
+     "ro": "nihongo"
+    },
+    {
+     "w": "更新版",
+     "r": "こうしんばん",
+     "ro": "kooshinban"
+    },
+    {
+     "w": "修正案",
+     "r": "しゅうせいあん",
+     "ro": "shuuseian"
+    },
+    {
+     "w": "対応策",
+     "r": "たいおうさく",
+     "ro": "taioosaku"
+    },
+    {
+     "w": "クラス",
+     "r": "クラス",
+     "ro": "kurasu"
+    },
+    {
+     "w": "メソッド",
+     "r": "メソッド",
+     "ro": "mesoddo"
+    },
+    {
+     "w": "変数",
+     "r": "へんすう",
+     "ro": "hensuu"
+    }
+   ]
+  },
+  {
+   "no": "11-6",
+   "p": 129,
+   "jp": "覚えましょう",
+   "vi": "Từ và mẫu câu cần nhớ",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Từ trong hội thoại (tr.129)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "則る",
+       "のっとる",
+       "Tuân theo (…に則る)"
+      ],
+      [
+       "散見",
+       "さんけん",
+       "Thấy rải rác vài chỗ"
+      ],
+      [
+       "リソースを解放する",
+       "リソースをかいほうする",
+       "Giải phóng tài nguyên"
+      ],
+      [
+       "見受けられる",
+       "みうけられる",
+       "Thấy có, nhận thấy"
+      ],
+      [
+       "区切り",
+       "くぎり",
+       "Chỗ ngăn cách"
+      ],
+      [
+       "初歩的",
+       "しょほてき",
+       "Sơ đẳng"
+      ],
+      [
+       "拡張for文のループ",
+       "かくちょうフォーぶんのループ",
+       "Vòng lặp for-each"
+      ],
+      [
+       "代入",
+       "だいにゅう",
+       "Gán giá trị"
+      ],
+      [
+       "不慣れ",
+       "ふなれ",
+       "Chưa quen"
+      ],
+      [
+       "ぱっと見る",
+       "ぱっとみる",
+       "Nhìn thoáng qua"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bốn mẫu câu (tr.129)",
+     "head": [
+      "Mẫu",
+      "Nghĩa",
+      "Ghép và dùng thế nào",
+      "Ví dụ tự viết"
+     ],
+     "rows": [
+      [
+       "原則として～",
+       "Theo nguyên tắc thì…",
+       "Đặt đầu câu. Hàm ý vẫn có ngoại lệ",
+       "原則として、金曜日の夕方はリリースを行いません。(Theo nguyên tắc, chiều tối thứ Sáu không phát hành.)"
+      ],
+      [
+       "～ないか見直す",
+       "Rà lại xem có… không",
+       "Danh từ が + ないか見直す; động từ + ていないか見直す. Phủ định ở đây là “lỡ có thì sao”",
+       "古い会社名が残っていないか見直します。(Chúng tôi rà lại xem có còn sót tên công ty cũ không.)"
+      ],
+      [
+       "～次第～",
+       "Ngay khi… xong thì…",
+       "Động từ bỏ ます, hoặc danh từ する + 次第. Vế sau là việc SẼ làm, không dùng quá khứ",
+       "原因が分かり次第、ご連絡いたします。(Ngay khi biết nguyên nhân, chúng tôi sẽ liên lạc.)"
+      ],
+      [
+       "本来であれば、～べき～も残っており、申し訳ございませんでした",
+       "Lẽ ra phải… vậy mà vẫn còn…, chúng tôi xin lỗi",
+       "Động từ thể từ điển + べき + danh từ (する thành すべき). Nhận lỗi mà không biện minh",
+       "本来であれば、提出前に直すべき誤字も残っており、申し訳ございませんでした。(Lẽ ra phải sửa lỗi chữ trước khi nộp, vậy mà vẫn sót, chúng tôi xin lỗi.)"
+      ]
+     ],
+     "jp": [
+      0
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Từ gợi ý để tự luyện: 不要なコメントを記載しない (không viết những ghi chú thừa), カンマの後にスペースをつける (sau dấu phẩy thêm dấu cách); 潜在的な弱点 (せんざいてきなじゃくてん, điểm yếu tiềm ẩn), デグレード, 移行データとの重複 (ちょうふく, trùng); メール受信次第連絡, 設置完了次第検証開始, 動作確認次第支払手続きを行う."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "原則として",
+     "r": "げんそくとして",
+     "ro": "gensokutoshite"
+    },
+    {
+     "w": "本来であれば",
+     "r": "ほんらいであれば",
+     "ro": "honraideareba"
+    },
+    {
+     "w": "則る",
+     "r": "のっとる",
+     "ro": "nottoru"
+    },
+    {
+     "w": "散見",
+     "r": "さんけん",
+     "ro": "sanken"
+    },
+    {
+     "w": "リソースを解放する",
+     "r": "リソースをかいほうする",
+     "ro": "risoosuwokaihoosuru"
+    },
+    {
+     "w": "見受けられる",
+     "r": "みうけられる",
+     "ro": "miukerareru"
+    },
+    {
+     "w": "区切り",
+     "r": "くぎり",
+     "ro": "kugiri"
+    },
+    {
+     "w": "初歩的",
+     "r": "しょほてき",
+     "ro": "shohoteki"
+    },
+    {
+     "w": "拡張for文のループ",
+     "r": "かくちょうフォーぶんのループ",
+     "ro": "kakuchoofoobunnoruupu"
+    },
+    {
+     "w": "代入",
+     "r": "だいにゅう",
+     "ro": "dainyuu"
+    },
+    {
+     "w": "不慣れ",
+     "r": "ふなれ",
+     "ro": "funare"
+    },
+    {
+     "w": "ぱっと見る",
+     "r": "ぱっとみる",
+     "ro": "pattomiru"
+    }
+   ]
+  },
+  {
+   "no": "11-7",
+   "p": 130,
+   "jp": "会話の練習・IT用語",
+   "vi": "Luyện họp review: 3 góp ý",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Ba góp ý để luyện nói (tr.130)",
+     "head": [
+      "カテゴリ",
+      "Góp ý",
+      "Trả lời",
+      "状態"
+     ],
+     "rows": [
+      [
+       "例外処理",
+       "Đừng tham chiếu nullポインタ (con trỏ null). Phát sinh NullPointerException thì có thể dẫn tới サービス運用妨害 (dịch vụ bị cản trở)",
+       "Sẽ sửa",
+       "対応中"
+      ],
+      [
+       "処理漏れ (thiếu xử lý)",
+       "Chương trình nhận tên file qua 入力引数 (tham số vào), nhưng khi có ngoại lệ lại để 例外メッセージ (thông báo ngoại lệ) hiện ra cho người dùng. Nội dung hệ thống file là 機密 (bí mật), không được lộ ra ngoài",
+       "Sẽ rà toàn bộ và sửa",
+       "対応中"
+      ],
+      [
+       "処理漏れ",
+       "Phải xóa 一時ファイル (file tạm) trước khi chương trình kết thúc",
+       "Do yêu cầu thay đổi, phần này không còn nữa",
+       "取り下げ"
+      ]
+     ],
+     "jp": [
+      3
+     ]
+    },
+    {
+     "t": "check",
+     "h": "Tự kiểm tra bài 11",
+     "items": [
+      {
+       "q": "Trước khi dùng biến phải làm gì với nó?",
+       "a": "変数の宣言 (せんげん): khai báo"
+      },
+      {
+       "q": "Vòng lặp duyệt hết từng phần tử, tiếng Nhật gọi là gì?",
+       "a": "拡張for文のループ"
+      },
+      {
+       "q": "“Từ dòng 112” nói thế nào?",
+       "a": "112行目から (ぎょうめから)"
+      },
+      {
+       "q": "File CSV phân cách bằng dấu phẩy. “Phân cách bằng dấu phẩy” là gì?",
+       "a": "カンマ区切り (くぎり)"
+      },
+      {
+       "q": "HTML lồng nhiều tầng khó đọc, làm gì cho dễ nhìn?",
+       "a": "インデント: thụt đầu dòng"
+      },
+      {
+       "q": "Công cụ biến mã C++ thành chương trình máy chạy được là gì?",
+       "a": "コンパイラ"
+      },
+      {
+       "q": "Dùng xong CPU, bộ nhớ thì trả lại. Động từ nào?",
+       "a": "リソースを解放する (かいほうする)"
+      },
+      {
+       "q": "Sửa một lỗi rồi tìm sửa luôn các chỗ giống vậy gọi là gì?",
+       "a": "横展開 (よこてんかい)"
+      }
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "nullポインタ",
+     "r": "nullポインタ",
+     "ro": "nullpointa"
+    },
+    {
+     "w": "サービス運用妨害",
+     "r": "サービスうんようぼうがい",
+     "ro": "saabisuun'yooboogai"
+    },
+    {
+     "w": "処理漏れ",
+     "r": "しょりもれ",
+     "ro": "shorimore"
+    },
+    {
+     "w": "入力引数",
+     "r": "にゅうりょくひきすう",
+     "ro": "nyuuryokuhikisuu"
+    },
+    {
+     "w": "例外メッセージ",
+     "r": "れいがいメッセージ",
+     "ro": "reigaimesseeji"
+    },
+    {
+     "w": "機密",
+     "r": "きみつ",
+     "ro": "kimitsu"
+    },
+    {
+     "w": "一時ファイル",
+     "r": "いちじファイル",
+     "ro": "ichijifairu"
+    },
+    {
+     "w": "取り下げ",
+     "r": "とりさげ",
+     "ro": "torisage"
+    },
+    {
+     "w": "対応中",
+     "r": "たいおうちゅう",
+     "ro": "taioochuu"
+    }
+   ]
+  },
+  {
+   "no": "11-8",
+   "p": 192,
+   "jp": "付録3 記号一覧の補足",
+   "vi": "Phụ lục 3: ký hiệu còn thiếu và cách gọi khác",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Trang “Cách đọc ký hiệu” đã có phần lớn. Dưới đây là ký hiệu còn thiếu, rồi các tên gọi khác trong sách mà bạn có thể nghe đồng nghiệp Nhật dùng khi đọc mã."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ký hiệu còn thiếu (tr.193-195)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Ký hiệu",
+      "Tiếng Anh"
+     ],
+     "rows": [
+      [
+       "円記号",
+       "えんきごう",
+       "¥",
+       "Yen symbol"
+      ],
+      [
+       "しめ",
+       "しめ",
+       "〆",
+       "end mark, closure mark"
+      ],
+      [
+       "段落記号",
+       "だんらくきごう",
+       "¶",
+       "paragraph mark"
+      ],
+      [
+       "雌記号",
+       "めすきごう",
+       "♀",
+       "female sign"
+      ],
+      [
+       "雄記号",
+       "おすきごう",
+       "♂",
+       "male sign"
+      ],
+      [
+       "フラット",
+       "フラット",
+       "♭",
+       "flat sign"
+      ],
+      [
+       "シャープ",
+       "シャープ",
+       "♯",
+       "sharp sign"
+      ],
+      [
+       "カ氏度記号",
+       "カしどきごう",
+       "℉",
+       "degree Fahrenheit"
+      ],
+      [
+       "華氏度記号",
+       "かしどきごう",
+       "℉",
+       "degree Fahrenheit"
+      ],
+      [
+       "ファーレンハイト度",
+       "ファーレンハイトど",
+       "℉",
+       "degree Fahrenheit"
+      ]
+     ],
+     "jp": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Cách gọi khác: dấu câu, chữ",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Ký hiệu"
+     ],
+     "rows": [
+      [
+       "負符号",
+       "ふふごう",
+       "-"
+      ],
+      [
+       "番号記号",
+       "ばんごうきごう",
+       "#"
+      ],
+      [
+       "ハッシュ記号",
+       "ハッシュきごう",
+       "#"
+      ],
+      [
+       "ドル記号",
+       "ドルきごう",
+       "$"
+      ],
+      [
+       "星印",
+       "ほしじるし",
+       "* (cũng gọi スター)"
+      ],
+      [
+       "てん",
+       "てん",
+       "、"
+      ],
+      [
+       "まる",
+       "まる",
+       "。"
+      ],
+      [
+       "斜線",
+       "しゃせん",
+       "/"
+      ],
+      [
+       "疑問符",
+       "ぎもんふ",
+       "?"
+      ],
+      [
+       "単価記号",
+       "たんかきごう",
+       "@ (đặt trước đơn giá: @500)"
+      ],
+      [
+       "逆スラッシュ",
+       "ぎゃくスラッシュ",
+       "\\"
+      ],
+      [
+       "逆斜線",
+       "ぎゃくしゃせん",
+       "\\"
+      ],
+      [
+       "下線",
+       "かせん",
+       "_ (cũng gọi アンダーライン)"
+      ],
+      [
+       "逆引用符",
+       "ぎゃくいんようふ",
+       "` (cũng gọi アクサングラーブ)"
+      ],
+      [
+       "縦棒",
+       "たてぼう",
+       "gạch đứng (cũng gọi バーティカルバー)"
+      ],
+      [
+       "波線",
+       "はせん",
+       "～ (trang ký hiệu ghi なみせん; hai cách đều gặp)"
+      ],
+      [
+       "波ダッシュ",
+       "なみダッシュ",
+       "～"
+      ],
+      [
+       "中点",
+       "なかてん",
+       "・"
+      ],
+      [
+       "郵便記号",
+       "ゆうびんきごう",
+       "〒"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Cách gọi khác: ngoặc",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Ký hiệu"
+     ],
+     "rows": [
+      [
+       "左丸括弧",
+       "ひだりまるかっこ",
+       "("
+      ],
+      [
+       "開き丸括弧",
+       "ひらきまるかっこ",
+       "("
+      ],
+      [
+       "左小括弧",
+       "ひだりしょうかっこ",
+       "("
+      ],
+      [
+       "始め小括弧",
+       "はじめしょうかっこ",
+       "("
+      ],
+      [
+       "始め丸括弧",
+       "はじめまるかっこ",
+       "("
+      ],
+      [
+       "右丸括弧",
+       "みぎまるかっこ",
+       ")"
+      ],
+      [
+       "閉じ丸括弧",
+       "とじまるかっこ",
+       ")"
+      ],
+      [
+       "右小括弧",
+       "みぎしょうかっこ",
+       ")"
+      ],
+      [
+       "終わり小括弧",
+       "おわりしょうかっこ",
+       ")"
+      ],
+      [
+       "終わり丸括弧",
+       "おわりまるかっこ",
+       ")"
+      ],
+      [
+       "左大括弧",
+       "ひだりだいかっこ",
+       "[ (cũng: 始め大括弧, 始め角括弧)"
+      ],
+      [
+       "右大括弧",
+       "みぎだいかっこ",
+       "] (cũng: 終わり大括弧, 終わり角括弧)"
+      ],
+      [
+       "左中括弧",
+       "ひだりなかかっこ",
+       "{ (cũng: 始め中括弧, 左カーリーブラケット)"
+      ],
+      [
+       "右中括弧",
+       "みぎなかかっこ",
+       "} (cũng: 終わり中括弧, 右カーリーブラケット)"
+      ],
+      [
+       "左山括弧",
+       "ひだりやまかっこ",
+       "〈 (cũng: 始め山括弧)"
+      ],
+      [
+       "右山括弧",
+       "みぎやまかっこ",
+       "〉 (cũng: 終わり山括弧)"
+      ],
+      [
+       "始め二重山括弧",
+       "はじめにじゅうやまかっこ",
+       "《"
+      ],
+      [
+       "終わり二重山括弧",
+       "おわりにじゅうやまかっこ",
+       "》"
+      ],
+      [
+       "始めかぎ括弧",
+       "はじめかぎかっこ",
+       "「"
+      ],
+      [
+       "終わりかぎ括弧",
+       "おわりかぎかっこ",
+       "」"
+      ],
+      [
+       "始め二重かぎ括弧",
+       "はじめにじゅうかぎかっこ",
+       "『"
+      ],
+      [
+       "終わり二重かぎ括弧",
+       "おわりにじゅうかぎかっこ",
+       "』"
+      ],
+      [
+       "始めすみ付き括弧",
+       "はじめすみつきかっこ",
+       "【"
+      ],
+      [
+       "終わりすみ付き括弧",
+       "おわりすみつきかっこ",
+       "】"
+      ],
+      [
+       "始め亀甲括弧",
+       "はじめきっこうかっこ",
+       "〔"
+      ],
+      [
+       "終わり亀甲括弧",
+       "おわりきっこうかっこ",
+       "〕"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Quy luật: mở là 始め, 開き hoặc 左; đóng là 終わり, 閉じ hoặc 右. Hình: 丸 tròn, 角 vuông, 山 nhọn như núi, かぎ móc câu, すみ付き tô đen góc, 亀甲 mai rùa.",
+      "Ghi chú: sách đọc 中括弧 là なかかっこ; trang ký hiệu của web ghi ちゅうかっこ, là cách nói phổ biến hơn. Hai cách đều hiểu được."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Cách gọi khác: toán, hình, mũi tên",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Ký hiệu"
+     ],
+     "rows": [
+      [
+       "左シングルクォーテーション",
+       "ひだりシングルクォーテーション",
+       "‘"
+      ],
+      [
+       "左ダブルクォーテーション",
+       "ひだりダブルクォーテーション",
+       "“"
+      ],
+      [
+       "正符号",
+       "せいふごう",
+       "+ (nói ngắn: プラ)"
+      ],
+      [
+       "不等号",
+       "ふとうごう",
+       "<, >"
+      ],
+      [
+       "等号",
+       "とうごう",
+       "="
+      ],
+      [
+       "等号否定",
+       "とうごうひてい",
+       "≠"
+      ],
+      [
+       "加減算記号",
+       "かげんさんきごう",
+       "±"
+      ],
+      [
+       "乗算記号",
+       "じょうさんきごう",
+       "×"
+      ],
+      [
+       "除算記号",
+       "じょさんきごう",
+       "÷"
+      ],
+      [
+       "根号",
+       "こんごう",
+       "√"
+      ],
+      [
+       "より小さいか又は等しい",
+       "よりちいさいかまたはひとしい",
+       "≦"
+      ],
+      [
+       "より大きいか又は等しい",
+       "よりおおきいかまたはひとしい",
+       "≧"
+      ],
+      [
+       "四角",
+       "しかく",
+       "□"
+      ],
+      [
+       "逆黒三角",
+       "ぎゃくくろさんかく",
+       "▼"
+      ],
+      [
+       "白丸",
+       "しろまる",
+       "○"
+      ],
+      [
+       "上向き矢印",
+       "うえむきやじるし",
+       "↑"
+      ],
+      [
+       "右向き矢印",
+       "みぎむきやじるし",
+       "→"
+      ],
+      [
+       "下向き矢印",
+       "したむきやじるし",
+       "↓"
+      ],
+      [
+       "左向き矢印",
+       "ひだりむきやじるし",
+       "←"
+      ],
+      [
+       "含意",
+       "がんい",
+       "⇒ (đọc ならば)"
+      ],
+      [
+       "セ氏度記号",
+       "セしどきごう",
+       "℃"
+      ],
+      [
+       "摂氏度記号",
+       "せしどきごう",
+       "℃ (từ điển ghi 摂氏 là せっし)"
+      ],
+      [
+       "セルシウス度",
+       "セルシウスど",
+       "℃"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "円記号",
+     "r": "えんきごう",
+     "ro": "enkigoo"
+    },
+    {
+     "w": "しめ",
+     "r": "しめ",
+     "ro": "shime"
+    },
+    {
+     "w": "段落記号",
+     "r": "だんらくきごう",
+     "ro": "danrakukigoo"
+    },
+    {
+     "w": "雌記号",
+     "r": "めすきごう",
+     "ro": "mesukigoo"
+    },
+    {
+     "w": "雄記号",
+     "r": "おすきごう",
+     "ro": "osukigoo"
+    },
+    {
+     "w": "フラット",
+     "r": "フラット",
+     "ro": "furatto"
+    },
+    {
+     "w": "シャープ",
+     "r": "シャープ",
+     "ro": "shaapu"
+    },
+    {
+     "w": "カ氏度記号",
+     "r": "カしどきごう",
+     "ro": "kashidokigoo"
+    },
+    {
+     "w": "華氏度記号",
+     "r": "かしどきごう",
+     "ro": "kashidokigoo"
+    },
+    {
+     "w": "ファーレンハイト度",
+     "r": "ファーレンハイトど",
+     "ro": "faarenhaitodo"
+    },
+    {
+     "w": "負符号",
+     "r": "ふふごう",
+     "ro": "fufugoo"
+    },
+    {
+     "w": "番号記号",
+     "r": "ばんごうきごう",
+     "ro": "bangookigoo"
+    },
+    {
+     "w": "ハッシュ記号",
+     "r": "ハッシュきごう",
+     "ro": "hasshukigoo"
+    },
+    {
+     "w": "ドル記号",
+     "r": "ドルきごう",
+     "ro": "dorukigoo"
+    },
+    {
+     "w": "星印",
+     "r": "ほしじるし",
+     "ro": "hoshijirushi"
+    },
+    {
+     "w": "てん",
+     "r": "てん",
+     "ro": "ten"
+    },
+    {
+     "w": "まる",
+     "r": "まる",
+     "ro": "maru"
+    },
+    {
+     "w": "斜線",
+     "r": "しゃせん",
+     "ro": "shasen"
+    },
+    {
+     "w": "疑問符",
+     "r": "ぎもんふ",
+     "ro": "gimonfu"
+    },
+    {
+     "w": "単価記号",
+     "r": "たんかきごう",
+     "ro": "tankakigoo"
+    },
+    {
+     "w": "逆スラッシュ",
+     "r": "ぎゃくスラッシュ",
+     "ro": "gyakusurasshu"
+    },
+    {
+     "w": "逆斜線",
+     "r": "ぎゃくしゃせん",
+     "ro": "gyakushasen"
+    },
+    {
+     "w": "下線",
+     "r": "かせん",
+     "ro": "kasen"
+    },
+    {
+     "w": "逆引用符",
+     "r": "ぎゃくいんようふ",
+     "ro": "gyakuin'yoofu"
+    },
+    {
+     "w": "縦棒",
+     "r": "たてぼう",
+     "ro": "tateboo"
+    },
+    {
+     "w": "波線",
+     "r": "はせん",
+     "ro": "hasen"
+    },
+    {
+     "w": "波ダッシュ",
+     "r": "なみダッシュ",
+     "ro": "namidasshu"
+    },
+    {
+     "w": "中点",
+     "r": "なかてん",
+     "ro": "nakaten"
+    },
+    {
+     "w": "郵便記号",
+     "r": "ゆうびんきごう",
+     "ro": "yuubinkigoo"
+    },
+    {
+     "w": "左丸括弧",
+     "r": "ひだりまるかっこ",
+     "ro": "hidarimarukakko"
+    },
+    {
+     "w": "開き丸括弧",
+     "r": "ひらきまるかっこ",
+     "ro": "hirakimarukakko"
+    },
+    {
+     "w": "左小括弧",
+     "r": "ひだりしょうかっこ",
+     "ro": "hidarishookakko"
+    },
+    {
+     "w": "始め小括弧",
+     "r": "はじめしょうかっこ",
+     "ro": "hajimeshookakko"
+    },
+    {
+     "w": "始め丸括弧",
+     "r": "はじめまるかっこ",
+     "ro": "hajimemarukakko"
+    },
+    {
+     "w": "右丸括弧",
+     "r": "みぎまるかっこ",
+     "ro": "migimarukakko"
+    },
+    {
+     "w": "閉じ丸括弧",
+     "r": "とじまるかっこ",
+     "ro": "tojimarukakko"
+    },
+    {
+     "w": "右小括弧",
+     "r": "みぎしょうかっこ",
+     "ro": "migishookakko"
+    },
+    {
+     "w": "終わり小括弧",
+     "r": "おわりしょうかっこ",
+     "ro": "owarishookakko"
+    },
+    {
+     "w": "終わり丸括弧",
+     "r": "おわりまるかっこ",
+     "ro": "owarimarukakko"
+    },
+    {
+     "w": "左大括弧",
+     "r": "ひだりだいかっこ",
+     "ro": "hidaridaikakko"
+    },
+    {
+     "w": "右大括弧",
+     "r": "みぎだいかっこ",
+     "ro": "migidaikakko"
+    },
+    {
+     "w": "左中括弧",
+     "r": "ひだりなかかっこ",
+     "ro": "hidarinakakakko"
+    },
+    {
+     "w": "右中括弧",
+     "r": "みぎなかかっこ",
+     "ro": "miginakakakko"
+    },
+    {
+     "w": "左山括弧",
+     "r": "ひだりやまかっこ",
+     "ro": "hidariyamakakko"
+    },
+    {
+     "w": "右山括弧",
+     "r": "みぎやまかっこ",
+     "ro": "migiyamakakko"
+    },
+    {
+     "w": "始め二重山括弧",
+     "r": "はじめにじゅうやまかっこ",
+     "ro": "hajimenijuuyamakakko"
+    },
+    {
+     "w": "終わり二重山括弧",
+     "r": "おわりにじゅうやまかっこ",
+     "ro": "owarinijuuyamakakko"
+    },
+    {
+     "w": "始めかぎ括弧",
+     "r": "はじめかぎかっこ",
+     "ro": "hajimekagikakko"
+    },
+    {
+     "w": "終わりかぎ括弧",
+     "r": "おわりかぎかっこ",
+     "ro": "owarikagikakko"
+    },
+    {
+     "w": "始め二重かぎ括弧",
+     "r": "はじめにじゅうかぎかっこ",
+     "ro": "hajimenijuukagikakko"
+    },
+    {
+     "w": "終わり二重かぎ括弧",
+     "r": "おわりにじゅうかぎかっこ",
+     "ro": "owarinijuukagikakko"
+    },
+    {
+     "w": "始めすみ付き括弧",
+     "r": "はじめすみつきかっこ",
+     "ro": "hajimesumitsukikakko"
+    },
+    {
+     "w": "終わりすみ付き括弧",
+     "r": "おわりすみつきかっこ",
+     "ro": "owarisumitsukikakko"
+    },
+    {
+     "w": "始め亀甲括弧",
+     "r": "はじめきっこうかっこ",
+     "ro": "hajimekikkookakko"
+    },
+    {
+     "w": "終わり亀甲括弧",
+     "r": "おわりきっこうかっこ",
+     "ro": "owarikikkookakko"
+    },
+    {
+     "w": "左シングルクォーテーション",
+     "r": "ひだりシングルクォーテーション",
+     "ro": "hidarishingurukuooteeshon"
+    },
+    {
+     "w": "左ダブルクォーテーション",
+     "r": "ひだりダブルクォーテーション",
+     "ro": "hidaridaburukuooteeshon"
+    },
+    {
+     "w": "正符号",
+     "r": "せいふごう",
+     "ro": "seifugoo"
+    },
+    {
+     "w": "不等号",
+     "r": "ふとうごう",
+     "ro": "futoogoo"
+    },
+    {
+     "w": "等号",
+     "r": "とうごう",
+     "ro": "toogoo"
+    },
+    {
+     "w": "等号否定",
+     "r": "とうごうひてい",
+     "ro": "toogoohitei"
+    },
+    {
+     "w": "加減算記号",
+     "r": "かげんさんきごう",
+     "ro": "kagensankigoo"
+    },
+    {
+     "w": "乗算記号",
+     "r": "じょうさんきごう",
+     "ro": "joosankigoo"
+    },
+    {
+     "w": "除算記号",
+     "r": "じょさんきごう",
+     "ro": "josankigoo"
+    },
+    {
+     "w": "根号",
+     "r": "こんごう",
+     "ro": "kongoo"
+    },
+    {
+     "w": "より小さいか又は等しい",
+     "r": "よりちいさいかまたはひとしい",
+     "ro": "yorichiisaikamatahahitoshii"
+    },
+    {
+     "w": "より大きいか又は等しい",
+     "r": "よりおおきいかまたはひとしい",
+     "ro": "yoriookiikamatahahitoshii"
+    },
+    {
+     "w": "四角",
+     "r": "しかく",
+     "ro": "shikaku"
+    },
+    {
+     "w": "逆黒三角",
+     "r": "ぎゃくくろさんかく",
+     "ro": "gyakukurosankaku"
+    },
+    {
+     "w": "白丸",
+     "r": "しろまる",
+     "ro": "shiromaru"
+    },
+    {
+     "w": "上向き矢印",
+     "r": "うえむきやじるし",
+     "ro": "uemukiyajirushi"
+    },
+    {
+     "w": "右向き矢印",
+     "r": "みぎむきやじるし",
+     "ro": "migimukiyajirushi"
+    },
+    {
+     "w": "下向き矢印",
+     "r": "したむきやじるし",
+     "ro": "shitamukiyajirushi"
+    },
+    {
+     "w": "左向き矢印",
+     "r": "ひだりむきやじるし",
+     "ro": "hidarimukiyajirushi"
+    },
+    {
+     "w": "含意",
+     "r": "がんい",
+     "ro": "gan'i"
+    },
+    {
+     "w": "セ氏度記号",
+     "r": "セしどきごう",
+     "ro": "seshidokigoo"
+    },
+    {
+     "w": "摂氏度記号",
+     "r": "せしどきごう",
+     "ro": "seshidokigoo"
+    },
+    {
+     "w": "セルシウス度",
+     "r": "セルシウスど",
+     "ro": "serushiusudo"
+    }
+   ]
+  }
+ ]
 }

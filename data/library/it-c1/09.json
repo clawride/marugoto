@@ -1,2687 +1,4012 @@
 {
-  "n": 9,
-  "scene": "Trong buổi họp định kỳ, An báo cáo với Saitō rằng DKH đã giao xong tài liệu thiết kế chi tiết và kể các việc đang làm. Có một công việc bị chậm một ngày công vì người phụ trách bị ốm; An trình bày cách khắc phục. Saitō nhận ra báo cáo tuần không ghi rõ chỗ bị chậm nên yêu cầu từ nay phải ghi đầy đủ; An xin lỗi và hứa sẽ chú ý.",
-  "people": [
-    {
-      "name": "斎藤",
-      "ro": "Saitoo",
-      "role": "PM phía khách hàng KMS, người nghe báo cáo tuần"
-    },
-    {
-      "name": "アン",
-      "ro": "An",
-      "role": "PM phía DKH, người trình bày báo cáo tuần"
-    }
-  ],
-  "goals": [
-    "Hiểu vai trò và cấu trúc của báo cáo tuần: tiến độ dự kiến/thực tế, trạng thái công việc, vấn đề và rủi ro, kế hoạch tuần sau.",
-    "Nắm các thuật ngữ trạng thái (未着手・進行中・保留・完了・遅延) và cách nói khi báo cáo tình hình.",
-    "Báo cáo được việc bị chậm: nguyên nhân, cách khắc phục, và xin lỗi kèm lời hứa cải thiện."
-  ],
-  "know": [
-    "Báo cáo tuần (週報) là công cụ để PM và khách cùng nhìn thấy tình trạng dự án: việc gì đã xong, việc gì đang làm, việc gì chậm, có vấn đề hay rủi ro gì, tuần sau làm gì và các mốc quan trọng (キーマイルストーン) sắp tới. Với dự án offshore, khách không ngồi cạnh đội phát triển nên báo cáo tuần gần như là \"cửa sổ\" duy nhất để họ đánh giá tiến độ và mức độ tin cậy của đối tác.",
-    "Một mẫu báo cáo tuần thường có: danh sách công việc với ngày bắt đầu/kết thúc dự kiến và thực tế (予定・実績), trạng thái gồm 未着手 (chưa bắt đầu), 進行中 (đang làm), 保留 (tạm dừng), 完了 (xong), 遅延 (chậm); bảng vấn đề/rủi ro với hành động cần làm, người phụ trách và hạn; kế hoạch tuần sau; và ghi chú. Đi kèm thường là WBS với công số dự kiến/thực tế, chênh lệch tiến độ và biểu đồ Gantt.",
-    "Cần phân biệt リスク (rủi ro: việc CHƯA xảy ra nhưng có thể xảy ra, ví dụ \"có thể thiếu người vào tháng sau\") và 課題 (vấn đề: việc ĐÃ xảy ra, phải xử lý, ví dụ \"server test bị lỗi\"). Rủi ro cần có biện pháp phòng ngừa; vấn đề cần có hướng giải quyết và hạn.",
-    "Lỗi hay gặp của đội offshore là \"giấu\" việc chậm: ghi 進行中 vì nghĩ sẽ kịp gỡ lại. Với khách Nhật, điều này làm mất niềm tin hơn cả bản thân việc chậm. Nguyên tắc: chậm thì ghi 遅延 ngay, kèm nguyên nhân (原因は〜ためです), cách khắc phục và ngày dự kiến xong. Báo sớm thì khách còn có thời gian hỗ trợ hoặc điều chỉnh kế hoạch."
-  ],
-  "terms": [
-    {
-      "w": "週報",
-      "r": "しゅうほう",
-      "ro": "shuuhoo",
-      "en": "weekly report",
-      "vi": "Báo cáo tiến độ hằng tuần gửi khách: việc đã làm, việc tuần sau, vấn đề và rủi ro. Thường gửi trước buổi họp định kỳ."
-    },
-    {
-      "w": "予実",
-      "r": "よじつ",
-      "ro": "yojitsu",
-      "en": "plan vs. actual",
-      "vi": "Viết tắt của 予定と実績: so sánh kế hoạch với thực tế (ngày, công số). Ví dụ: 予実管理 = quản lý chênh lệch giữa dự kiến và thực tế."
-    },
-    {
-      "w": "未着手・進行中・完了",
-      "r": "みちゃくしゅ・しんこうちゅう・かんりょう",
-      "ro": "michakushu / shinkoochuu / kanryoo",
-      "en": "not started / in progress / done",
-      "vi": "Ba trạng thái cơ bản của công việc: chưa bắt đầu, đang làm, đã xong. Ngoài ra còn 保留 (tạm dừng) và 遅延 (bị chậm)."
-    },
-    {
-      "w": "遅延",
-      "r": "ちえん",
-      "ro": "chien",
-      "en": "delay",
-      "vi": "Trạng thái công việc chậm so với kế hoạch. Khi ghi 遅延 nên kèm số ngày chậm, nguyên nhân và cách khắc phục."
-    },
-    {
-      "w": "キーマイルストーン",
-      "ro": "kii mairusutoon",
-      "en": "key milestone",
-      "vi": "Mốc quan trọng của dự án (giao thiết kế, bắt đầu test tích hợp, nghiệm thu…). Báo cáo tuần nên cho biết các mốc này có bị ảnh hưởng không."
-    },
-    {
-      "w": "リスク",
-      "ro": "risuku",
-      "en": "risk",
-      "vi": "Việc chưa xảy ra nhưng có khả năng xảy ra và gây ảnh hưởng. Ví dụ: thành viên chủ chốt có thể nghỉ dài ngày."
-    },
-    {
-      "w": "課題",
-      "r": "かだい",
-      "ro": "kadai",
-      "en": "issue",
-      "vi": "Vấn đề đã xảy ra, cần xử lý. Ví dụ: môi trường test bị lỗi, khách chưa trả lời Q&A."
-    },
-    {
-      "w": "実績工数",
-      "r": "じっせきこうすう",
-      "ro": "jisseki koosuu",
-      "en": "actual effort",
-      "vi": "Công số thực tế đã bỏ ra. So với 予定工数 (công số dự kiến) để biết công việc tốn hơn hay ít hơn ước tính."
-    }
-  ],
-  "discuss": [
-    {
-      "jp": "週報で遅延を報告するとき、どんな情報を必ず書くべきだと思いますか。",
-      "vi": "Khi báo cáo việc chậm trong báo cáo tuần, theo bạn những thông tin nào nhất định phải ghi?"
-    },
-    {
-      "jp": "リスクと課題の違いを、自分のプロジェクトの例で説明してください。",
-      "vi": "Hãy giải thích sự khác nhau giữa rủi ro và vấn đề bằng ví dụ từ dự án của bạn."
-    },
-    {
-      "jp": "遅れを挽回するために、あなたのチームではどんな方法をとりますか。",
-      "vi": "Để gỡ lại tiến độ bị chậm, nhóm của bạn thường dùng những cách nào?"
-    }
-  ],
-  "grammar": [
-    {
-      "no": 1,
-      "p": "原因は〜ためです。",
-      "ro": "Gen'in wa 〜 tame desu.",
-      "vi": "Nguyên nhân là do …",
-      "form": "原因は、+ động từ/tính từ thể thường (thường là quá khứ) + ためです／danh từ + のためです",
-      "use": "Câu nêu nguyên nhân khách quan trong báo cáo (chậm tiến độ, lỗi, sự cố). Trang trọng, hợp với họp và văn bản gửi khách.",
-      "notes": [
-        "ため ở đây chỉ NGUYÊN NHÂN (= から nhưng trang trọng), khác ため chỉ mục đích.",
-        "Nên nêu sự việc khách quan, tránh đổ lỗi cho một cá nhân cụ thể.",
-        "Sau câu nguyên nhân nên nói ngay đối sách: 対策として、〜。"
-      ],
-      "ex": [
-        {
-          "jp": "遅延の原因は、テスト環境の構築に時間がかかったためです。",
-          "ro": "Chien no gen'in wa, tesuto kankyoo no koochiku ni jikan ga kakatta tame desu.",
-          "vi": "Nguyên nhân chậm trễ là do việc dựng môi trường test mất nhiều thời gian.",
-          "pt": "遅延の原因は làm chủ đề; vế 時間がかかった ở thể quá khứ thường + ためです.",
-          "words": [
-            {
-              "w": "遅延",
-              "r": "ちえん",
-              "ro": "chien",
-              "pos": "danh từ",
-              "vi": "sự chậm trễ"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "原因",
-              "r": "げんいん",
-              "ro": "gen'in",
-              "pos": "danh từ",
-              "vi": "nguyên nhân"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "テスト",
-              "ro": "tesuto",
-              "pos": "danh từ",
-              "vi": "kiểm thử"
-            },
-            {
-              "w": "環境",
-              "r": "かんきょう",
-              "ro": "kankyoo",
-              "pos": "danh từ",
-              "vi": "môi trường"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "構築",
-              "r": "こうちく",
-              "ro": "koochiku",
-              "pos": "danh từ",
-              "vi": "xây dựng, dựng"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "cho (việc)"
-            },
-            {
-              "w": "時間",
-              "r": "じかん",
-              "ro": "jikan",
-              "pos": "danh từ",
-              "vi": "thời gian"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "かかった",
-              "ro": "kakatta",
-              "pos": "động từ",
-              "base": "かかる",
-              "vi": "đã tốn (thời gian)"
-            },
-            {
-              "w": "ため",
-              "ro": "tame",
-              "pos": "danh từ",
-              "vi": "vì, do (chỉ nguyên nhân)"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "作業が遅れている原因は、外部APIの仕様変更があったためです。",
-          "ro": "Sagyoo ga okurete iru gen'in wa, gaibu API no shiyoo henkoo ga atta tame desu.",
-          "vi": "Nguyên nhân công việc bị chậm là do đặc tả của API bên ngoài đã bị thay đổi.",
-          "pt": "Mệnh đề 作業が遅れている bổ nghĩa cho 原因. 仕様変更があった = đã có thay đổi đặc tả.",
-          "words": [
-            {
-              "w": "作業",
-              "r": "さぎょう",
-              "ro": "sagyoo",
-              "pos": "danh từ",
-              "vi": "công việc"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "遅れて",
-              "r": "おくれて",
-              "ro": "okurete",
-              "pos": "động từ",
-              "base": "遅れる",
-              "vi": "bị chậm"
-            },
-            {
-              "w": "いる",
-              "ro": "iru",
-              "pos": "động từ",
-              "vi": "đang (thể tiếp diễn)"
-            },
-            {
-              "w": "原因",
-              "r": "げんいん",
-              "ro": "gen'in",
-              "pos": "danh từ",
-              "vi": "nguyên nhân"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "外部",
-              "r": "がいぶ",
-              "ro": "gaibu",
-              "pos": "danh từ",
-              "vi": "bên ngoài"
-            },
-            {
-              "w": "API",
-              "ro": "API",
-              "pos": "danh từ",
-              "vi": "API"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "仕様変更",
-              "r": "しようへんこう",
-              "ro": "shiyoo henkoo",
-              "pos": "danh từ",
-              "vi": "thay đổi đặc tả"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "あった",
-              "ro": "atta",
-              "pos": "động từ",
-              "base": "ある",
-              "vi": "đã có"
-            },
-            {
-              "w": "ため",
-              "ro": "tame",
-              "pos": "danh từ",
-              "vi": "vì, do (chỉ nguyên nhân)"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "p": "以上で報告を終わります。",
-      "ro": "Ijoo de hookoku o owarimasu.",
-      "vi": "Phần báo cáo của tôi đến đây là hết.",
-      "form": "(Nội dung báo cáo) + 以上で報告を終わります。",
-      "use": "Câu kết thúc phần báo cáo trong họp, báo hiệu cho người nghe rằng có thể đặt câu hỏi hoặc chuyển sang phần khác.",
-      "notes": [
-        "以上 = những điều trên đây. Trang trọng hơn: 以上でご報告を終わらせていただきます。",
-        "Thường đặt câu hỏi trước hoặc sau: 何かご質問はございますか。",
-        "Trong email, chỉ cần viết 以上 ở dòng cuối để báo hết nội dung."
-      ],
-      "ex": [
-        {
-          "jp": "来週の予定は、結合テストの準備です。以上で報告を終わります。",
-          "ro": "Raishuu no yotei wa, ketsugoo tesuto no junbi desu. Ijoo de hookoku o owarimasu.",
-          "vi": "Kế hoạch tuần sau là chuẩn bị kiểm thử tích hợp. Phần báo cáo của tôi đến đây là hết.",
-          "pt": "Câu đầu nói kế hoạch tuần sau, câu sau là câu kết cố định của báo cáo.",
-          "words": [
-            {
-              "w": "来週",
-              "r": "らいしゅう",
-              "ro": "raishuu",
-              "pos": "danh từ",
-              "vi": "tuần sau"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "予定",
-              "r": "よてい",
-              "ro": "yotei",
-              "pos": "danh từ",
-              "vi": "kế hoạch, dự định"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "結合",
-              "r": "けつごう",
-              "ro": "ketsugoo",
-              "pos": "danh từ",
-              "vi": "tích hợp, kết hợp"
-            },
-            {
-              "w": "テスト",
-              "ro": "tesuto",
-              "pos": "danh từ",
-              "vi": "kiểm thử"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "準備",
-              "r": "じゅんび",
-              "ro": "junbi",
-              "pos": "danh từ",
-              "vi": "chuẩn bị"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "以上",
-              "r": "いじょう",
-              "ro": "ijoo",
-              "pos": "danh từ",
-              "vi": "những điều trên đây"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ từ",
-              "vi": "với (đến đây)"
-            },
-            {
-              "w": "報告",
-              "r": "ほうこく",
-              "ro": "hookoku",
-              "pos": "danh từ",
-              "vi": "báo cáo"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ tân ngữ"
-            },
-            {
-              "w": "終わります",
-              "r": "おわります",
-              "ro": "owarimasu",
-              "pos": "động từ",
-              "base": "終わる",
-              "vi": "kết thúc"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "何かご質問はございますか。なければ、以上で報告を終わります。",
-          "ro": "Nanika goshitsumon wa gozaimasu ka. Nakereba, ijoo de hookoku o owarimasu.",
-          "vi": "Quý vị có câu hỏi gì không ạ? Nếu không có thì phần báo cáo của tôi xin kết thúc tại đây.",
-          "pt": "ございますか là cách hỏi trang trọng của ありますか. なければ = nếu không có.",
-          "words": [
-            {
-              "w": "何か",
-              "r": "なにか",
-              "ro": "nanika",
-              "pos": "đại từ",
-              "vi": "điều gì đó"
-            },
-            {
-              "w": "ご質問",
-              "r": "ごしつもん",
-              "ro": "goshitsumon",
-              "pos": "danh từ",
-              "vi": "câu hỏi (kính ngữ)"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "ございます",
-              "ro": "gozaimasu",
-              "pos": "động từ",
-              "base": "ござる",
-              "vi": "có (thể trang trọng của あります)"
-            },
-            {
-              "w": "か",
-              "ro": "ka",
-              "pos": "trợ từ",
-              "vi": "nghi vấn"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "なければ",
-              "ro": "nakereba",
-              "pos": "tính từ い",
-              "base": "ない",
-              "vi": "nếu không có"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "以上",
-              "r": "いじょう",
-              "ro": "ijoo",
-              "pos": "danh từ",
-              "vi": "những điều trên đây"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ từ",
-              "vi": "với (đến đây)"
-            },
-            {
-              "w": "報告",
-              "r": "ほうこく",
-              "ro": "hookoku",
-              "pos": "danh từ",
-              "vi": "báo cáo"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ tân ngữ"
-            },
-            {
-              "w": "終わります",
-              "r": "おわります",
-              "ro": "owarimasu",
-              "pos": "động từ",
-              "base": "終わる",
-              "vi": "kết thúc"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "p": "〜後で大事になる",
-      "ro": "〜 ato de oogoto ni naru",
-      "vi": "(Nếu …) thì về sau sẽ thành chuyện lớn",
-      "form": "Động từ thể từ điển/thể ない + と／ば、+ 後で大事になる",
-      "use": "Cảnh báo rằng một vấn đề nhỏ nếu bỏ qua bây giờ thì sau này sẽ gây hậu quả nghiêm trọng. Hay dùng khi nhắc nhở về báo cáo, test, xác nhận đặc tả.",
-      "notes": [
-        "大事 ở đây đọc là おおごと (chuyện lớn, rắc rối nghiêm trọng), khác だいじ (quan trọng).",
-        "Thường đi với vế điều kiện: 放っておくと, 後回しにすると, 報告しないと…",
-        "Có thể nói mềm hơn: 後で大事になるおそれがあります／大事になりかねません."
-      ],
-      "ex": [
-        {
-          "jp": "小さなバグでも放っておくと、後で大事になります。",
-          "ro": "Chiisana bagu demo hootte oku to, ato de oogoto ni narimasu.",
-          "vi": "Dù chỉ là lỗi nhỏ, nếu bỏ mặc thì sau này sẽ thành chuyện lớn.",
-          "pt": "〜ておく = để nguyên như vậy; 放っておくと = hễ bỏ mặc thì. 大事 đọc おおごと.",
-          "words": [
-            {
-              "w": "小さな",
-              "r": "ちいさな",
-              "ro": "chiisana",
-              "pos": "tính từ な",
-              "vi": "nhỏ"
-            },
-            {
-              "w": "バグ",
-              "ro": "bagu",
-              "pos": "danh từ",
-              "vi": "lỗi (bug)"
-            },
-            {
-              "w": "でも",
-              "ro": "demo",
-              "pos": "trợ từ",
-              "vi": "dù là, ngay cả"
-            },
-            {
-              "w": "放って",
-              "r": "ほうって",
-              "ro": "hootte",
-              "pos": "động từ",
-              "base": "放る",
-              "vi": "bỏ mặc"
-            },
-            {
-              "w": "おく",
-              "ro": "oku",
-              "pos": "động từ",
-              "vi": "để nguyên như vậy (〜ておく)"
-            },
-            {
-              "w": "と",
-              "ro": "to",
-              "pos": "trợ từ",
-              "vi": "hễ … thì"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "後で",
-              "r": "あとで",
-              "ro": "ato de",
-              "pos": "phó từ",
-              "vi": "sau này"
-            },
-            {
-              "w": "大事",
-              "r": "おおごと",
-              "ro": "oogoto",
-              "pos": "danh từ",
-              "vi": "chuyện lớn, rắc rối nghiêm trọng"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "(trở thành)"
-            },
-            {
-              "w": "なります",
-              "ro": "narimasu",
-              "pos": "động từ",
-              "base": "なる",
-              "vi": "trở thành"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "仕様の確認を後回しにすると、後で大事になるおそれがあります。",
-          "ro": "Shiyoo no kakunin o atomawashi ni suru to, ato de oogoto ni naru osore ga arimasu.",
-          "vi": "Nếu để việc xác nhận đặc tả lại sau thì có nguy cơ về sau sẽ thành chuyện lớn.",
-          "pt": "後回しにする = để lại làm sau. 〜おそれがあります = có nguy cơ, cách nói cảnh báo mềm.",
-          "words": [
-            {
-              "w": "仕様",
-              "r": "しよう",
-              "ro": "shiyoo",
-              "pos": "danh từ",
-              "vi": "đặc tả"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "確認",
-              "r": "かくにん",
-              "ro": "kakunin",
-              "pos": "danh từ",
-              "vi": "xác nhận"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ tân ngữ"
-            },
-            {
-              "w": "後回し",
-              "r": "あとまわし",
-              "ro": "atomawashi",
-              "pos": "danh từ",
-              "vi": "việc để lại làm sau"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "(thành)"
-            },
-            {
-              "w": "する",
-              "ro": "suru",
-              "pos": "động từ",
-              "vi": "làm"
-            },
-            {
-              "w": "と",
-              "ro": "to",
-              "pos": "trợ từ",
-              "vi": "hễ … thì"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "後で",
-              "r": "あとで",
-              "ro": "ato de",
-              "pos": "phó từ",
-              "vi": "sau này"
-            },
-            {
-              "w": "大事",
-              "r": "おおごと",
-              "ro": "oogoto",
-              "pos": "danh từ",
-              "vi": "chuyện lớn, rắc rối nghiêm trọng"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "(trở thành)"
-            },
-            {
-              "w": "なる",
-              "ro": "naru",
-              "pos": "động từ",
-              "vi": "trở thành"
-            },
-            {
-              "w": "おそれ",
-              "ro": "osore",
-              "pos": "danh từ",
-              "vi": "nguy cơ"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "あります",
-              "ro": "arimasu",
-              "pos": "động từ",
-              "base": "ある",
-              "vi": "có"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "no": 4,
-      "p": "今後は十分注意するようにします。",
-      "ro": "Kongo wa juubun chuui suru yoo ni shimasu.",
-      "vi": "Từ nay về sau tôi sẽ chú ý kỹ hơn.",
-      "form": "今後は + (十分) + động từ thể từ điển/thể ない + ようにします",
-      "use": "Lời hứa cải thiện sau khi xin lỗi vì sai sót. Thường đi ngay sau 申し訳ありません／申し訳ございません.",
-      "notes": [
-        "〜ようにする = cố gắng để việc gì đó trở thành thói quen, duy trì từ nay về sau.",
-        "Trang trọng hơn với khách: 今後はこのようなことがないよう、十分注意いたします。",
-        "Lời hứa có sức nặng hơn khi kèm biện pháp cụ thể (ví dụ: kiểm tra chéo trước khi gửi)."
-      ],
-      "ex": [
-        {
-          "jp": "ご迷惑をおかけして申し訳ありません。今後は十分注意するようにします。",
-          "ro": "Gomeiwaku o okake shite mooshiwake arimasen. Kongo wa juubun chuui suru yoo ni shimasu.",
-          "vi": "Thành thật xin lỗi vì đã gây phiền phức. Từ nay về sau tôi sẽ chú ý kỹ hơn.",
-          "pt": "おかけして là khiêm nhường ngữ của かけて (gây ra). Câu xin lỗi + câu hứa là cặp chuẩn.",
-          "words": [
-            {
-              "w": "ご迷惑",
-              "r": "ごめいわく",
-              "ro": "gomeiwaku",
-              "pos": "danh từ",
-              "vi": "sự phiền phức (kính ngữ)"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ tân ngữ"
-            },
-            {
-              "w": "おかけして",
-              "ro": "okake shite",
-              "pos": "động từ",
-              "base": "おかけする",
-              "vi": "gây ra (khiêm nhường ngữ 謙譲語 của かけて)"
-            },
-            {
-              "w": "申し訳ありません",
-              "r": "もうしわけありません",
-              "ro": "mooshiwake arimasen",
-              "pos": "cụm cố định",
-              "vi": "xin lỗi"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "今後",
-              "r": "こんご",
-              "ro": "kongo",
-              "pos": "danh từ",
-              "vi": "từ nay về sau"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "十分",
-              "r": "じゅうぶん",
-              "ro": "juubun",
-              "pos": "phó từ",
-              "vi": "đầy đủ, kỹ lưỡng"
-            },
-            {
-              "w": "注意する",
-              "r": "ちゅういする",
-              "ro": "chuui suru",
-              "pos": "động từ",
-              "vi": "chú ý"
-            },
-            {
-              "w": "ように",
-              "ro": "yoo ni",
-              "pos": "cụm cố định",
-              "vi": "sao cho (〜ようにする = cố gắng duy trì)"
-            },
-            {
-              "w": "します",
-              "ro": "shimasu",
-              "pos": "động từ",
-              "base": "する",
-              "vi": "làm"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "今後は、遅延が分かった時点ですぐに報告するようにします。",
-          "ro": "Kongo wa, chien ga wakatta jiten de sugu ni hookoku suru yoo ni shimasu.",
-          "vi": "Từ nay, hễ biết là bị chậm thì tôi sẽ báo cáo ngay tại thời điểm đó.",
-          "pt": "Biến thể của mẫu ④ với hành động cụ thể: 報告するようにします. 時点で = ngay tại thời điểm.",
-          "words": [
-            {
-              "w": "今後",
-              "r": "こんご",
-              "ro": "kongo",
-              "pos": "danh từ",
-              "vi": "từ nay về sau"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "遅延",
-              "r": "ちえん",
-              "ro": "chien",
-              "pos": "danh từ",
-              "vi": "sự chậm trễ"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "分かった",
-              "r": "わかった",
-              "ro": "wakatta",
-              "pos": "động từ",
-              "base": "分かる",
-              "vi": "biết được"
-            },
-            {
-              "w": "時点",
-              "r": "じてん",
-              "ro": "jiten",
-              "pos": "danh từ",
-              "vi": "thời điểm"
-            },
-            {
-              "w": "で",
-              "ro": "de",
-              "pos": "trợ từ",
-              "vi": "tại"
-            },
-            {
-              "w": "すぐに",
-              "ro": "sugu ni",
-              "pos": "phó từ",
-              "vi": "ngay"
-            },
-            {
-              "w": "報告する",
-              "r": "ほうこくする",
-              "ro": "hookoku suru",
-              "pos": "động từ",
-              "vi": "báo cáo"
-            },
-            {
-              "w": "ように",
-              "ro": "yoo ni",
-              "pos": "cụm cố định",
-              "vi": "sao cho (〜ようにする = cố gắng duy trì)"
-            },
-            {
-              "w": "します",
-              "ro": "shimasu",
-              "pos": "động từ",
-              "base": "する",
-              "vi": "làm"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "dialog": {
-    "title": "Báo cáo tuần có một việc bị chậm",
-    "setting": "Họp định kỳ dự án hệ thống quản lý kho: chị Satō (PM phía khách) nghe anh Tuấn (PM công ty phát triển) báo cáo tuần.",
-    "lines": [
-      {
-        "sp": "佐藤",
-        "jp": "では、今週の週報をお願いします。",
-        "ro": "De wa, konshuu no shuuhoo o onegai shimasu.",
-        "vi": "Vậy, xin mời anh báo cáo tuần này.",
-        "pt": "週報をお願いします = nhờ trình bày báo cáo tuần.",
-        "words": [
-          {
-            "w": "では",
-            "ro": "de wa",
-            "pos": "liên từ",
-            "vi": "vậy thì"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "今週",
-            "r": "こんしゅう",
-            "ro": "konshuu",
-            "pos": "danh từ",
-            "vi": "tuần này"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "週報",
-            "r": "しゅうほう",
-            "ro": "shuuhoo",
-            "pos": "danh từ",
-            "vi": "báo cáo tuần"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ tân ngữ"
-          },
-          {
-            "w": "お願いします",
-            "r": "おねがいします",
-            "ro": "onegai shimasu",
-            "pos": "động từ",
-            "base": "お願いする",
-            "vi": "xin nhờ"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "トゥアン",
-        "jp": "はい。在庫管理画面の単体テストは、予定どおり完了しました。",
-        "ro": "Hai. Zaiko kanri gamen no tantai tesuto wa, yotei doori kanryoo shimashita.",
-        "vi": "Vâng. Kiểm thử đơn vị của màn hình quản lý tồn kho đã hoàn thành đúng kế hoạch.",
-        "pt": "予定どおり = đúng như kế hoạch. Mở đầu bằng việc đã xong rồi mới đến việc có vấn đề.",
-        "words": [
-          {
-            "w": "はい",
-            "ro": "hai",
-            "pos": "cụm cố định",
-            "vi": "vâng"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "在庫",
-            "r": "ざいこ",
-            "ro": "zaiko",
-            "pos": "danh từ",
-            "vi": "tồn kho"
-          },
-          {
-            "w": "管理",
-            "r": "かんり",
-            "ro": "kanri",
-            "pos": "danh từ",
-            "vi": "quản lý"
-          },
-          {
-            "w": "画面",
-            "r": "がめん",
-            "ro": "gamen",
-            "pos": "danh từ",
-            "vi": "màn hình"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "単体",
-            "r": "たんたい",
-            "ro": "tantai",
-            "pos": "danh từ",
-            "vi": "đơn vị (unit)"
-          },
-          {
-            "w": "テスト",
-            "ro": "tesuto",
-            "pos": "danh từ",
-            "vi": "kiểm thử"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "予定",
-            "r": "よてい",
-            "ro": "yotei",
-            "pos": "danh từ",
-            "vi": "kế hoạch"
-          },
-          {
-            "w": "どおり",
-            "ro": "doori",
-            "pos": "hậu tố",
-            "vi": "đúng như"
-          },
-          {
-            "w": "完了しました",
-            "r": "かんりょうしました",
-            "ro": "kanryoo shimashita",
-            "pos": "động từ",
-            "base": "完了する",
-            "vi": "đã hoàn thành"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "順調ですね。入荷機能のほうはどうですか。",
-        "ro": "Junchoo desu ne. Nyuuka kinoo no hoo wa doo desu ka.",
-        "vi": "Thuận lợi nhỉ. Còn phần chức năng nhập hàng thì thế nào?",
-        "pt": "〜のほうはどうですか = còn phần … thì sao.",
-        "words": [
-          {
-            "w": "順調",
-            "r": "じゅんちょう",
-            "ro": "junchoo",
-            "pos": "tính từ な",
-            "vi": "thuận lợi"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "lịch sự"
-          },
-          {
-            "w": "ね",
-            "ro": "ne",
-            "pos": "trợ từ",
-            "vi": "nhỉ"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "入荷",
-            "r": "にゅうか",
-            "ro": "nyuuka",
-            "pos": "danh từ",
-            "vi": "nhập hàng"
-          },
-          {
-            "w": "機能",
-            "r": "きのう",
-            "ro": "kinoo",
-            "pos": "danh từ",
-            "vi": "chức năng"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "ほう",
-            "ro": "hoo",
-            "pos": "danh từ",
-            "vi": "phía, phần"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "どう",
-            "ro": "doo",
-            "pos": "phó từ",
-            "vi": "thế nào"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "lịch sự"
-          },
-          {
-            "w": "か",
-            "ro": "ka",
-            "pos": "trợ từ",
-            "vi": "nghi vấn"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "トゥアン",
-        "jp": "入荷機能の結合テストは二日遅れています。原因は、テストサーバーに障害が発生したためです。",
-        "ro": "Nyuuka kinoo no ketsugoo tesuto wa futsuka okurete imasu. Gen'in wa, tesuto saabaa ni shoogai ga hassei shita tame desu.",
-        "vi": "Kiểm thử tích hợp của chức năng nhập hàng đang chậm hai ngày. Nguyên nhân là do máy chủ test bị sự cố.",
-        "pt": "Mẫu ①: 原因は、〜が発生したためです — báo nguyên nhân khách quan.",
-        "words": [
-          {
-            "w": "入荷",
-            "r": "にゅうか",
-            "ro": "nyuuka",
-            "pos": "danh từ",
-            "vi": "nhập hàng"
-          },
-          {
-            "w": "機能",
-            "r": "きのう",
-            "ro": "kinoo",
-            "pos": "danh từ",
-            "vi": "chức năng"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "結合",
-            "r": "けつごう",
-            "ro": "ketsugoo",
-            "pos": "danh từ",
-            "vi": "tích hợp, kết hợp"
-          },
-          {
-            "w": "テスト",
-            "ro": "tesuto",
-            "pos": "danh từ",
-            "vi": "kiểm thử"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "二日",
-            "r": "ふつか",
-            "ro": "futsuka",
-            "pos": "danh từ",
-            "vi": "hai ngày"
-          },
-          {
-            "w": "遅れて",
-            "r": "おくれて",
-            "ro": "okurete",
-            "pos": "động từ",
-            "base": "遅れる",
-            "vi": "bị chậm"
-          },
-          {
-            "w": "います",
-            "ro": "imasu",
-            "pos": "động từ",
-            "base": "いる",
-            "vi": "đang (thể tiếp diễn)"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "原因",
-            "r": "げんいん",
-            "ro": "gen'in",
-            "pos": "danh từ",
-            "vi": "nguyên nhân"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "テスト",
-            "ro": "tesuto",
-            "pos": "danh từ",
-            "vi": "kiểm thử"
-          },
-          {
-            "w": "サーバー",
-            "ro": "saabaa",
-            "pos": "danh từ",
-            "vi": "máy chủ (server)"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "ở"
-          },
-          {
-            "w": "障害",
-            "r": "しょうがい",
-            "ro": "shoogai",
-            "pos": "danh từ",
-            "vi": "sự cố"
-          },
-          {
-            "w": "が",
-            "ro": "ga",
-            "pos": "trợ từ",
-            "vi": "chỉ chủ ngữ"
-          },
-          {
-            "w": "発生した",
-            "r": "はっせいした",
-            "ro": "hassei shita",
-            "pos": "động từ",
-            "base": "発生する",
-            "vi": "đã phát sinh"
-          },
-          {
-            "w": "ため",
-            "ro": "tame",
-            "pos": "danh từ",
-            "vi": "vì, do (chỉ nguyên nhân)"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "là"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "挽回の見込みはありますか。",
-        "ro": "Bankai no mikomi wa arimasu ka.",
-        "vi": "Có triển vọng gỡ lại tiến độ không?",
-        "pt": "挽回の見込み = khả năng/triển vọng gỡ lại tiến độ.",
-        "words": [
-          {
-            "w": "挽回",
-            "r": "ばんかい",
-            "ro": "bankai",
-            "pos": "danh từ",
-            "vi": "việc gỡ lại (tiến độ)"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "見込み",
-            "r": "みこみ",
-            "ro": "mikomi",
-            "pos": "danh từ",
-            "vi": "triển vọng, dự kiến"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "あります",
-            "ro": "arimasu",
-            "pos": "động từ",
-            "base": "ある",
-            "vi": "có"
-          },
-          {
-            "w": "か",
-            "ro": "ka",
-            "pos": "trợ từ",
-            "vi": "nghi vấn"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "トゥアン",
-        "jp": "はい。類似の機能を担当したメンバーを一人割り当てて、来週中に解消する予定です。",
-        "ro": "Hai. Ruiji no kinoo o tantoo shita menbaa o hitori wariatete, raishuuchuu ni kaishoo suru yotei desu.",
-        "vi": "Có ạ. Chúng tôi sẽ phân công thêm một thành viên từng phụ trách chức năng tương tự và dự kiến giải quyết xong chậm trễ trong tuần sau.",
-        "pt": "Nêu đối sách cụ thể: 割り当てて (phân công) + 解消する予定です (dự kiến xóa được chậm trễ).",
-        "words": [
-          {
-            "w": "はい",
-            "ro": "hai",
-            "pos": "cụm cố định",
-            "vi": "vâng, có"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "類似",
-            "r": "るいじ",
-            "ro": "ruiji",
-            "pos": "danh từ",
-            "vi": "tương tự"
-          },
-          {
-            "w": "の",
-            "ro": "no",
-            "pos": "trợ từ",
-            "vi": "của"
-          },
-          {
-            "w": "機能",
-            "r": "きのう",
-            "ro": "kinoo",
-            "pos": "danh từ",
-            "vi": "chức năng"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ tân ngữ"
-          },
-          {
-            "w": "担当した",
-            "r": "たんとうした",
-            "ro": "tantoo shita",
-            "pos": "động từ",
-            "base": "担当する",
-            "vi": "đã phụ trách"
-          },
-          {
-            "w": "メンバー",
-            "ro": "menbaa",
-            "pos": "danh từ",
-            "vi": "thành viên (member)"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ tân ngữ"
-          },
-          {
-            "w": "一人",
-            "r": "ひとり",
-            "ro": "hitori",
-            "pos": "danh từ",
-            "vi": "một người"
-          },
-          {
-            "w": "割り当てて",
-            "r": "わりあてて",
-            "ro": "wariatete",
-            "pos": "động từ",
-            "base": "割り当てる",
-            "vi": "phân công"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "来週中",
-            "r": "らいしゅうちゅう",
-            "ro": "raishuuchuu",
-            "pos": "danh từ",
-            "vi": "trong tuần sau"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "chỉ thời điểm"
-          },
-          {
-            "w": "解消する",
-            "r": "かいしょうする",
-            "ro": "kaishoo suru",
-            "pos": "động từ",
-            "vi": "giải quyết, xóa bỏ (tình trạng chậm)"
-          },
-          {
-            "w": "予定",
-            "r": "よてい",
-            "ro": "yotei",
-            "pos": "danh từ",
-            "vi": "dự định"
-          },
-          {
-            "w": "です",
-            "ro": "desu",
-            "pos": "trợ động từ",
-            "vi": "là"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "分かりました。ただ、週報では「進行中」になっていましたね。",
-        "ro": "Wakarimashita. Tada, shuuhoo de wa \"shinkoochuu\" ni natte imashita ne.",
-        "vi": "Tôi hiểu rồi. Có điều, trong báo cáo tuần thì mục này lại đang ghi là \"đang tiến hành\" nhỉ.",
-        "pt": "〜になっていました = (trong tài liệu) đang được ghi là … ね thể hiện người nói nhận ra và muốn xác nhận.",
-        "words": [
-          {
-            "w": "分かりました",
-            "r": "わかりました",
-            "ro": "wakarimashita",
-            "pos": "động từ",
-            "base": "分かる",
-            "vi": "tôi hiểu rồi"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "ただ",
-            "ro": "tada",
-            "pos": "liên từ",
-            "vi": "có điều"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "週報",
-            "r": "しゅうほう",
-            "ro": "shuuhoo",
-            "pos": "danh từ",
-            "vi": "báo cáo tuần"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "trong"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "「",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "進行中",
-            "r": "しんこうちゅう",
-            "ro": "shinkoochuu",
-            "pos": "danh từ",
-            "vi": "đang tiến hành"
-          },
-          {
-            "w": "」",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "(thành)"
-          },
-          {
-            "w": "なって",
-            "ro": "natte",
-            "pos": "động từ",
-            "base": "なる",
-            "vi": "trở thành"
-          },
-          {
-            "w": "いました",
-            "ro": "imashita",
-            "pos": "động từ",
-            "base": "いる",
-            "vi": "đã (ở trạng thái)"
-          },
-          {
-            "w": "ね",
-            "ro": "ne",
-            "pos": "trợ từ",
-            "vi": "nhỉ"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "トゥアン",
-        "jp": "はい。挽回できると判断して、遅延にしませんでした。",
-        "ro": "Hai. Bankai dekiru to handan shite, chien ni shimasen deshita.",
-        "vi": "Vâng. Chúng tôi đánh giá là có thể gỡ lại nên đã không ghi là chậm.",
-        "pt": "〜と判断して = vì phán đoán rằng … 遅延にしませんでした = đã không để trạng thái 遅延.",
-        "words": [
-          {
-            "w": "はい",
-            "ro": "hai",
-            "pos": "cụm cố định",
-            "vi": "vâng"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "挽回できる",
-            "r": "ばんかいできる",
-            "ro": "bankai dekiru",
-            "pos": "động từ",
-            "base": "挽回する",
-            "vi": "có thể gỡ lại"
-          },
-          {
-            "w": "と",
-            "ro": "to",
-            "pos": "trợ từ",
-            "vi": "trích dẫn"
-          },
-          {
-            "w": "判断して",
-            "r": "はんだんして",
-            "ro": "handan shite",
-            "pos": "động từ",
-            "base": "判断する",
-            "vi": "phán đoán"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "遅延",
-            "r": "ちえん",
-            "ro": "chien",
-            "pos": "danh từ",
-            "vi": "chậm trễ"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "(thành)"
-          },
-          {
-            "w": "しませんでした",
-            "ro": "shimasen deshita",
-            "pos": "động từ",
-            "base": "する",
-            "vi": "đã không làm"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "佐藤",
-        "jp": "小さな遅れでも、見えないままにしておくと後で大事になります。きちんと「遅延」と書いてください。",
-        "ro": "Chiisana okure demo, mienai mama ni shite oku to ato de oogoto ni narimasu. Kichinto \"chien\" to kaite kudasai.",
-        "vi": "Dù là chậm nhỏ, nếu cứ để không ai nhìn thấy thì về sau sẽ thành chuyện lớn. Xin hãy ghi rõ ràng là \"chậm\".",
-        "pt": "Mẫu ③: 〜ておくと後で大事になります. 見えないままにしておく = cứ để nguyên trạng thái không nhìn thấy được.",
-        "words": [
-          {
-            "w": "小さな",
-            "r": "ちいさな",
-            "ro": "chiisana",
-            "pos": "tính từ な",
-            "vi": "nhỏ"
-          },
-          {
-            "w": "遅れ",
-            "r": "おくれ",
-            "ro": "okure",
-            "pos": "danh từ",
-            "vi": "sự chậm trễ"
-          },
-          {
-            "w": "でも",
-            "ro": "demo",
-            "pos": "trợ từ",
-            "vi": "dù là, ngay cả"
-          },
-          {
-            "w": "、",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "見えない",
-            "r": "みえない",
-            "ro": "mienai",
-            "pos": "động từ",
-            "base": "見える",
-            "vi": "không nhìn thấy được"
-          },
-          {
-            "w": "まま",
-            "ro": "mama",
-            "pos": "danh từ",
-            "vi": "nguyên như thế"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "(thành)"
-          },
-          {
-            "w": "して",
-            "ro": "shite",
-            "pos": "động từ",
-            "base": "する",
-            "vi": "làm"
-          },
-          {
-            "w": "おく",
-            "ro": "oku",
-            "pos": "động từ",
-            "vi": "để nguyên như vậy (〜ておく)"
-          },
-          {
-            "w": "と",
-            "ro": "to",
-            "pos": "trợ từ",
-            "vi": "hễ … thì"
-          },
-          {
-            "w": "後で",
-            "r": "あとで",
-            "ro": "ato de",
-            "pos": "phó từ",
-            "vi": "sau này"
-          },
-          {
-            "w": "大事",
-            "r": "おおごと",
-            "ro": "oogoto",
-            "pos": "danh từ",
-            "vi": "chuyện lớn, rắc rối nghiêm trọng"
-          },
-          {
-            "w": "に",
-            "ro": "ni",
-            "pos": "trợ từ",
-            "vi": "(trở thành)"
-          },
-          {
-            "w": "なります",
-            "ro": "narimasu",
-            "pos": "động từ",
-            "base": "なる",
-            "vi": "trở thành"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "きちんと",
-            "ro": "kichinto",
-            "pos": "phó từ",
-            "vi": "rõ ràng, đàng hoàng"
-          },
-          {
-            "w": "「",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "遅延",
-            "r": "ちえん",
-            "ro": "chien",
-            "pos": "danh từ",
-            "vi": "chậm trễ"
-          },
-          {
-            "w": "」",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "と",
-            "ro": "to",
-            "pos": "trợ từ",
-            "vi": "trích dẫn"
-          },
-          {
-            "w": "書いて",
-            "r": "かいて",
-            "ro": "kaite",
-            "pos": "động từ",
-            "base": "書く",
-            "vi": "viết"
-          },
-          {
-            "w": "ください",
-            "ro": "kudasai",
-            "pos": "động từ",
-            "base": "くださる",
-            "vi": "xin hãy"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      },
-      {
-        "sp": "トゥアン",
-        "jp": "申し訳ありません。今後は十分注意するようにします。以上で報告を終わります。",
-        "ro": "Mooshiwake arimasen. Kongo wa juubun chuui suru yoo ni shimasu. Ijoo de hookoku o owarimasu.",
-        "vi": "Tôi thành thật xin lỗi. Từ nay về sau tôi sẽ chú ý kỹ hơn. Phần báo cáo của tôi đến đây là hết.",
-        "pt": "Mẫu ④ và ②: xin lỗi → hứa cải thiện → câu kết báo cáo.",
-        "words": [
-          {
-            "w": "申し訳ありません",
-            "r": "もうしわけありません",
-            "ro": "mooshiwake arimasen",
-            "pos": "cụm cố định",
-            "vi": "xin lỗi"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "今後",
-            "r": "こんご",
-            "ro": "kongo",
-            "pos": "danh từ",
-            "vi": "từ nay về sau"
-          },
-          {
-            "w": "は",
-            "ro": "wa",
-            "pos": "trợ từ",
-            "vi": "đánh dấu chủ đề"
-          },
-          {
-            "w": "十分",
-            "r": "じゅうぶん",
-            "ro": "juubun",
-            "pos": "phó từ",
-            "vi": "đầy đủ, kỹ lưỡng"
-          },
-          {
-            "w": "注意する",
-            "r": "ちゅういする",
-            "ro": "chuui suru",
-            "pos": "động từ",
-            "vi": "chú ý"
-          },
-          {
-            "w": "ように",
-            "ro": "yoo ni",
-            "pos": "cụm cố định",
-            "vi": "sao cho (〜ようにする = cố gắng duy trì)"
-          },
-          {
-            "w": "します",
-            "ro": "shimasu",
-            "pos": "động từ",
-            "base": "する",
-            "vi": "làm"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          },
-          {
-            "w": "以上",
-            "r": "いじょう",
-            "ro": "ijoo",
-            "pos": "danh từ",
-            "vi": "những điều trên đây"
-          },
-          {
-            "w": "で",
-            "ro": "de",
-            "pos": "trợ từ",
-            "vi": "với (đến đây)"
-          },
-          {
-            "w": "報告",
-            "r": "ほうこく",
-            "ro": "hookoku",
-            "pos": "danh từ",
-            "vi": "báo cáo"
-          },
-          {
-            "w": "を",
-            "ro": "o",
-            "pos": "trợ từ",
-            "vi": "chỉ tân ngữ"
-          },
-          {
-            "w": "終わります",
-            "r": "おわります",
-            "ro": "owarimasu",
-            "pos": "động từ",
-            "base": "終わる",
-            "vi": "kết thúc"
-          },
-          {
-            "w": "。",
-            "pos": "dấu câu"
-          }
-        ]
-      }
-    ]
+ "n": 9,
+ "scene": "Trong buổi họp định kỳ, An báo cáo với Saitō rằng DKH đã giao xong tài liệu thiết kế chi tiết và kể các việc đang làm. Có một công việc bị chậm một ngày công vì người phụ trách bị ốm; An trình bày cách khắc phục. Saitō nhận ra báo cáo tuần không ghi rõ chỗ bị chậm nên yêu cầu từ nay phải ghi đầy đủ; An xin lỗi và hứa sẽ chú ý.",
+ "people": [
+  {
+   "name": "斎藤",
+   "ro": "Saitoo",
+   "role": "PM phía khách hàng KMS, người nghe báo cáo tuần"
   },
-  "phrases": [
+  {
+   "name": "アン",
+   "ro": "An",
+   "role": "PM phía DKH, người trình bày báo cáo tuần"
+  }
+ ],
+ "goals": [
+  "Hiểu vai trò và cấu trúc của báo cáo tuần: tiến độ dự kiến/thực tế, trạng thái công việc, vấn đề và rủi ro, kế hoạch tuần sau.",
+  "Nắm các thuật ngữ trạng thái (未着手・進行中・保留・完了・遅延) và cách nói khi báo cáo tình hình.",
+  "Báo cáo được việc bị chậm: nguyên nhân, cách khắc phục, và xin lỗi kèm lời hứa cải thiện."
+ ],
+ "know": [
+  "Báo cáo tuần (週報) là công cụ để PM và khách cùng nhìn thấy tình trạng dự án: việc gì đã xong, việc gì đang làm, việc gì chậm, có vấn đề hay rủi ro gì, tuần sau làm gì và các mốc quan trọng (キーマイルストーン) sắp tới. Với dự án offshore, khách không ngồi cạnh đội phát triển nên báo cáo tuần gần như là \"cửa sổ\" duy nhất để họ đánh giá tiến độ và mức độ tin cậy của đối tác.",
+  "Một mẫu báo cáo tuần thường có: danh sách công việc với ngày bắt đầu/kết thúc dự kiến và thực tế (予定・実績), trạng thái gồm 未着手 (chưa bắt đầu), 進行中 (đang làm), 保留 (tạm dừng), 完了 (xong), 遅延 (chậm); bảng vấn đề/rủi ro với hành động cần làm, người phụ trách và hạn; kế hoạch tuần sau; và ghi chú. Đi kèm thường là WBS với công số dự kiến/thực tế, chênh lệch tiến độ và biểu đồ Gantt.",
+  "Cần phân biệt リスク (rủi ro: việc CHƯA xảy ra nhưng có thể xảy ra, ví dụ \"có thể thiếu người vào tháng sau\") và 課題 (vấn đề: việc ĐÃ xảy ra, phải xử lý, ví dụ \"server test bị lỗi\"). Rủi ro cần có biện pháp phòng ngừa; vấn đề cần có hướng giải quyết và hạn.",
+  "Lỗi hay gặp của đội offshore là \"giấu\" việc chậm: ghi 進行中 vì nghĩ sẽ kịp gỡ lại. Với khách Nhật, điều này làm mất niềm tin hơn cả bản thân việc chậm. Nguyên tắc: chậm thì ghi 遅延 ngay, kèm nguyên nhân (原因は〜ためです), cách khắc phục và ngày dự kiến xong. Báo sớm thì khách còn có thời gian hỗ trợ hoặc điều chỉnh kế hoạch."
+ ],
+ "terms": [
+  {
+   "w": "週報",
+   "r": "しゅうほう",
+   "ro": "shuuhoo",
+   "en": "weekly report",
+   "vi": "Báo cáo tiến độ hằng tuần gửi khách: việc đã làm, việc tuần sau, vấn đề và rủi ro. Thường gửi trước buổi họp định kỳ."
+  },
+  {
+   "w": "予実",
+   "r": "よじつ",
+   "ro": "yojitsu",
+   "en": "plan vs. actual",
+   "vi": "Viết tắt của 予定と実績: so sánh kế hoạch với thực tế (ngày, công số). Ví dụ: 予実管理 = quản lý chênh lệch giữa dự kiến và thực tế."
+  },
+  {
+   "w": "未着手・進行中・完了",
+   "r": "みちゃくしゅ・しんこうちゅう・かんりょう",
+   "ro": "michakushu / shinkoochuu / kanryoo",
+   "en": "not started / in progress / done",
+   "vi": "Ba trạng thái cơ bản của công việc: chưa bắt đầu, đang làm, đã xong. Ngoài ra còn 保留 (tạm dừng) và 遅延 (bị chậm)."
+  },
+  {
+   "w": "遅延",
+   "r": "ちえん",
+   "ro": "chien",
+   "en": "delay",
+   "vi": "Trạng thái công việc chậm so với kế hoạch. Khi ghi 遅延 nên kèm số ngày chậm, nguyên nhân và cách khắc phục."
+  },
+  {
+   "w": "キーマイルストーン",
+   "ro": "kii mairusutoon",
+   "en": "key milestone",
+   "vi": "Mốc quan trọng của dự án (giao thiết kế, bắt đầu test tích hợp, nghiệm thu…). Báo cáo tuần nên cho biết các mốc này có bị ảnh hưởng không."
+  },
+  {
+   "w": "リスク",
+   "ro": "risuku",
+   "en": "risk",
+   "vi": "Việc chưa xảy ra nhưng có khả năng xảy ra và gây ảnh hưởng. Ví dụ: thành viên chủ chốt có thể nghỉ dài ngày."
+  },
+  {
+   "w": "課題",
+   "r": "かだい",
+   "ro": "kadai",
+   "en": "issue",
+   "vi": "Vấn đề đã xảy ra, cần xử lý. Ví dụ: môi trường test bị lỗi, khách chưa trả lời Q&A."
+  },
+  {
+   "w": "実績工数",
+   "r": "じっせきこうすう",
+   "ro": "jisseki koosuu",
+   "en": "actual effort",
+   "vi": "Công số thực tế đã bỏ ra. So với 予定工数 (công số dự kiến) để biết công việc tốn hơn hay ít hơn ước tính."
+  }
+ ],
+ "discuss": [
+  {
+   "jp": "週報で遅延を報告するとき、どんな情報を必ず書くべきだと思いますか。",
+   "vi": "Khi báo cáo việc chậm trong báo cáo tuần, theo bạn những thông tin nào nhất định phải ghi?"
+  },
+  {
+   "jp": "リスクと課題の違いを、自分のプロジェクトの例で説明してください。",
+   "vi": "Hãy giải thích sự khác nhau giữa rủi ro và vấn đề bằng ví dụ từ dự án của bạn."
+  },
+  {
+   "jp": "遅れを挽回するために、あなたのチームではどんな方法をとりますか。",
+   "vi": "Để gỡ lại tiến độ bị chậm, nhóm của bạn thường dùng những cách nào?"
+  }
+ ],
+ "grammar": [
+  {
+   "no": 1,
+   "p": "原因は〜ためです。",
+   "ro": "Gen'in wa 〜 tame desu.",
+   "vi": "Nguyên nhân là do …",
+   "form": "原因は、+ động từ/tính từ thể thường (thường là quá khứ) + ためです／danh từ + のためです",
+   "use": "Câu nêu nguyên nhân khách quan trong báo cáo (chậm tiến độ, lỗi, sự cố). Trang trọng, hợp với họp và văn bản gửi khách.",
+   "notes": [
+    "ため ở đây chỉ NGUYÊN NHÂN (= から nhưng trang trọng), khác ため chỉ mục đích.",
+    "Nên nêu sự việc khách quan, tránh đổ lỗi cho một cá nhân cụ thể.",
+    "Sau câu nguyên nhân nên nói ngay đối sách: 対策として、〜。"
+   ],
+   "ex": [
     {
-      "h": "Khi báo cáo tiến độ",
-      "items": [
-        {
-          "jp": "今週の作業はほぼ予定どおりに進みました。",
-          "ro": "Konshuu no sagyoo wa hobo yotei doori ni susumimashita.",
-          "vi": "Công việc tuần này đã tiến triển gần như đúng kế hoạch.",
-          "pt": "ほぼ = gần như. 予定どおりに = đúng như kế hoạch.",
-          "words": [
-            {
-              "w": "今週",
-              "r": "こんしゅう",
-              "ro": "konshuu",
-              "pos": "danh từ",
-              "vi": "tuần này"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "作業",
-              "r": "さぎょう",
-              "ro": "sagyoo",
-              "pos": "danh từ",
-              "vi": "công việc"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "ほぼ",
-              "ro": "hobo",
-              "pos": "phó từ",
-              "vi": "gần như"
-            },
-            {
-              "w": "予定",
-              "r": "よてい",
-              "ro": "yotei",
-              "pos": "danh từ",
-              "vi": "kế hoạch"
-            },
-            {
-              "w": "どおり",
-              "ro": "doori",
-              "pos": "hậu tố",
-              "vi": "đúng như"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "(biến thành trạng từ)"
-            },
-            {
-              "w": "進みました",
-              "r": "すすみました",
-              "ro": "susumimashita",
-              "pos": "động từ",
-              "base": "進む",
-              "vi": "đã tiến triển"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "設計書の作成は、全体の八割まで完了しています。",
-          "ro": "Sekkeisho no sakusei wa, zentai no hachiwari made kanryoo shite imasu.",
-          "vi": "Việc soạn tài liệu thiết kế đã hoàn thành được 80% tổng thể.",
-          "pt": "八割 = 80%. 完了しています = đang ở trạng thái đã hoàn thành.",
-          "words": [
-            {
-              "w": "設計書",
-              "r": "せっけいしょ",
-              "ro": "sekkeisho",
-              "pos": "danh từ",
-              "vi": "tài liệu thiết kế"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "作成",
-              "r": "さくせい",
-              "ro": "sakusei",
-              "pos": "danh từ",
-              "vi": "việc soạn, tạo"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "全体",
-              "r": "ぜんたい",
-              "ro": "zentai",
-              "pos": "danh từ",
-              "vi": "toàn bộ"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "八割",
-              "r": "はちわり",
-              "ro": "hachiwari",
-              "pos": "danh từ",
-              "vi": "80% (tám phần mười)"
-            },
-            {
-              "w": "まで",
-              "ro": "made",
-              "pos": "trợ từ",
-              "vi": "đến"
-            },
-            {
-              "w": "完了して",
-              "r": "かんりょうして",
-              "ro": "kanryoo shite",
-              "pos": "động từ",
-              "base": "完了する",
-              "vi": "hoàn thành"
-            },
-            {
-              "w": "います",
-              "ro": "imasu",
-              "pos": "động từ",
-              "base": "いる",
-              "vi": "đang (ở trạng thái)"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "翌週は、データ移行の準備に着手する予定です。",
-          "ro": "Yokushuu wa, deeta ikoo no junbi ni chakushu suru yotei desu.",
-          "vi": "Tuần kế tiếp, chúng tôi dự định bắt tay vào chuẩn bị chuyển đổi dữ liệu.",
-          "pt": "翌週 = tuần kế tiếp (văn viết của 来週). 着手する = bắt tay vào làm.",
-          "words": [
-            {
-              "w": "翌週",
-              "r": "よくしゅう",
-              "ro": "yokushuu",
-              "pos": "danh từ",
-              "vi": "tuần kế tiếp"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "データ",
-              "ro": "deeta",
-              "pos": "danh từ",
-              "vi": "dữ liệu"
-            },
-            {
-              "w": "移行",
-              "r": "いこう",
-              "ro": "ikoo",
-              "pos": "danh từ",
-              "vi": "chuyển đổi (migration)"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "準備",
-              "r": "じゅんび",
-              "ro": "junbi",
-              "pos": "danh từ",
-              "vi": "chuẩn bị"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "chỉ đối tượng"
-            },
-            {
-              "w": "着手する",
-              "r": "ちゃくしゅする",
-              "ro": "chakushu suru",
-              "pos": "động từ",
-              "vi": "bắt tay vào"
-            },
-            {
-              "w": "予定",
-              "r": "よてい",
-              "ro": "yotei",
-              "pos": "danh từ",
-              "vi": "dự định"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
+     "jp": "遅延の原因は、テスト環境の構築に時間がかかったためです。",
+     "ro": "Chien no gen'in wa, tesuto kankyoo no koochiku ni jikan ga kakatta tame desu.",
+     "vi": "Nguyên nhân chậm trễ là do việc dựng môi trường test mất nhiều thời gian.",
+     "pt": "遅延の原因は làm chủ đề; vế 時間がかかった ở thể quá khứ thường + ためです.",
+     "words": [
+      {
+       "w": "遅延",
+       "r": "ちえん",
+       "ro": "chien",
+       "pos": "danh từ",
+       "vi": "sự chậm trễ"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "原因",
+       "r": "げんいん",
+       "ro": "gen'in",
+       "pos": "danh từ",
+       "vi": "nguyên nhân"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "テスト",
+       "ro": "tesuto",
+       "pos": "danh từ",
+       "vi": "kiểm thử"
+      },
+      {
+       "w": "環境",
+       "r": "かんきょう",
+       "ro": "kankyoo",
+       "pos": "danh từ",
+       "vi": "môi trường"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "構築",
+       "r": "こうちく",
+       "ro": "koochiku",
+       "pos": "danh từ",
+       "vi": "xây dựng, dựng"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "cho (việc)"
+      },
+      {
+       "w": "時間",
+       "r": "じかん",
+       "ro": "jikan",
+       "pos": "danh từ",
+       "vi": "thời gian"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "かかった",
+       "ro": "kakatta",
+       "pos": "động từ",
+       "base": "かかる",
+       "vi": "đã tốn (thời gian)"
+      },
+      {
+       "w": "ため",
+       "ro": "tame",
+       "pos": "danh từ",
+       "vi": "vì, do (chỉ nguyên nhân)"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     },
     {
-      "h": "Khi báo chậm trễ, rủi ro và cách khắc phục",
-      "items": [
-        {
-          "jp": "この作業は、予定より一日遅れています。",
-          "ro": "Kono sagyoo wa, yotei yori ichinichi okurete imasu.",
-          "vi": "Công việc này đang chậm một ngày so với kế hoạch.",
-          "pt": "予定より = so với kế hoạch. Nói rõ số ngày chậm.",
-          "words": [
-            {
-              "w": "この",
-              "ro": "kono",
-              "pos": "đại từ",
-              "vi": "này"
-            },
-            {
-              "w": "作業",
-              "r": "さぎょう",
-              "ro": "sagyoo",
-              "pos": "danh từ",
-              "vi": "công việc"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "予定",
-              "r": "よてい",
-              "ro": "yotei",
-              "pos": "danh từ",
-              "vi": "kế hoạch"
-            },
-            {
-              "w": "より",
-              "ro": "yori",
-              "pos": "trợ từ",
-              "vi": "so với"
-            },
-            {
-              "w": "一日",
-              "r": "いちにち",
-              "ro": "ichinichi",
-              "pos": "danh từ",
-              "vi": "một ngày"
-            },
-            {
-              "w": "遅れて",
-              "r": "おくれて",
-              "ro": "okurete",
-              "pos": "động từ",
-              "base": "遅れる",
-              "vi": "bị chậm"
-            },
-            {
-              "w": "います",
-              "ro": "imasu",
-              "pos": "động từ",
-              "base": "いる",
-              "vi": "đang (thể tiếp diễn)"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "週末に出勤して、遅れを挽回する予定です。",
-          "ro": "Shuumatsu ni shukkin shite, okure o bankai suru yotei desu.",
-          "vi": "Chúng tôi dự định đi làm vào cuối tuần để gỡ lại phần chậm trễ.",
-          "pt": "週末に出勤する = đi làm cuối tuần. 挽回する = gỡ lại.",
-          "words": [
-            {
-              "w": "週末",
-              "r": "しゅうまつ",
-              "ro": "shuumatsu",
-              "pos": "danh từ",
-              "vi": "cuối tuần"
-            },
-            {
-              "w": "に",
-              "ro": "ni",
-              "pos": "trợ từ",
-              "vi": "vào (thời điểm)"
-            },
-            {
-              "w": "出勤して",
-              "r": "しゅっきんして",
-              "ro": "shukkin shite",
-              "pos": "động từ",
-              "base": "出勤する",
-              "vi": "đi làm"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "遅れ",
-              "r": "おくれ",
-              "ro": "okure",
-              "pos": "danh từ",
-              "vi": "sự chậm trễ"
-            },
-            {
-              "w": "を",
-              "ro": "o",
-              "pos": "trợ từ",
-              "vi": "chỉ tân ngữ"
-            },
-            {
-              "w": "挽回する",
-              "r": "ばんかいする",
-              "ro": "bankai suru",
-              "pos": "động từ",
-              "vi": "gỡ lại"
-            },
-            {
-              "w": "予定",
-              "r": "よてい",
-              "ro": "yotei",
-              "pos": "danh từ",
-              "vi": "dự định"
-            },
-            {
-              "w": "です",
-              "ro": "desu",
-              "pos": "trợ động từ",
-              "vi": "là"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        },
-        {
-          "jp": "リスクとしては、テストデータの準備が間に合わない可能性があります。",
-          "ro": "Risuku to shite wa, tesuto deeta no junbi ga maniawanai kanoosei ga arimasu.",
-          "vi": "Về rủi ro, có khả năng việc chuẩn bị dữ liệu test sẽ không kịp.",
-          "pt": "〜としては = về mặt …; 可能性があります dùng để nêu rủi ro (việc chưa xảy ra).",
-          "words": [
-            {
-              "w": "リスク",
-              "ro": "risuku",
-              "pos": "danh từ",
-              "vi": "rủi ro (risk)"
-            },
-            {
-              "w": "として",
-              "ro": "to shite",
-              "pos": "trợ từ",
-              "vi": "với tư cách là, về mặt"
-            },
-            {
-              "w": "は",
-              "ro": "wa",
-              "pos": "trợ từ",
-              "vi": "đánh dấu chủ đề"
-            },
-            {
-              "w": "、",
-              "pos": "dấu câu"
-            },
-            {
-              "w": "テスト",
-              "ro": "tesuto",
-              "pos": "danh từ",
-              "vi": "kiểm thử"
-            },
-            {
-              "w": "データ",
-              "ro": "deeta",
-              "pos": "danh từ",
-              "vi": "dữ liệu"
-            },
-            {
-              "w": "の",
-              "ro": "no",
-              "pos": "trợ từ",
-              "vi": "của"
-            },
-            {
-              "w": "準備",
-              "r": "じゅんび",
-              "ro": "junbi",
-              "pos": "danh từ",
-              "vi": "chuẩn bị"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "間に合わない",
-              "r": "まにあわない",
-              "ro": "maniawanai",
-              "pos": "động từ",
-              "base": "間に合う",
-              "vi": "không kịp"
-            },
-            {
-              "w": "可能性",
-              "r": "かのうせい",
-              "ro": "kanoosei",
-              "pos": "danh từ",
-              "vi": "khả năng"
-            },
-            {
-              "w": "が",
-              "ro": "ga",
-              "pos": "trợ từ",
-              "vi": "chỉ chủ ngữ"
-            },
-            {
-              "w": "あります",
-              "ro": "arimasu",
-              "pos": "động từ",
-              "base": "ある",
-              "vi": "có"
-            },
-            {
-              "w": "。",
-              "pos": "dấu câu"
-            }
-          ]
-        }
-      ]
+     "jp": "作業が遅れている原因は、外部APIの仕様変更があったためです。",
+     "ro": "Sagyoo ga okurete iru gen'in wa, gaibu API no shiyoo henkoo ga atta tame desu.",
+     "vi": "Nguyên nhân công việc bị chậm là do đặc tả của API bên ngoài đã bị thay đổi.",
+     "pt": "Mệnh đề 作業が遅れている bổ nghĩa cho 原因. 仕様変更があった = đã có thay đổi đặc tả.",
+     "words": [
+      {
+       "w": "作業",
+       "r": "さぎょう",
+       "ro": "sagyoo",
+       "pos": "danh từ",
+       "vi": "công việc"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "遅れて",
+       "r": "おくれて",
+       "ro": "okurete",
+       "pos": "động từ",
+       "base": "遅れる",
+       "vi": "bị chậm"
+      },
+      {
+       "w": "いる",
+       "ro": "iru",
+       "pos": "động từ",
+       "vi": "đang (thể tiếp diễn)"
+      },
+      {
+       "w": "原因",
+       "r": "げんいん",
+       "ro": "gen'in",
+       "pos": "danh từ",
+       "vi": "nguyên nhân"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "外部",
+       "r": "がいぶ",
+       "ro": "gaibu",
+       "pos": "danh từ",
+       "vi": "bên ngoài"
+      },
+      {
+       "w": "API",
+       "ro": "API",
+       "pos": "danh từ",
+       "vi": "API"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "仕様変更",
+       "r": "しようへんこう",
+       "ro": "shiyoo henkoo",
+       "pos": "danh từ",
+       "vi": "thay đổi đặc tả"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "あった",
+       "ro": "atta",
+       "pos": "động từ",
+       "base": "ある",
+       "vi": "đã có"
+      },
+      {
+       "w": "ため",
+       "ro": "tame",
+       "pos": "danh từ",
+       "vi": "vì, do (chỉ nguyên nhân)"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
     }
-  ],
-  "vocab": [
+   ]
+  },
+  {
+   "no": 2,
+   "p": "以上で報告を終わります。",
+   "ro": "Ijoo de hookoku o owarimasu.",
+   "vi": "Phần báo cáo của tôi đến đây là hết.",
+   "form": "(Nội dung báo cáo) + 以上で報告を終わります。",
+   "use": "Câu kết thúc phần báo cáo trong họp, báo hiệu cho người nghe rằng có thể đặt câu hỏi hoặc chuyển sang phần khác.",
+   "notes": [
+    "以上 = những điều trên đây. Trang trọng hơn: 以上でご報告を終わらせていただきます。",
+    "Thường đặt câu hỏi trước hoặc sau: 何かご質問はございますか。",
+    "Trong email, chỉ cần viết 以上 ở dòng cuối để báo hết nội dung."
+   ],
+   "ex": [
     {
+     "jp": "来週の予定は、結合テストの準備です。以上で報告を終わります。",
+     "ro": "Raishuu no yotei wa, ketsugoo tesuto no junbi desu. Ijoo de hookoku o owarimasu.",
+     "vi": "Kế hoạch tuần sau là chuẩn bị kiểm thử tích hợp. Phần báo cáo của tôi đến đây là hết.",
+     "pt": "Câu đầu nói kế hoạch tuần sau, câu sau là câu kết cố định của báo cáo.",
+     "words": [
+      {
+       "w": "来週",
+       "r": "らいしゅう",
+       "ro": "raishuu",
+       "pos": "danh từ",
+       "vi": "tuần sau"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "ro": "yotei",
+       "pos": "danh từ",
+       "vi": "kế hoạch, dự định"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "結合",
+       "r": "けつごう",
+       "ro": "ketsugoo",
+       "pos": "danh từ",
+       "vi": "tích hợp, kết hợp"
+      },
+      {
+       "w": "テスト",
+       "ro": "tesuto",
+       "pos": "danh từ",
+       "vi": "kiểm thử"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "準備",
+       "r": "じゅんび",
+       "ro": "junbi",
+       "pos": "danh từ",
+       "vi": "chuẩn bị"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "以上",
+       "r": "いじょう",
+       "ro": "ijoo",
+       "pos": "danh từ",
+       "vi": "những điều trên đây"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ từ",
+       "vi": "với (đến đây)"
+      },
+      {
+       "w": "報告",
+       "r": "ほうこく",
+       "ro": "hookoku",
+       "pos": "danh từ",
+       "vi": "báo cáo"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ tân ngữ"
+      },
+      {
+       "w": "終わります",
+       "r": "おわります",
+       "ro": "owarimasu",
+       "pos": "động từ",
+       "base": "終わる",
+       "vi": "kết thúc"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "何かご質問はございますか。なければ、以上で報告を終わります。",
+     "ro": "Nanika goshitsumon wa gozaimasu ka. Nakereba, ijoo de hookoku o owarimasu.",
+     "vi": "Quý vị có câu hỏi gì không ạ? Nếu không có thì phần báo cáo của tôi xin kết thúc tại đây.",
+     "pt": "ございますか là cách hỏi trang trọng của ありますか. なければ = nếu không có.",
+     "words": [
+      {
+       "w": "何か",
+       "r": "なにか",
+       "ro": "nanika",
+       "pos": "đại từ",
+       "vi": "điều gì đó"
+      },
+      {
+       "w": "ご質問",
+       "r": "ごしつもん",
+       "ro": "goshitsumon",
+       "pos": "danh từ",
+       "vi": "câu hỏi (kính ngữ)"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "ございます",
+       "ro": "gozaimasu",
+       "pos": "động từ",
+       "base": "ござる",
+       "vi": "có (thể trang trọng của あります)"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "pos": "trợ từ",
+       "vi": "nghi vấn"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "なければ",
+       "ro": "nakereba",
+       "pos": "tính từ い",
+       "base": "ない",
+       "vi": "nếu không có"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "以上",
+       "r": "いじょう",
+       "ro": "ijoo",
+       "pos": "danh từ",
+       "vi": "những điều trên đây"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ từ",
+       "vi": "với (đến đây)"
+      },
+      {
+       "w": "報告",
+       "r": "ほうこく",
+       "ro": "hookoku",
+       "pos": "danh từ",
+       "vi": "báo cáo"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ tân ngữ"
+      },
+      {
+       "w": "終わります",
+       "r": "おわります",
+       "ro": "owarimasu",
+       "pos": "động từ",
+       "base": "終わる",
+       "vi": "kết thúc"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "p": "〜後で大事になる",
+   "ro": "〜 ato de oogoto ni naru",
+   "vi": "(Nếu …) thì về sau sẽ thành chuyện lớn",
+   "form": "Động từ thể từ điển/thể ない + と／ば、+ 後で大事になる",
+   "use": "Cảnh báo rằng một vấn đề nhỏ nếu bỏ qua bây giờ thì sau này sẽ gây hậu quả nghiêm trọng. Hay dùng khi nhắc nhở về báo cáo, test, xác nhận đặc tả.",
+   "notes": [
+    "大事 ở đây đọc là おおごと (chuyện lớn, rắc rối nghiêm trọng), khác だいじ (quan trọng).",
+    "Thường đi với vế điều kiện: 放っておくと, 後回しにすると, 報告しないと…",
+    "Có thể nói mềm hơn: 後で大事になるおそれがあります／大事になりかねません."
+   ],
+   "ex": [
+    {
+     "jp": "小さなバグでも放っておくと、後で大事になります。",
+     "ro": "Chiisana bagu demo hootte oku to, ato de oogoto ni narimasu.",
+     "vi": "Dù chỉ là lỗi nhỏ, nếu bỏ mặc thì sau này sẽ thành chuyện lớn.",
+     "pt": "〜ておく = để nguyên như vậy; 放っておくと = hễ bỏ mặc thì. 大事 đọc おおごと.",
+     "words": [
+      {
+       "w": "小さな",
+       "r": "ちいさな",
+       "ro": "chiisana",
+       "pos": "tính từ な",
+       "vi": "nhỏ"
+      },
+      {
+       "w": "バグ",
+       "ro": "bagu",
+       "pos": "danh từ",
+       "vi": "lỗi (bug)"
+      },
+      {
+       "w": "でも",
+       "ro": "demo",
+       "pos": "trợ từ",
+       "vi": "dù là, ngay cả"
+      },
+      {
+       "w": "放って",
+       "r": "ほうって",
+       "ro": "hootte",
+       "pos": "động từ",
+       "base": "放る",
+       "vi": "bỏ mặc"
+      },
+      {
+       "w": "おく",
+       "ro": "oku",
+       "pos": "động từ",
+       "vi": "để nguyên như vậy (〜ておく)"
+      },
+      {
+       "w": "と",
+       "ro": "to",
+       "pos": "trợ từ",
+       "vi": "hễ … thì"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "後で",
+       "r": "あとで",
+       "ro": "ato de",
+       "pos": "phó từ",
+       "vi": "sau này"
+      },
+      {
+       "w": "大事",
+       "r": "おおごと",
+       "ro": "oogoto",
+       "pos": "danh từ",
+       "vi": "chuyện lớn, rắc rối nghiêm trọng"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "(trở thành)"
+      },
+      {
+       "w": "なります",
+       "ro": "narimasu",
+       "pos": "động từ",
+       "base": "なる",
+       "vi": "trở thành"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "仕様の確認を後回しにすると、後で大事になるおそれがあります。",
+     "ro": "Shiyoo no kakunin o atomawashi ni suru to, ato de oogoto ni naru osore ga arimasu.",
+     "vi": "Nếu để việc xác nhận đặc tả lại sau thì có nguy cơ về sau sẽ thành chuyện lớn.",
+     "pt": "後回しにする = để lại làm sau. 〜おそれがあります = có nguy cơ, cách nói cảnh báo mềm.",
+     "words": [
+      {
+       "w": "仕様",
+       "r": "しよう",
+       "ro": "shiyoo",
+       "pos": "danh từ",
+       "vi": "đặc tả"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "確認",
+       "r": "かくにん",
+       "ro": "kakunin",
+       "pos": "danh từ",
+       "vi": "xác nhận"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ tân ngữ"
+      },
+      {
+       "w": "後回し",
+       "r": "あとまわし",
+       "ro": "atomawashi",
+       "pos": "danh từ",
+       "vi": "việc để lại làm sau"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "(thành)"
+      },
+      {
+       "w": "する",
+       "ro": "suru",
+       "pos": "động từ",
+       "vi": "làm"
+      },
+      {
+       "w": "と",
+       "ro": "to",
+       "pos": "trợ từ",
+       "vi": "hễ … thì"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "後で",
+       "r": "あとで",
+       "ro": "ato de",
+       "pos": "phó từ",
+       "vi": "sau này"
+      },
+      {
+       "w": "大事",
+       "r": "おおごと",
+       "ro": "oogoto",
+       "pos": "danh từ",
+       "vi": "chuyện lớn, rắc rối nghiêm trọng"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "(trở thành)"
+      },
+      {
+       "w": "なる",
+       "ro": "naru",
+       "pos": "động từ",
+       "vi": "trở thành"
+      },
+      {
+       "w": "おそれ",
+       "ro": "osore",
+       "pos": "danh từ",
+       "vi": "nguy cơ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "あります",
+       "ro": "arimasu",
+       "pos": "động từ",
+       "base": "ある",
+       "vi": "có"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "p": "今後は十分注意するようにします。",
+   "ro": "Kongo wa juubun chuui suru yoo ni shimasu.",
+   "vi": "Từ nay về sau tôi sẽ chú ý kỹ hơn.",
+   "form": "今後は + (十分) + động từ thể từ điển/thể ない + ようにします",
+   "use": "Lời hứa cải thiện sau khi xin lỗi vì sai sót. Thường đi ngay sau 申し訳ありません／申し訳ございません.",
+   "notes": [
+    "〜ようにする = cố gắng để việc gì đó trở thành thói quen, duy trì từ nay về sau.",
+    "Trang trọng hơn với khách: 今後はこのようなことがないよう、十分注意いたします。",
+    "Lời hứa có sức nặng hơn khi kèm biện pháp cụ thể (ví dụ: kiểm tra chéo trước khi gửi)."
+   ],
+   "ex": [
+    {
+     "jp": "ご迷惑をおかけして申し訳ありません。今後は十分注意するようにします。",
+     "ro": "Gomeiwaku o okake shite mooshiwake arimasen. Kongo wa juubun chuui suru yoo ni shimasu.",
+     "vi": "Thành thật xin lỗi vì đã gây phiền phức. Từ nay về sau tôi sẽ chú ý kỹ hơn.",
+     "pt": "おかけして là khiêm nhường ngữ của かけて (gây ra). Câu xin lỗi + câu hứa là cặp chuẩn.",
+     "words": [
+      {
+       "w": "ご迷惑",
+       "r": "ごめいわく",
+       "ro": "gomeiwaku",
+       "pos": "danh từ",
+       "vi": "sự phiền phức (kính ngữ)"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ tân ngữ"
+      },
+      {
+       "w": "おかけして",
+       "ro": "okake shite",
+       "pos": "động từ",
+       "base": "おかけする",
+       "vi": "gây ra (khiêm nhường ngữ 謙譲語 của かけて)"
+      },
+      {
+       "w": "申し訳ありません",
+       "r": "もうしわけありません",
+       "ro": "mooshiwake arimasen",
+       "pos": "cụm cố định",
+       "vi": "xin lỗi"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "今後",
+       "r": "こんご",
+       "ro": "kongo",
+       "pos": "danh từ",
+       "vi": "từ nay về sau"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "十分",
+       "r": "じゅうぶん",
+       "ro": "juubun",
+       "pos": "phó từ",
+       "vi": "đầy đủ, kỹ lưỡng"
+      },
+      {
+       "w": "注意する",
+       "r": "ちゅういする",
+       "ro": "chuui suru",
+       "pos": "động từ",
+       "vi": "chú ý"
+      },
+      {
+       "w": "ように",
+       "ro": "yoo ni",
+       "pos": "cụm cố định",
+       "vi": "sao cho (〜ようにする = cố gắng duy trì)"
+      },
+      {
+       "w": "します",
+       "ro": "shimasu",
+       "pos": "động từ",
+       "base": "する",
+       "vi": "làm"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "今後は、遅延が分かった時点ですぐに報告するようにします。",
+     "ro": "Kongo wa, chien ga wakatta jiten de sugu ni hookoku suru yoo ni shimasu.",
+     "vi": "Từ nay, hễ biết là bị chậm thì tôi sẽ báo cáo ngay tại thời điểm đó.",
+     "pt": "Biến thể của mẫu ④ với hành động cụ thể: 報告するようにします. 時点で = ngay tại thời điểm.",
+     "words": [
+      {
+       "w": "今後",
+       "r": "こんご",
+       "ro": "kongo",
+       "pos": "danh từ",
+       "vi": "từ nay về sau"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "遅延",
+       "r": "ちえん",
+       "ro": "chien",
+       "pos": "danh từ",
+       "vi": "sự chậm trễ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "分かった",
+       "r": "わかった",
+       "ro": "wakatta",
+       "pos": "động từ",
+       "base": "分かる",
+       "vi": "biết được"
+      },
+      {
+       "w": "時点",
+       "r": "じてん",
+       "ro": "jiten",
+       "pos": "danh từ",
+       "vi": "thời điểm"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "pos": "trợ từ",
+       "vi": "tại"
+      },
+      {
+       "w": "すぐに",
+       "ro": "sugu ni",
+       "pos": "phó từ",
+       "vi": "ngay"
+      },
+      {
+       "w": "報告する",
+       "r": "ほうこくする",
+       "ro": "hookoku suru",
+       "pos": "động từ",
+       "vi": "báo cáo"
+      },
+      {
+       "w": "ように",
+       "ro": "yoo ni",
+       "pos": "cụm cố định",
+       "vi": "sao cho (〜ようにする = cố gắng duy trì)"
+      },
+      {
+       "w": "します",
+       "ro": "shimasu",
+       "pos": "động từ",
+       "base": "する",
+       "vi": "làm"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dialog": {
+  "title": "Báo cáo tuần có một việc bị chậm",
+  "setting": "Họp định kỳ dự án hệ thống quản lý kho: chị Satō (PM phía khách) nghe anh Tuấn (PM công ty phát triển) báo cáo tuần.",
+  "lines": [
+   {
+    "sp": "佐藤",
+    "jp": "では、今週の週報をお願いします。",
+    "ro": "De wa, konshuu no shuuhoo o onegai shimasu.",
+    "vi": "Vậy, xin mời anh báo cáo tuần này.",
+    "pt": "週報をお願いします = nhờ trình bày báo cáo tuần.",
+    "words": [
+     {
+      "w": "では",
+      "ro": "de wa",
+      "pos": "liên từ",
+      "vi": "vậy thì"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "今週",
+      "r": "こんしゅう",
+      "ro": "konshuu",
+      "pos": "danh từ",
+      "vi": "tuần này"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
       "w": "週報",
       "r": "しゅうほう",
       "ro": "shuuhoo",
-      "vi": "báo cáo tuần",
-      "en": "weekly report"
-    },
-    {
-      "w": "週次",
-      "r": "しゅうじ",
-      "ro": "shuuji",
-      "vi": "hằng tuần, theo tuần",
-      "en": "weekly"
-    },
-    {
-      "w": "はかどる",
-      "ro": "hakadoru",
-      "vi": "(công việc) tiến triển trôi chảy"
-    },
-    {
-      "w": "作業実績",
-      "r": "さぎょうじっせき",
-      "ro": "sagyoo jisseki",
-      "vi": "kết quả công việc thực tế",
-      "en": "actual work"
-    },
-    {
-      "w": "作業予定",
-      "r": "さぎょうよてい",
-      "ro": "sagyoo yotei",
-      "vi": "kế hoạch công việc",
-      "en": "planned work"
-    },
-    {
-      "w": "作業分類",
-      "r": "さぎょうぶんるい",
-      "ro": "sagyoo bunrui",
-      "vi": "phân loại công việc",
-      "en": "work category"
-    },
-    {
-      "w": "進行中",
-      "r": "しんこうちゅう",
-      "ro": "shinkoochuu",
-      "vi": "đang tiến hành",
-      "en": "in progress"
-    },
-    {
-      "w": "未着手",
-      "r": "みちゃくしゅ",
-      "ro": "michakushu",
-      "vi": "chưa bắt đầu",
-      "en": "not started"
-    },
-    {
-      "w": "完了",
-      "r": "かんりょう",
-      "ro": "kanryoo",
-      "vi": "hoàn thành",
-      "en": "done"
-    },
-    {
-      "w": "遅延",
-      "r": "ちえん",
-      "ro": "chien",
-      "vi": "chậm trễ",
-      "en": "delay"
-    },
-    {
-      "w": "保留",
-      "r": "ほりゅう",
-      "ro": "horyuu",
-      "vi": "tạm dừng, treo lại",
-      "en": "on hold"
-    },
-    {
-      "w": "データマッピング",
-      "ro": "deeta mappingu",
-      "vi": "ánh xạ dữ liệu (giữa hệ thống cũ và mới)",
-      "en": "data mapping"
-    },
-    {
-      "w": "最終検査",
-      "r": "さいしゅうけんさ",
-      "ro": "saishuu kensa",
-      "vi": "kiểm tra cuối cùng",
-      "en": "final inspection"
-    },
-    {
-      "w": "課題",
-      "r": "かだい",
-      "ro": "kadai",
-      "vi": "vấn đề (đã xảy ra, cần xử lý)",
-      "en": "issue"
-    },
-    {
-      "w": "リスク",
-      "ro": "risuku",
-      "vi": "rủi ro (chưa xảy ra)",
-      "en": "risk"
-    },
-    {
-      "w": "解決策",
-      "r": "かいけつさく",
-      "ro": "kaiketsusaku",
-      "vi": "giải pháp",
-      "en": "solution"
-    },
-    {
-      "w": "欠勤",
-      "r": "けっきん",
-      "ro": "kekkin",
-      "vi": "nghỉ làm",
-      "en": "absence"
-    },
-    {
-      "w": "割り当てる",
-      "r": "わりあてる",
-      "ro": "wariateru",
-      "vi": "phân công, phân bổ",
-      "en": "assign"
-    },
-    {
-      "w": "週末に出勤する",
-      "r": "しゅうまつにしゅっきんする",
-      "ro": "shuumatsu ni shukkin suru",
-      "vi": "đi làm vào cuối tuần",
-      "en": "work on the weekend"
-    },
-    {
-      "w": "類似",
-      "r": "るいじ",
-      "ro": "ruiji",
-      "vi": "tương tự",
-      "en": "similar"
-    },
-    {
-      "w": "挽回する",
-      "r": "ばんかいする",
-      "ro": "bankai suru",
-      "vi": "gỡ lại, lấy lại (tiến độ)",
-      "en": "recover"
-    },
-    {
-      "w": "解消する",
-      "r": "かいしょうする",
-      "ro": "kaishoo suru",
-      "vi": "giải quyết, xóa bỏ (tình trạng)",
-      "en": "resolve"
-    },
-    {
-      "w": "記載",
-      "r": "きさい",
-      "ro": "kisai",
-      "vi": "ghi (vào tài liệu)",
-      "en": "entry, description"
-    },
-    {
-      "w": "並行",
-      "r": "へいこう",
-      "ro": "heikoo",
-      "vi": "song song",
-      "en": "parallel"
-    },
-    {
-      "w": "キーマイルストーン",
-      "ro": "kii mairusutoon",
-      "vi": "mốc quan trọng",
-      "en": "key milestone"
-    },
-    {
-      "w": "フォローアップ",
-      "ro": "foroo appu",
-      "vi": "theo dõi, hỗ trợ tiếp",
-      "en": "follow-up"
-    },
-    {
-      "w": "定例会議",
-      "r": "ていれいかいぎ",
-      "ro": "teirei kaigi",
-      "vi": "họp định kỳ",
-      "en": "regular meeting"
-    },
-    {
-      "w": "実績工数",
-      "r": "じっせきこうすう",
-      "ro": "jisseki koosuu",
-      "vi": "công số thực tế",
-      "en": "actual effort"
-    },
-    {
-      "w": "予定工数",
-      "r": "よていこうすう",
-      "ro": "yotei koosuu",
-      "vi": "công số dự kiến",
-      "en": "planned effort"
-    },
-    {
-      "w": "翌週",
-      "r": "よくしゅう",
-      "ro": "yokushuu",
-      "vi": "tuần kế tiếp",
-      "en": "following week"
-    },
-    {
-      "w": "立案",
-      "r": "りつあん",
-      "ro": "ritsuan",
-      "vi": "lập (kế hoạch, phương án)",
-      "en": "planning"
-    },
-    {
-      "w": "影響度",
-      "r": "えいきょうど",
-      "ro": "eikyoodo",
-      "vi": "mức độ ảnh hưởng",
-      "en": "impact level"
-    },
-    {
-      "w": "大事",
-      "r": "おおごと",
-      "ro": "oogoto",
-      "vi": "chuyện lớn, rắc rối nghiêm trọng"
-    },
-    {
-      "w": "原因",
-      "r": "げんいん",
-      "ro": "gen'in",
-      "vi": "nguyên nhân",
-      "en": "cause"
-    },
-    {
-      "w": "予実",
-      "r": "よじつ",
-      "ro": "yojitsu",
-      "vi": "dự kiến và thực tế",
-      "en": "plan vs. actual"
-    },
-    {
-      "w": "障害",
-      "r": "しょうがい",
-      "ro": "shoogai",
-      "vi": "sự cố (hệ thống)",
-      "en": "failure"
-    },
-    {
-      "w": "見込み",
-      "r": "みこみ",
-      "ro": "mikomi",
-      "vi": "triển vọng, dự kiến",
-      "en": "prospect"
-    },
-    {
+      "pos": "danh từ",
+      "vi": "báo cáo tuần"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ tân ngữ"
+     },
+     {
+      "w": "お願いします",
+      "r": "おねがいします",
+      "ro": "onegai shimasu",
+      "pos": "động từ",
+      "base": "お願いする",
+      "vi": "xin nhờ"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "トゥアン",
+    "jp": "はい。在庫管理画面の単体テストは、予定どおり完了しました。",
+    "ro": "Hai. Zaiko kanri gamen no tantai tesuto wa, yotei doori kanryoo shimashita.",
+    "vi": "Vâng. Kiểm thử đơn vị của màn hình quản lý tồn kho đã hoàn thành đúng kế hoạch.",
+    "pt": "予定どおり = đúng như kế hoạch. Mở đầu bằng việc đã xong rồi mới đến việc có vấn đề.",
+    "words": [
+     {
+      "w": "はい",
+      "ro": "hai",
+      "pos": "cụm cố định",
+      "vi": "vâng"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "在庫",
+      "r": "ざいこ",
+      "ro": "zaiko",
+      "pos": "danh từ",
+      "vi": "tồn kho"
+     },
+     {
+      "w": "管理",
+      "r": "かんり",
+      "ro": "kanri",
+      "pos": "danh từ",
+      "vi": "quản lý"
+     },
+     {
+      "w": "画面",
+      "r": "がめん",
+      "ro": "gamen",
+      "pos": "danh từ",
+      "vi": "màn hình"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "単体",
+      "r": "たんたい",
+      "ro": "tantai",
+      "pos": "danh từ",
+      "vi": "đơn vị (unit)"
+     },
+     {
+      "w": "テスト",
+      "ro": "tesuto",
+      "pos": "danh từ",
+      "vi": "kiểm thử"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "予定",
+      "r": "よてい",
+      "ro": "yotei",
+      "pos": "danh từ",
+      "vi": "kế hoạch"
+     },
+     {
+      "w": "どおり",
+      "ro": "doori",
+      "pos": "hậu tố",
+      "vi": "đúng như"
+     },
+     {
+      "w": "完了しました",
+      "r": "かんりょうしました",
+      "ro": "kanryoo shimashita",
+      "pos": "động từ",
+      "base": "完了する",
+      "vi": "đã hoàn thành"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "順調ですね。入荷機能のほうはどうですか。",
+    "ro": "Junchoo desu ne. Nyuuka kinoo no hoo wa doo desu ka.",
+    "vi": "Thuận lợi nhỉ. Còn phần chức năng nhập hàng thì thế nào?",
+    "pt": "〜のほうはどうですか = còn phần … thì sao.",
+    "words": [
+     {
       "w": "順調",
       "r": "じゅんちょう",
       "ro": "junchoo",
-      "vi": "thuận lợi, suôn sẻ",
-      "en": "on track"
-    },
-    {
-      "w": "ガントチャート",
-      "ro": "ganto chaato",
-      "vi": "biểu đồ Gantt",
-      "en": "Gantt chart"
-    },
-    {
-      "w": "単体テスト",
-      "r": "たんたいテスト",
-      "ro": "tantai tesuto",
-      "vi": "kiểm thử đơn vị",
-      "en": "unit test"
-    },
-    {
-      "w": "結合テスト",
-      "r": "けつごうテスト",
-      "ro": "ketsugoo tesuto",
-      "vi": "kiểm thử tích hợp",
-      "en": "integration test"
-    }
-  ],
-  "tips": [
-    "Khi có việc chậm, hãy ghi 遅延 ngay trong báo cáo tuần, kèm ba thông tin: chậm bao nhiêu ngày, nguyên nhân (原因は〜ためです) và đối sách cùng ngày dự kiến xong. Khách Nhật coi trọng việc báo sớm (早めの報告) hơn là việc không bao giờ chậm.",
-    "Báo cáo theo thứ tự: kết luận trước (đúng tiến độ hay chậm), chi tiết sau. Kết thúc bằng 以上で報告を終わります và hỏi 何かご質問はございますか để khách dễ đặt câu hỏi.",
-    "Khi bị khách nhắc nhở, đừng giải thích dài dòng để bào chữa. Xin lỗi ngắn gọn (申し訳ありません), hứa cải thiện (今後は十分注意するようにします) và nêu biện pháp cụ thể sẽ làm."
+      "pos": "tính từ な",
+      "vi": "thuận lợi"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "lịch sự"
+     },
+     {
+      "w": "ね",
+      "ro": "ne",
+      "pos": "trợ từ",
+      "vi": "nhỉ"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "入荷",
+      "r": "にゅうか",
+      "ro": "nyuuka",
+      "pos": "danh từ",
+      "vi": "nhập hàng"
+     },
+     {
+      "w": "機能",
+      "r": "きのう",
+      "ro": "kinoo",
+      "pos": "danh từ",
+      "vi": "chức năng"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "ほう",
+      "ro": "hoo",
+      "pos": "danh từ",
+      "vi": "phía, phần"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "どう",
+      "ro": "doo",
+      "pos": "phó từ",
+      "vi": "thế nào"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "lịch sự"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "pos": "trợ từ",
+      "vi": "nghi vấn"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "トゥアン",
+    "jp": "入荷機能の結合テストは二日遅れています。原因は、テストサーバーに障害が発生したためです。",
+    "ro": "Nyuuka kinoo no ketsugoo tesuto wa futsuka okurete imasu. Gen'in wa, tesuto saabaa ni shoogai ga hassei shita tame desu.",
+    "vi": "Kiểm thử tích hợp của chức năng nhập hàng đang chậm hai ngày. Nguyên nhân là do máy chủ test bị sự cố.",
+    "pt": "Mẫu ①: 原因は、〜が発生したためです — báo nguyên nhân khách quan.",
+    "words": [
+     {
+      "w": "入荷",
+      "r": "にゅうか",
+      "ro": "nyuuka",
+      "pos": "danh từ",
+      "vi": "nhập hàng"
+     },
+     {
+      "w": "機能",
+      "r": "きのう",
+      "ro": "kinoo",
+      "pos": "danh từ",
+      "vi": "chức năng"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "結合",
+      "r": "けつごう",
+      "ro": "ketsugoo",
+      "pos": "danh từ",
+      "vi": "tích hợp, kết hợp"
+     },
+     {
+      "w": "テスト",
+      "ro": "tesuto",
+      "pos": "danh từ",
+      "vi": "kiểm thử"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "二日",
+      "r": "ふつか",
+      "ro": "futsuka",
+      "pos": "danh từ",
+      "vi": "hai ngày"
+     },
+     {
+      "w": "遅れて",
+      "r": "おくれて",
+      "ro": "okurete",
+      "pos": "động từ",
+      "base": "遅れる",
+      "vi": "bị chậm"
+     },
+     {
+      "w": "います",
+      "ro": "imasu",
+      "pos": "động từ",
+      "base": "いる",
+      "vi": "đang (thể tiếp diễn)"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "原因",
+      "r": "げんいん",
+      "ro": "gen'in",
+      "pos": "danh từ",
+      "vi": "nguyên nhân"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "テスト",
+      "ro": "tesuto",
+      "pos": "danh từ",
+      "vi": "kiểm thử"
+     },
+     {
+      "w": "サーバー",
+      "ro": "saabaa",
+      "pos": "danh từ",
+      "vi": "máy chủ (server)"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "ở"
+     },
+     {
+      "w": "障害",
+      "r": "しょうがい",
+      "ro": "shoogai",
+      "pos": "danh từ",
+      "vi": "sự cố"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "pos": "trợ từ",
+      "vi": "chỉ chủ ngữ"
+     },
+     {
+      "w": "発生した",
+      "r": "はっせいした",
+      "ro": "hassei shita",
+      "pos": "động từ",
+      "base": "発生する",
+      "vi": "đã phát sinh"
+     },
+     {
+      "w": "ため",
+      "ro": "tame",
+      "pos": "danh từ",
+      "vi": "vì, do (chỉ nguyên nhân)"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "là"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "挽回の見込みはありますか。",
+    "ro": "Bankai no mikomi wa arimasu ka.",
+    "vi": "Có triển vọng gỡ lại tiến độ không?",
+    "pt": "挽回の見込み = khả năng/triển vọng gỡ lại tiến độ.",
+    "words": [
+     {
+      "w": "挽回",
+      "r": "ばんかい",
+      "ro": "bankai",
+      "pos": "danh từ",
+      "vi": "việc gỡ lại (tiến độ)"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "見込み",
+      "r": "みこみ",
+      "ro": "mikomi",
+      "pos": "danh từ",
+      "vi": "triển vọng, dự kiến"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "あります",
+      "ro": "arimasu",
+      "pos": "động từ",
+      "base": "ある",
+      "vi": "có"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "pos": "trợ từ",
+      "vi": "nghi vấn"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "トゥアン",
+    "jp": "はい。類似の機能を担当したメンバーを一人割り当てて、来週中に解消する予定です。",
+    "ro": "Hai. Ruiji no kinoo o tantoo shita menbaa o hitori wariatete, raishuuchuu ni kaishoo suru yotei desu.",
+    "vi": "Có ạ. Chúng tôi sẽ phân công thêm một thành viên từng phụ trách chức năng tương tự và dự kiến giải quyết xong chậm trễ trong tuần sau.",
+    "pt": "Nêu đối sách cụ thể: 割り当てて (phân công) + 解消する予定です (dự kiến xóa được chậm trễ).",
+    "words": [
+     {
+      "w": "はい",
+      "ro": "hai",
+      "pos": "cụm cố định",
+      "vi": "vâng, có"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "類似",
+      "r": "るいじ",
+      "ro": "ruiji",
+      "pos": "danh từ",
+      "vi": "tương tự"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "pos": "trợ từ",
+      "vi": "của"
+     },
+     {
+      "w": "機能",
+      "r": "きのう",
+      "ro": "kinoo",
+      "pos": "danh từ",
+      "vi": "chức năng"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ tân ngữ"
+     },
+     {
+      "w": "担当した",
+      "r": "たんとうした",
+      "ro": "tantoo shita",
+      "pos": "động từ",
+      "base": "担当する",
+      "vi": "đã phụ trách"
+     },
+     {
+      "w": "メンバー",
+      "ro": "menbaa",
+      "pos": "danh từ",
+      "vi": "thành viên (member)"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ tân ngữ"
+     },
+     {
+      "w": "一人",
+      "r": "ひとり",
+      "ro": "hitori",
+      "pos": "danh từ",
+      "vi": "một người"
+     },
+     {
+      "w": "割り当てて",
+      "r": "わりあてて",
+      "ro": "wariatete",
+      "pos": "động từ",
+      "base": "割り当てる",
+      "vi": "phân công"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "来週中",
+      "r": "らいしゅうちゅう",
+      "ro": "raishuuchuu",
+      "pos": "danh từ",
+      "vi": "trong tuần sau"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "chỉ thời điểm"
+     },
+     {
+      "w": "解消する",
+      "r": "かいしょうする",
+      "ro": "kaishoo suru",
+      "pos": "động từ",
+      "vi": "giải quyết, xóa bỏ (tình trạng chậm)"
+     },
+     {
+      "w": "予定",
+      "r": "よてい",
+      "ro": "yotei",
+      "pos": "danh từ",
+      "vi": "dự định"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "pos": "trợ động từ",
+      "vi": "là"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "分かりました。ただ、週報では「進行中」になっていましたね。",
+    "ro": "Wakarimashita. Tada, shuuhoo de wa \"shinkoochuu\" ni natte imashita ne.",
+    "vi": "Tôi hiểu rồi. Có điều, trong báo cáo tuần thì mục này lại đang ghi là \"đang tiến hành\" nhỉ.",
+    "pt": "〜になっていました = (trong tài liệu) đang được ghi là … ね thể hiện người nói nhận ra và muốn xác nhận.",
+    "words": [
+     {
+      "w": "分かりました",
+      "r": "わかりました",
+      "ro": "wakarimashita",
+      "pos": "động từ",
+      "base": "分かる",
+      "vi": "tôi hiểu rồi"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "ただ",
+      "ro": "tada",
+      "pos": "liên từ",
+      "vi": "có điều"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "週報",
+      "r": "しゅうほう",
+      "ro": "shuuhoo",
+      "pos": "danh từ",
+      "vi": "báo cáo tuần"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "trong"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "「",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "進行中",
+      "r": "しんこうちゅう",
+      "ro": "shinkoochuu",
+      "pos": "danh từ",
+      "vi": "đang tiến hành"
+     },
+     {
+      "w": "」",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "(thành)"
+     },
+     {
+      "w": "なって",
+      "ro": "natte",
+      "pos": "động từ",
+      "base": "なる",
+      "vi": "trở thành"
+     },
+     {
+      "w": "いました",
+      "ro": "imashita",
+      "pos": "động từ",
+      "base": "いる",
+      "vi": "đã (ở trạng thái)"
+     },
+     {
+      "w": "ね",
+      "ro": "ne",
+      "pos": "trợ từ",
+      "vi": "nhỉ"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "トゥアン",
+    "jp": "はい。挽回できると判断して、遅延にしませんでした。",
+    "ro": "Hai. Bankai dekiru to handan shite, chien ni shimasen deshita.",
+    "vi": "Vâng. Chúng tôi đánh giá là có thể gỡ lại nên đã không ghi là chậm.",
+    "pt": "〜と判断して = vì phán đoán rằng … 遅延にしませんでした = đã không để trạng thái 遅延.",
+    "words": [
+     {
+      "w": "はい",
+      "ro": "hai",
+      "pos": "cụm cố định",
+      "vi": "vâng"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "挽回できる",
+      "r": "ばんかいできる",
+      "ro": "bankai dekiru",
+      "pos": "động từ",
+      "base": "挽回する",
+      "vi": "có thể gỡ lại"
+     },
+     {
+      "w": "と",
+      "ro": "to",
+      "pos": "trợ từ",
+      "vi": "trích dẫn"
+     },
+     {
+      "w": "判断して",
+      "r": "はんだんして",
+      "ro": "handan shite",
+      "pos": "động từ",
+      "base": "判断する",
+      "vi": "phán đoán"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "遅延",
+      "r": "ちえん",
+      "ro": "chien",
+      "pos": "danh từ",
+      "vi": "chậm trễ"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "(thành)"
+     },
+     {
+      "w": "しませんでした",
+      "ro": "shimasen deshita",
+      "pos": "động từ",
+      "base": "する",
+      "vi": "đã không làm"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "佐藤",
+    "jp": "小さな遅れでも、見えないままにしておくと後で大事になります。きちんと「遅延」と書いてください。",
+    "ro": "Chiisana okure demo, mienai mama ni shite oku to ato de oogoto ni narimasu. Kichinto \"chien\" to kaite kudasai.",
+    "vi": "Dù là chậm nhỏ, nếu cứ để không ai nhìn thấy thì về sau sẽ thành chuyện lớn. Xin hãy ghi rõ ràng là \"chậm\".",
+    "pt": "Mẫu ③: 〜ておくと後で大事になります. 見えないままにしておく = cứ để nguyên trạng thái không nhìn thấy được.",
+    "words": [
+     {
+      "w": "小さな",
+      "r": "ちいさな",
+      "ro": "chiisana",
+      "pos": "tính từ な",
+      "vi": "nhỏ"
+     },
+     {
+      "w": "遅れ",
+      "r": "おくれ",
+      "ro": "okure",
+      "pos": "danh từ",
+      "vi": "sự chậm trễ"
+     },
+     {
+      "w": "でも",
+      "ro": "demo",
+      "pos": "trợ từ",
+      "vi": "dù là, ngay cả"
+     },
+     {
+      "w": "、",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "見えない",
+      "r": "みえない",
+      "ro": "mienai",
+      "pos": "động từ",
+      "base": "見える",
+      "vi": "không nhìn thấy được"
+     },
+     {
+      "w": "まま",
+      "ro": "mama",
+      "pos": "danh từ",
+      "vi": "nguyên như thế"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "(thành)"
+     },
+     {
+      "w": "して",
+      "ro": "shite",
+      "pos": "động từ",
+      "base": "する",
+      "vi": "làm"
+     },
+     {
+      "w": "おく",
+      "ro": "oku",
+      "pos": "động từ",
+      "vi": "để nguyên như vậy (〜ておく)"
+     },
+     {
+      "w": "と",
+      "ro": "to",
+      "pos": "trợ từ",
+      "vi": "hễ … thì"
+     },
+     {
+      "w": "後で",
+      "r": "あとで",
+      "ro": "ato de",
+      "pos": "phó từ",
+      "vi": "sau này"
+     },
+     {
+      "w": "大事",
+      "r": "おおごと",
+      "ro": "oogoto",
+      "pos": "danh từ",
+      "vi": "chuyện lớn, rắc rối nghiêm trọng"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "pos": "trợ từ",
+      "vi": "(trở thành)"
+     },
+     {
+      "w": "なります",
+      "ro": "narimasu",
+      "pos": "động từ",
+      "base": "なる",
+      "vi": "trở thành"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "きちんと",
+      "ro": "kichinto",
+      "pos": "phó từ",
+      "vi": "rõ ràng, đàng hoàng"
+     },
+     {
+      "w": "「",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "遅延",
+      "r": "ちえん",
+      "ro": "chien",
+      "pos": "danh từ",
+      "vi": "chậm trễ"
+     },
+     {
+      "w": "」",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "と",
+      "ro": "to",
+      "pos": "trợ từ",
+      "vi": "trích dẫn"
+     },
+     {
+      "w": "書いて",
+      "r": "かいて",
+      "ro": "kaite",
+      "pos": "động từ",
+      "base": "書く",
+      "vi": "viết"
+     },
+     {
+      "w": "ください",
+      "ro": "kudasai",
+      "pos": "động từ",
+      "base": "くださる",
+      "vi": "xin hãy"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   },
+   {
+    "sp": "トゥアン",
+    "jp": "申し訳ありません。今後は十分注意するようにします。以上で報告を終わります。",
+    "ro": "Mooshiwake arimasen. Kongo wa juubun chuui suru yoo ni shimasu. Ijoo de hookoku o owarimasu.",
+    "vi": "Tôi thành thật xin lỗi. Từ nay về sau tôi sẽ chú ý kỹ hơn. Phần báo cáo của tôi đến đây là hết.",
+    "pt": "Mẫu ④ và ②: xin lỗi → hứa cải thiện → câu kết báo cáo.",
+    "words": [
+     {
+      "w": "申し訳ありません",
+      "r": "もうしわけありません",
+      "ro": "mooshiwake arimasen",
+      "pos": "cụm cố định",
+      "vi": "xin lỗi"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "今後",
+      "r": "こんご",
+      "ro": "kongo",
+      "pos": "danh từ",
+      "vi": "từ nay về sau"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "pos": "trợ từ",
+      "vi": "đánh dấu chủ đề"
+     },
+     {
+      "w": "十分",
+      "r": "じゅうぶん",
+      "ro": "juubun",
+      "pos": "phó từ",
+      "vi": "đầy đủ, kỹ lưỡng"
+     },
+     {
+      "w": "注意する",
+      "r": "ちゅういする",
+      "ro": "chuui suru",
+      "pos": "động từ",
+      "vi": "chú ý"
+     },
+     {
+      "w": "ように",
+      "ro": "yoo ni",
+      "pos": "cụm cố định",
+      "vi": "sao cho (〜ようにする = cố gắng duy trì)"
+     },
+     {
+      "w": "します",
+      "ro": "shimasu",
+      "pos": "động từ",
+      "base": "する",
+      "vi": "làm"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     },
+     {
+      "w": "以上",
+      "r": "いじょう",
+      "ro": "ijoo",
+      "pos": "danh từ",
+      "vi": "những điều trên đây"
+     },
+     {
+      "w": "で",
+      "ro": "de",
+      "pos": "trợ từ",
+      "vi": "với (đến đây)"
+     },
+     {
+      "w": "報告",
+      "r": "ほうこく",
+      "ro": "hookoku",
+      "pos": "danh từ",
+      "vi": "báo cáo"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "pos": "trợ từ",
+      "vi": "chỉ tân ngữ"
+     },
+     {
+      "w": "終わります",
+      "r": "おわります",
+      "ro": "owarimasu",
+      "pos": "động từ",
+      "base": "終わる",
+      "vi": "kết thúc"
+     },
+     {
+      "w": "。",
+      "pos": "dấu câu"
+     }
+    ]
+   }
   ]
+ },
+ "phrases": [
+  {
+   "h": "Khi báo cáo tiến độ",
+   "items": [
+    {
+     "jp": "今週の作業はほぼ予定どおりに進みました。",
+     "ro": "Konshuu no sagyoo wa hobo yotei doori ni susumimashita.",
+     "vi": "Công việc tuần này đã tiến triển gần như đúng kế hoạch.",
+     "pt": "ほぼ = gần như. 予定どおりに = đúng như kế hoạch.",
+     "words": [
+      {
+       "w": "今週",
+       "r": "こんしゅう",
+       "ro": "konshuu",
+       "pos": "danh từ",
+       "vi": "tuần này"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "作業",
+       "r": "さぎょう",
+       "ro": "sagyoo",
+       "pos": "danh từ",
+       "vi": "công việc"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "ほぼ",
+       "ro": "hobo",
+       "pos": "phó từ",
+       "vi": "gần như"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "ro": "yotei",
+       "pos": "danh từ",
+       "vi": "kế hoạch"
+      },
+      {
+       "w": "どおり",
+       "ro": "doori",
+       "pos": "hậu tố",
+       "vi": "đúng như"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "(biến thành trạng từ)"
+      },
+      {
+       "w": "進みました",
+       "r": "すすみました",
+       "ro": "susumimashita",
+       "pos": "động từ",
+       "base": "進む",
+       "vi": "đã tiến triển"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "設計書の作成は、全体の八割まで完了しています。",
+     "ro": "Sekkeisho no sakusei wa, zentai no hachiwari made kanryoo shite imasu.",
+     "vi": "Việc soạn tài liệu thiết kế đã hoàn thành được 80% tổng thể.",
+     "pt": "八割 = 80%. 完了しています = đang ở trạng thái đã hoàn thành.",
+     "words": [
+      {
+       "w": "設計書",
+       "r": "せっけいしょ",
+       "ro": "sekkeisho",
+       "pos": "danh từ",
+       "vi": "tài liệu thiết kế"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "作成",
+       "r": "さくせい",
+       "ro": "sakusei",
+       "pos": "danh từ",
+       "vi": "việc soạn, tạo"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "全体",
+       "r": "ぜんたい",
+       "ro": "zentai",
+       "pos": "danh từ",
+       "vi": "toàn bộ"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "八割",
+       "r": "はちわり",
+       "ro": "hachiwari",
+       "pos": "danh từ",
+       "vi": "80% (tám phần mười)"
+      },
+      {
+       "w": "まで",
+       "ro": "made",
+       "pos": "trợ từ",
+       "vi": "đến"
+      },
+      {
+       "w": "完了して",
+       "r": "かんりょうして",
+       "ro": "kanryoo shite",
+       "pos": "động từ",
+       "base": "完了する",
+       "vi": "hoàn thành"
+      },
+      {
+       "w": "います",
+       "ro": "imasu",
+       "pos": "động từ",
+       "base": "いる",
+       "vi": "đang (ở trạng thái)"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "翌週は、データ移行の準備に着手する予定です。",
+     "ro": "Yokushuu wa, deeta ikoo no junbi ni chakushu suru yotei desu.",
+     "vi": "Tuần kế tiếp, chúng tôi dự định bắt tay vào chuẩn bị chuyển đổi dữ liệu.",
+     "pt": "翌週 = tuần kế tiếp (văn viết của 来週). 着手する = bắt tay vào làm.",
+     "words": [
+      {
+       "w": "翌週",
+       "r": "よくしゅう",
+       "ro": "yokushuu",
+       "pos": "danh từ",
+       "vi": "tuần kế tiếp"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "データ",
+       "ro": "deeta",
+       "pos": "danh từ",
+       "vi": "dữ liệu"
+      },
+      {
+       "w": "移行",
+       "r": "いこう",
+       "ro": "ikoo",
+       "pos": "danh từ",
+       "vi": "chuyển đổi (migration)"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "準備",
+       "r": "じゅんび",
+       "ro": "junbi",
+       "pos": "danh từ",
+       "vi": "chuẩn bị"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "chỉ đối tượng"
+      },
+      {
+       "w": "着手する",
+       "r": "ちゃくしゅする",
+       "ro": "chakushu suru",
+       "pos": "động từ",
+       "vi": "bắt tay vào"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "ro": "yotei",
+       "pos": "danh từ",
+       "vi": "dự định"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Khi báo chậm trễ, rủi ro và cách khắc phục",
+   "items": [
+    {
+     "jp": "この作業は、予定より一日遅れています。",
+     "ro": "Kono sagyoo wa, yotei yori ichinichi okurete imasu.",
+     "vi": "Công việc này đang chậm một ngày so với kế hoạch.",
+     "pt": "予定より = so với kế hoạch. Nói rõ số ngày chậm.",
+     "words": [
+      {
+       "w": "この",
+       "ro": "kono",
+       "pos": "đại từ",
+       "vi": "này"
+      },
+      {
+       "w": "作業",
+       "r": "さぎょう",
+       "ro": "sagyoo",
+       "pos": "danh từ",
+       "vi": "công việc"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "ro": "yotei",
+       "pos": "danh từ",
+       "vi": "kế hoạch"
+      },
+      {
+       "w": "より",
+       "ro": "yori",
+       "pos": "trợ từ",
+       "vi": "so với"
+      },
+      {
+       "w": "一日",
+       "r": "いちにち",
+       "ro": "ichinichi",
+       "pos": "danh từ",
+       "vi": "một ngày"
+      },
+      {
+       "w": "遅れて",
+       "r": "おくれて",
+       "ro": "okurete",
+       "pos": "động từ",
+       "base": "遅れる",
+       "vi": "bị chậm"
+      },
+      {
+       "w": "います",
+       "ro": "imasu",
+       "pos": "động từ",
+       "base": "いる",
+       "vi": "đang (thể tiếp diễn)"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "週末に出勤して、遅れを挽回する予定です。",
+     "ro": "Shuumatsu ni shukkin shite, okure o bankai suru yotei desu.",
+     "vi": "Chúng tôi dự định đi làm vào cuối tuần để gỡ lại phần chậm trễ.",
+     "pt": "週末に出勤する = đi làm cuối tuần. 挽回する = gỡ lại.",
+     "words": [
+      {
+       "w": "週末",
+       "r": "しゅうまつ",
+       "ro": "shuumatsu",
+       "pos": "danh từ",
+       "vi": "cuối tuần"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "pos": "trợ từ",
+       "vi": "vào (thời điểm)"
+      },
+      {
+       "w": "出勤して",
+       "r": "しゅっきんして",
+       "ro": "shukkin shite",
+       "pos": "động từ",
+       "base": "出勤する",
+       "vi": "đi làm"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "遅れ",
+       "r": "おくれ",
+       "ro": "okure",
+       "pos": "danh từ",
+       "vi": "sự chậm trễ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "pos": "trợ từ",
+       "vi": "chỉ tân ngữ"
+      },
+      {
+       "w": "挽回する",
+       "r": "ばんかいする",
+       "ro": "bankai suru",
+       "pos": "động từ",
+       "vi": "gỡ lại"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "ro": "yotei",
+       "pos": "danh từ",
+       "vi": "dự định"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "pos": "trợ động từ",
+       "vi": "là"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    },
+    {
+     "jp": "リスクとしては、テストデータの準備が間に合わない可能性があります。",
+     "ro": "Risuku to shite wa, tesuto deeta no junbi ga maniawanai kanoosei ga arimasu.",
+     "vi": "Về rủi ro, có khả năng việc chuẩn bị dữ liệu test sẽ không kịp.",
+     "pt": "〜としては = về mặt …; 可能性があります dùng để nêu rủi ro (việc chưa xảy ra).",
+     "words": [
+      {
+       "w": "リスク",
+       "ro": "risuku",
+       "pos": "danh từ",
+       "vi": "rủi ro (risk)"
+      },
+      {
+       "w": "として",
+       "ro": "to shite",
+       "pos": "trợ từ",
+       "vi": "với tư cách là, về mặt"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "pos": "trợ từ",
+       "vi": "đánh dấu chủ đề"
+      },
+      {
+       "w": "、",
+       "pos": "dấu câu"
+      },
+      {
+       "w": "テスト",
+       "ro": "tesuto",
+       "pos": "danh từ",
+       "vi": "kiểm thử"
+      },
+      {
+       "w": "データ",
+       "ro": "deeta",
+       "pos": "danh từ",
+       "vi": "dữ liệu"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "pos": "trợ từ",
+       "vi": "của"
+      },
+      {
+       "w": "準備",
+       "r": "じゅんび",
+       "ro": "junbi",
+       "pos": "danh từ",
+       "vi": "chuẩn bị"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "間に合わない",
+       "r": "まにあわない",
+       "ro": "maniawanai",
+       "pos": "động từ",
+       "base": "間に合う",
+       "vi": "không kịp"
+      },
+      {
+       "w": "可能性",
+       "r": "かのうせい",
+       "ro": "kanoosei",
+       "pos": "danh từ",
+       "vi": "khả năng"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "pos": "trợ từ",
+       "vi": "chỉ chủ ngữ"
+      },
+      {
+       "w": "あります",
+       "ro": "arimasu",
+       "pos": "động từ",
+       "base": "ある",
+       "vi": "có"
+      },
+      {
+       "w": "。",
+       "pos": "dấu câu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vocab": [
+  {
+   "w": "週報",
+   "r": "しゅうほう",
+   "ro": "shuuhoo",
+   "vi": "báo cáo tuần",
+   "en": "weekly report"
+  },
+  {
+   "w": "週次",
+   "r": "しゅうじ",
+   "ro": "shuuji",
+   "vi": "hằng tuần, theo tuần",
+   "en": "weekly"
+  },
+  {
+   "w": "はかどる",
+   "ro": "hakadoru",
+   "vi": "(công việc) tiến triển trôi chảy"
+  },
+  {
+   "w": "作業実績",
+   "r": "さぎょうじっせき",
+   "ro": "sagyoo jisseki",
+   "vi": "kết quả công việc thực tế",
+   "en": "actual work"
+  },
+  {
+   "w": "作業予定",
+   "r": "さぎょうよてい",
+   "ro": "sagyoo yotei",
+   "vi": "kế hoạch công việc",
+   "en": "planned work"
+  },
+  {
+   "w": "作業分類",
+   "r": "さぎょうぶんるい",
+   "ro": "sagyoo bunrui",
+   "vi": "phân loại công việc",
+   "en": "work category"
+  },
+  {
+   "w": "進行中",
+   "r": "しんこうちゅう",
+   "ro": "shinkoochuu",
+   "vi": "đang tiến hành",
+   "en": "in progress"
+  },
+  {
+   "w": "未着手",
+   "r": "みちゃくしゅ",
+   "ro": "michakushu",
+   "vi": "chưa bắt đầu",
+   "en": "not started"
+  },
+  {
+   "w": "完了",
+   "r": "かんりょう",
+   "ro": "kanryoo",
+   "vi": "hoàn thành",
+   "en": "done"
+  },
+  {
+   "w": "遅延",
+   "r": "ちえん",
+   "ro": "chien",
+   "vi": "chậm trễ",
+   "en": "delay"
+  },
+  {
+   "w": "保留",
+   "r": "ほりゅう",
+   "ro": "horyuu",
+   "vi": "tạm dừng, treo lại",
+   "en": "on hold"
+  },
+  {
+   "w": "データマッピング",
+   "ro": "deeta mappingu",
+   "vi": "ánh xạ dữ liệu (giữa hệ thống cũ và mới)",
+   "en": "data mapping"
+  },
+  {
+   "w": "最終検査",
+   "r": "さいしゅうけんさ",
+   "ro": "saishuu kensa",
+   "vi": "kiểm tra cuối cùng",
+   "en": "final inspection"
+  },
+  {
+   "w": "課題",
+   "r": "かだい",
+   "ro": "kadai",
+   "vi": "vấn đề (đã xảy ra, cần xử lý)",
+   "en": "issue"
+  },
+  {
+   "w": "リスク",
+   "ro": "risuku",
+   "vi": "rủi ro (chưa xảy ra)",
+   "en": "risk"
+  },
+  {
+   "w": "解決策",
+   "r": "かいけつさく",
+   "ro": "kaiketsusaku",
+   "vi": "giải pháp",
+   "en": "solution"
+  },
+  {
+   "w": "欠勤",
+   "r": "けっきん",
+   "ro": "kekkin",
+   "vi": "nghỉ làm",
+   "en": "absence"
+  },
+  {
+   "w": "割り当てる",
+   "r": "わりあてる",
+   "ro": "wariateru",
+   "vi": "phân công, phân bổ",
+   "en": "assign"
+  },
+  {
+   "w": "週末に出勤する",
+   "r": "しゅうまつにしゅっきんする",
+   "ro": "shuumatsu ni shukkin suru",
+   "vi": "đi làm vào cuối tuần",
+   "en": "work on the weekend"
+  },
+  {
+   "w": "類似",
+   "r": "るいじ",
+   "ro": "ruiji",
+   "vi": "tương tự",
+   "en": "similar"
+  },
+  {
+   "w": "挽回する",
+   "r": "ばんかいする",
+   "ro": "bankai suru",
+   "vi": "gỡ lại, lấy lại (tiến độ)",
+   "en": "recover"
+  },
+  {
+   "w": "解消する",
+   "r": "かいしょうする",
+   "ro": "kaishoo suru",
+   "vi": "giải quyết, xóa bỏ (tình trạng)",
+   "en": "resolve"
+  },
+  {
+   "w": "記載",
+   "r": "きさい",
+   "ro": "kisai",
+   "vi": "ghi (vào tài liệu)",
+   "en": "entry, description"
+  },
+  {
+   "w": "並行",
+   "r": "へいこう",
+   "ro": "heikoo",
+   "vi": "song song",
+   "en": "parallel"
+  },
+  {
+   "w": "キーマイルストーン",
+   "ro": "kii mairusutoon",
+   "vi": "mốc quan trọng",
+   "en": "key milestone"
+  },
+  {
+   "w": "フォローアップ",
+   "ro": "foroo appu",
+   "vi": "theo dõi, hỗ trợ tiếp",
+   "en": "follow-up"
+  },
+  {
+   "w": "定例会議",
+   "r": "ていれいかいぎ",
+   "ro": "teirei kaigi",
+   "vi": "họp định kỳ",
+   "en": "regular meeting"
+  },
+  {
+   "w": "実績工数",
+   "r": "じっせきこうすう",
+   "ro": "jisseki koosuu",
+   "vi": "công số thực tế",
+   "en": "actual effort"
+  },
+  {
+   "w": "予定工数",
+   "r": "よていこうすう",
+   "ro": "yotei koosuu",
+   "vi": "công số dự kiến",
+   "en": "planned effort"
+  },
+  {
+   "w": "翌週",
+   "r": "よくしゅう",
+   "ro": "yokushuu",
+   "vi": "tuần kế tiếp",
+   "en": "following week"
+  },
+  {
+   "w": "立案",
+   "r": "りつあん",
+   "ro": "ritsuan",
+   "vi": "lập (kế hoạch, phương án)",
+   "en": "planning"
+  },
+  {
+   "w": "影響度",
+   "r": "えいきょうど",
+   "ro": "eikyoodo",
+   "vi": "mức độ ảnh hưởng",
+   "en": "impact level"
+  },
+  {
+   "w": "大事",
+   "r": "おおごと",
+   "ro": "oogoto",
+   "vi": "chuyện lớn, rắc rối nghiêm trọng"
+  },
+  {
+   "w": "原因",
+   "r": "げんいん",
+   "ro": "gen'in",
+   "vi": "nguyên nhân",
+   "en": "cause"
+  },
+  {
+   "w": "予実",
+   "r": "よじつ",
+   "ro": "yojitsu",
+   "vi": "dự kiến và thực tế",
+   "en": "plan vs. actual"
+  },
+  {
+   "w": "障害",
+   "r": "しょうがい",
+   "ro": "shoogai",
+   "vi": "sự cố (hệ thống)",
+   "en": "failure"
+  },
+  {
+   "w": "見込み",
+   "r": "みこみ",
+   "ro": "mikomi",
+   "vi": "triển vọng, dự kiến",
+   "en": "prospect"
+  },
+  {
+   "w": "順調",
+   "r": "じゅんちょう",
+   "ro": "junchoo",
+   "vi": "thuận lợi, suôn sẻ",
+   "en": "on track"
+  },
+  {
+   "w": "ガントチャート",
+   "ro": "ganto chaato",
+   "vi": "biểu đồ Gantt",
+   "en": "Gantt chart"
+  },
+  {
+   "w": "単体テスト",
+   "r": "たんたいテスト",
+   "ro": "tantai tesuto",
+   "vi": "kiểm thử đơn vị",
+   "en": "unit test"
+  },
+  {
+   "w": "結合テスト",
+   "r": "けつごうテスト",
+   "ro": "ketsugoo tesuto",
+   "vi": "kiểm thử tích hợp",
+   "en": "integration test"
+  }
+ ],
+ "tips": [
+  "Khi có việc chậm, hãy ghi 遅延 ngay trong báo cáo tuần, kèm ba thông tin: chậm bao nhiêu ngày, nguyên nhân (原因は〜ためです) và đối sách cùng ngày dự kiến xong. Khách Nhật coi trọng việc báo sớm (早めの報告) hơn là việc không bao giờ chậm.",
+  "Báo cáo theo thứ tự: kết luận trước (đúng tiến độ hay chậm), chi tiết sau. Kết thúc bằng 以上で報告を終わります và hỏi 何かご質問はございますか để khách dễ đặt câu hỏi.",
+  "Khi bị khách nhắc nhở, đừng giải thích dài dòng để bào chữa. Xin lỗi ngắn gọn (申し訳ありません), hứa cải thiện (今後は十分注意するようにします) và nêu biện pháp cụ thể sẽ làm."
+ ],
+ "full": [
+  {
+   "no": "9-0",
+   "p": 101,
+   "jp": "レッスン9の目標",
+   "vi": "Mục tiêu bài 9",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Ba mục tiêu: hiểu 週報 (báo cáo tuần) dùng để báo tiến độ và vấn đề; học thuật ngữ, cách nói khi báo cáo tình hình; tự báo cáo tuần được."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "週報",
+     "r": "しゅうほう",
+     "ro": "shuuhoo"
+    }
+   ]
+  },
+  {
+   "no": "9-1",
+   "p": 102,
+   "jp": "週報の目的",
+   "vi": "Báo cáo tuần để làm gì",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "週報 báo 作業進捗 (tiến độ) trong một tuần và 発生中の課題 (vấn đề đang có). Nó cần cho ba việc: フォローアップ (theo sát) công việc, kết quả và vấn đề quan trọng; phân tích キーマイルストーン (mốc then chốt); bàn アクション (hành động) và cách xử lý tiếp theo.",
+      "Nó cũng là cách 情報共有 (chia sẻ thông tin) giữa đội và khách. Đọc tiến độ là biết việc có はかどっている (trôi chảy) hay không."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Từ một bản báo cáo tuần, làm được gì tiếp",
+     "items": [
+      "Cụ thể hóa việc phải làm 翌週 (tuần sau).",
+      "Đặt 優先度 (độ ưu tiên) cho từng việc.",
+      "立案 (lập) 作業計画 (kế hoạch) chi tiết.",
+      "Đánh giá đúng 影響度 (mức ảnh hưởng) của vấn đề chung và của リスク (rủi ro) ở công đoạn sau.",
+      "Đưa ra 対応措置 (biện pháp) タイムリー (kịp lúc)."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Nội dung phải có: キーマイルストーン, 作業予定 (dự định), 作業実績 (đã làm), 課題・リスク. Tuần nào cũng viết, nên chuẩn bị sẵn テンプレート (mẫu) thì vừa nhanh vừa dễ đọc."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "作業進捗",
+     "r": "さぎょうしんちょく",
+     "ro": "sagyooshinchoku"
+    },
+    {
+     "w": "発生中の課題",
+     "r": "はっせいちゅうのかだい",
+     "ro": "hasseichuunokadai"
+    },
+    {
+     "w": "フォローアップ",
+     "r": "フォローアップ",
+     "ro": "forooappu"
+    },
+    {
+     "w": "キーマイルストーン",
+     "r": "キーマイルストーン",
+     "ro": "kiimairusutoon"
+    },
+    {
+     "w": "アクション",
+     "r": "アクション",
+     "ro": "akushon"
+    },
+    {
+     "w": "情報共有",
+     "r": "じょうほうきょうゆう",
+     "ro": "joohookyooyuu"
+    },
+    {
+     "w": "はかどっている",
+     "r": "はかどっている",
+     "ro": "hakadotteiru"
+    },
+    {
+     "w": "翌週",
+     "r": "よくしゅう",
+     "ro": "yokushuu"
+    },
+    {
+     "w": "優先度",
+     "r": "ゆうせんど",
+     "ro": "yuusendo"
+    },
+    {
+     "w": "作業計画",
+     "r": "さぎょうけいかく",
+     "ro": "sagyookeikaku"
+    },
+    {
+     "w": "立案",
+     "r": "りつあん",
+     "ro": "ritsuan"
+    },
+    {
+     "w": "リスク",
+     "r": "リスク",
+     "ro": "risuku"
+    },
+    {
+     "w": "影響度",
+     "r": "えいきょうど",
+     "ro": "eikyoodo"
+    },
+    {
+     "w": "対応措置",
+     "r": "たいおうそち",
+     "ro": "taioosochi"
+    },
+    {
+     "w": "タイムリー",
+     "r": "タイムリー",
+     "ro": "taimurii"
+    },
+    {
+     "w": "作業予定",
+     "r": "さぎょうよてい",
+     "ro": "sagyooyotei"
+    },
+    {
+     "w": "作業実績",
+     "r": "さぎょうじっせき",
+     "ro": "sagyoojisseki"
+    },
+    {
+     "w": "テンプレート",
+     "r": "テンプレート",
+     "ro": "tenpureeto"
+    }
+   ]
+  },
+  {
+   "no": "9-2",
+   "p": 103,
+   "jp": "プロジェクト週報の例",
+   "vi": "Mẫu báo cáo tuần: 4 phần",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đầu báo cáo ghi tên dự án, tên PM, 報告書作成日 (ngày viết). Thân có bốn phần: 1 作業一覧・実績 (việc và kết quả), 2 課題・リスク, 3 翌週の主な作業予定 (việc chính tuần sau), 4 備考."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Năm trạng thái, có đánh số (tr.103)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Khi nào ghi"
+     ],
+     "rows": [
+      [
+       "1.未着手",
+       "みちゃくしゅ",
+       "Chưa bắt đầu",
+       "Chưa tới ngày, hoặc chưa ai làm"
+      ],
+      [
+       "2.進行中",
+       "しんこうちゅう",
+       "Đang làm",
+       "Đã có ngày bắt đầu thực tế"
+      ],
+      [
+       "3.保留",
+       "ほりゅう",
+       "Tạm dừng",
+       "Đang chờ gì đó"
+      ],
+      [
+       "4.完了",
+       "かんりょう",
+       "Xong",
+       "Có cả ngày bắt đầu và kết thúc thực tế"
+      ],
+      [
+       "5.遅延",
+       "ちえん",
+       "Trễ",
+       "Trễ so với kế hoạch; phải ghi trễ bao nhiêu"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Bảng 1 có cột: số, 作業 (việc), 担当 (bên nào làm), 予定 (dự định) và 実績 (thực tế), mỗi thứ gồm 開始日 (ngày bắt đầu) và 終了日 (ngày kết thúc), 状態, 課題・リスク. Báo cáo mẫu ghi cả việc của KHÁCH, ví dụ データマッピング (ánh xạ dữ liệu) đang 保留."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bảng 1, giá trị tự đặt để luyện",
+     "head": [
+      "作業",
+      "担当",
+      "予定",
+      "実績",
+      "状態",
+      "課題・リスク"
+     ],
+     "rows": [
+      [
+       "入荷画面の詳細設計書の最終検査 (kiểm tra cuối)",
+       "Bên nhận",
+       "6/3～6/5",
+       "6/3～6/5",
+       "4.完了",
+       "-"
+      ],
+      [
+       "入荷機能のコーディング",
+       "Bên nhận",
+       "6/4～6/11",
+       "6/4～",
+       "2.進行中",
+       "-"
+      ],
+      [
+       "出荷機能のコーディング",
+       "Bên nhận",
+       "6/10～6/14",
+       "Chưa bắt đầu",
+       "5.遅延",
+       "2人日遅延"
+      ],
+      [
+       "出荷機能のテストケース作成",
+       "Bên nhận",
+       "6/17～6/19",
+       "Chưa bắt đầu",
+       "1.未着手",
+       "Chờ xong phần code"
+      ],
+      [
+       "商品マスタの確認",
+       "Khách",
+       "6/5～6/7",
+       "Chưa bắt đầu",
+       "3.保留",
+       "回答待ち"
+      ]
+     ],
+     "jp": [
+      2,
+      4
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bảng 2 課題・リスク (tr.103)",
+     "head": [
+      "Cột",
+      "Cách đọc",
+      "Ghi gì",
+      "Theo tình huống mẫu"
+     ],
+     "rows": [
+      [
+       "課題・リスク",
+       "かだい・リスク",
+       "Chuyện gì, ảnh hưởng việc số mấy, bao nhiêu",
+       "Lập trình viên phụ trách ốm nên việc code một chức năng 1人日遅延 (trễ 1 ngày công)"
+      ],
+      [
+       "必要なアクション",
+       "ひつようなアクション",
+       "Làm gì để giải quyết",
+       "Giao thêm một lập trình viên; trưởng nhóm đi làm cuối tuần để hỗ trợ"
+      ],
+      [
+       "期限",
+       "きげん",
+       "Hạn xong",
+       "Một ngày cụ thể"
+      ],
+      [
+       "結果・状態",
+       "けっか・じょうたい",
+       "Điền sau khi xử lý",
+       "Còn trống"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Phần 3 ghi việc sẽ xong tuần sau. Phần 4 ghi việc nhờ khách, ví dụ xin lịch nghỉ ゴールデンウィーク (Tuần lễ vàng, cuối tháng 4 đến đầu tháng 5) để tránh chờ trả lời đúng lúc khách nghỉ.",
+      "Trong họp tuần, đặt báo cáo cạnh WBS và 照合 (đối chiếu) để kiểm tra tiến độ."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "プロジェクト週報",
+     "r": "プロジェクトしゅうほう",
+     "ro": "purojekutoshuuhoo"
+    },
+    {
+     "w": "報告書作成日",
+     "r": "ほうこくしょさくせいび",
+     "ro": "hookokushosakuseibi"
+    },
+    {
+     "w": "作業一覧・実績",
+     "r": "さぎょういちらん・じっせき",
+     "ro": "sagyooichiran/jisseki"
+    },
+    {
+     "w": "担当",
+     "r": "たんとう",
+     "ro": "tantoo"
+    },
+    {
+     "w": "予定",
+     "r": "よてい",
+     "ro": "yotei"
+    },
+    {
+     "w": "実績",
+     "r": "じっせき",
+     "ro": "jisseki"
+    },
+    {
+     "w": "開始日",
+     "r": "かいしび",
+     "ro": "kaishibi"
+    },
+    {
+     "w": "終了日",
+     "r": "しゅうりょうび",
+     "ro": "shuuryoobi"
+    },
+    {
+     "w": "状態",
+     "r": "じょうたい",
+     "ro": "jootai"
+    },
+    {
+     "w": "課題・リスク",
+     "r": "かだい・リスク",
+     "ro": "kadai/risuku"
+    },
+    {
+     "w": "必要なアクション",
+     "r": "ひつようなアクション",
+     "ro": "hitsuyoonaakushon"
+    },
+    {
+     "w": "期限",
+     "r": "きげん",
+     "ro": "kigen"
+    },
+    {
+     "w": "結果",
+     "r": "けっか",
+     "ro": "kekka"
+    },
+    {
+     "w": "翌週の主な作業予定",
+     "r": "よくしゅうのおもなさぎょうよてい",
+     "ro": "yokushuunoomonasagyooyotei"
+    },
+    {
+     "w": "備考",
+     "r": "びこう",
+     "ro": "bikoo"
+    },
+    {
+     "w": "ゴールデンウィーク",
+     "r": "ゴールデンウィーク",
+     "ro": "gooruden'uiiku"
+    },
+    {
+     "w": "データマッピング",
+     "r": "データマッピング",
+     "ro": "deetamappingu"
+    },
+    {
+     "w": "最終検査",
+     "r": "さいしゅうけんさ",
+     "ro": "saishuukensa"
+    },
+    {
+     "w": "照合",
+     "r": "しょうごう",
+     "ro": "shoogoo"
+    },
+    {
+     "w": "結果・状態",
+     "r": "けっか・じょうたい",
+     "ro": "kekka/jootai"
+    }
+   ]
+  },
+  {
+   "no": "9-3",
+   "p": 104,
+   "jp": "WBSの例（ガントチャート）",
+   "vi": "Mẫu WBS có biểu đồ thời gian: 13 cột",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Trang này in ngang. Trên cùng có 報告日 (ngày báo cáo) và 更新日 (ngày cập nhật, trước đó một hôm). Bên phải là lịch từng ngày: ô tô đậm là ngày làm, cột 休 là ngày nghỉ cuối tuần."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Các cột (tr.104)",
+     "head": [
+      "Cột",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "№・作業タスク",
+       "さぎょうタスク",
+       "Số và tên việc. Dòng nền xám là nhóm lớn (Coding, Unit test case)"
+      ],
+      [
+       "作業分類1",
+       "さぎょうぶんるいいち",
+       "Công đoạn: DD (thiết kế chi tiết), CD (coding), UTC (unit test case)"
+      ],
+      [
+       "作業分類2",
+       "さぎょうぶんるいに",
+       "Kiểu việc: 作成 (làm ra) hay レビュー (kiểm lại)"
+      ],
+      [
+       "担当者",
+       "たんとうしゃ",
+       "Người làm"
+      ],
+      [
+       "予定工数",
+       "よていこうすう",
+       "Công số dự kiến, tính bằng giờ (h)"
+      ],
+      [
+       "実績工数",
+       "じっせきこうすう",
+       "Công số thực tế, tính bằng giờ"
+      ],
+      [
+       "予定進捗",
+       "よていしんちょく",
+       "Tiến độ đáng lẽ phải đạt (%)"
+      ],
+      [
+       "進捗予実差",
+       "しんちょくよじつさ",
+       "Chênh lệch: tiến độ thực trừ tiến độ dự định"
+      ],
+      [
+       "開始日・終了日",
+       "かいしび・しゅうりょうび",
+       "Ngày bắt đầu, kết thúc"
+      ],
+      [
+       "進捗",
+       "しんちょく",
+       "Tiến độ thực (%)"
+      ],
+      [
+       "ステータス",
+       "ステータス",
+       "完了, 進行中, 未着手"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Cách đọc số: 予定進捗 100%, 進捗 20% thì 進捗予実差 là -80%. Số âm và ô tô màu nghĩa là chậm. 予実 là viết gộp của 予定 và 実績.",
+      "Cũng nên nhìn 予定工数 so với 実績工数. Ví dụ (thêm): dự kiến 10 giờ, thực tế 14 giờ, tiến độ 100%: xong đúng hạn nhưng tốn hơn 40%, lần sau phải báo giá cao hơn.",
+      "Ghi chú khi học trang này: số trong hình chỉ để minh họa cách trình bày. Có chỗ không khớp với báo cáo tuần ở trang 103 (cùng việc nhưng một bên 進行中, một bên 完了 100%). Khi làm thật, hai tài liệu phải khớp nhau, đó chính là lý do phải 照合."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "作業タスク",
+     "r": "さぎょうタスク",
+     "ro": "sagyootasuku"
+    },
+    {
+     "w": "担当者",
+     "r": "たんとうしゃ",
+     "ro": "tantoosha"
+    },
+    {
+     "w": "予定工数",
+     "r": "よていこうすう",
+     "ro": "yoteikoosuu"
+    },
+    {
+     "w": "実績工数",
+     "r": "じっせきこうすう",
+     "ro": "jissekikoosuu"
+    },
+    {
+     "w": "予定進捗",
+     "r": "よていしんちょく",
+     "ro": "yoteishinchoku"
+    },
+    {
+     "w": "進捗予実差",
+     "r": "しんちょくよじつさ",
+     "ro": "shinchokuyojitsusa"
+    },
+    {
+     "w": "開始日",
+     "r": "かいしび",
+     "ro": "kaishibi"
+    },
+    {
+     "w": "終了日",
+     "r": "しゅうりょうび",
+     "ro": "shuuryoobi"
+    },
+    {
+     "w": "進捗",
+     "r": "しんちょく",
+     "ro": "shinchoku"
+    },
+    {
+     "w": "ステータス",
+     "r": "ステータス",
+     "ro": "suteetasu"
+    },
+    {
+     "w": "報告日",
+     "r": "ほうこくび",
+     "ro": "hookokubi"
+    },
+    {
+     "w": "更新日",
+     "r": "こうしんび",
+     "ro": "kooshinbi"
+    },
+    {
+     "w": "休",
+     "r": "きゅう",
+     "ro": "kyuu"
+    },
+    {
+     "w": "作成",
+     "r": "さくせい",
+     "ro": "sakusei"
+    },
+    {
+     "w": "レビュー",
+     "r": "レビュー",
+     "ro": "rebyuu"
+    },
+    {
+     "w": "№・作業タスク",
+     "r": "さぎょうタスク",
+     "ro": "sagyootasuku"
+    },
+    {
+     "w": "開始日・終了日",
+     "r": "かいしび・しゅうりょうび",
+     "ro": "kaishibi/shuuryoobi"
+    }
+   ]
+  },
+  {
+   "no": "9-4",
+   "p": 105,
+   "jp": "ポイント・語彙（読解）",
+   "vi": "Thuật ngữ và từ vựng phần đọc",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Hai thuật ngữ trọng tâm",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Tiếng Anh",
+      "Hiểu thế nào"
+     ],
+     "rows": [
+      [
+       "データマッピング",
+       "データマッピング",
+       "Data mapping",
+       "Nối dữ liệu nguồn A với dữ liệu đích B để chuyển sang. Chuyển xong thì cả A và B vẫn còn"
+      ],
+      [
+       "最終検査",
+       "さいしゅうけんさ",
+       "Final inspection (FI)",
+       "Kiểm tra chất lượng tài liệu hoặc sản phẩm lần cuối trước khi giao"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Từ vựng phần đọc (tr.105)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "進捗",
+       "しんちょく",
+       "Tiến độ"
+      ],
+      [
+       "週次",
+       "しゅうじ",
+       "Hằng tuần"
+      ],
+      [
+       "作業実績",
+       "さぎょうじっせき",
+       "Kết quả việc đã làm"
+      ],
+      [
+       "はかどる",
+       "はかどる",
+       "Tiến triển trôi chảy"
+      ],
+      [
+       "作業予定",
+       "さぎょうよてい",
+       "Kế hoạch công việc"
+      ],
+      [
+       "進行中",
+       "しんこうちゅう",
+       "Đang làm"
+      ],
+      [
+       "未着手",
+       "みちゃくしゅ",
+       "Chưa bắt đầu"
+      ],
+      [
+       "保留",
+       "ほりゅう",
+       "Tạm dừng"
+      ],
+      [
+       "ゴールデンウィーク",
+       "ゴールデンウィーク",
+       "Tuần lễ vàng của Nhật"
+      ],
+      [
+       "作業分類",
+       "さぎょうぶんるい",
+       "Phân loại công việc"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Chủ đề thảo luận: có nên ghi hạn các việc của khách (như review thiết kế) vào WBS không. Gợi ý (thêm): nên. Khách review trễ thì việc sau trễ theo; ghi ra thì hai bên cùng thấy, và khi trễ không phải tranh cãi do ai."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "データマッピング",
+     "r": "データマッピング",
+     "ro": "deetamappingu"
+    },
+    {
+     "w": "最終検査",
+     "r": "さいしゅうけんさ",
+     "ro": "saishuukensa"
+    },
+    {
+     "w": "進捗",
+     "r": "しんちょく",
+     "ro": "shinchoku"
+    },
+    {
+     "w": "週次",
+     "r": "しゅうじ",
+     "ro": "shuuji"
+    },
+    {
+     "w": "作業実績",
+     "r": "さぎょうじっせき",
+     "ro": "sagyoojisseki"
+    },
+    {
+     "w": "はかどる",
+     "r": "はかどる",
+     "ro": "hakadoru"
+    },
+    {
+     "w": "作業予定",
+     "r": "さぎょうよてい",
+     "ro": "sagyooyotei"
+    },
+    {
+     "w": "進行中",
+     "r": "しんこうちゅう",
+     "ro": "shinkoochuu"
+    },
+    {
+     "w": "未着手",
+     "r": "みちゃくしゅ",
+     "ro": "michakushu"
+    },
+    {
+     "w": "保留",
+     "r": "ほりゅう",
+     "ro": "horyuu"
+    },
+    {
+     "w": "ゴールデンウィーク",
+     "r": "ゴールデンウィーク",
+     "ro": "gooruden'uiiku"
+    },
+    {
+     "w": "作業分類",
+     "r": "さぎょうぶんるい",
+     "ro": "sagyoobunrui"
+    }
+   ]
+  },
+  {
+   "no": "9-5",
+   "p": 106,
+   "jp": "モデル会話：週次報告",
+   "vi": "Hội thoại mẫu: báo cáo tuần và bị khách hỏi vặn",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bối cảnh: việc trong tuần 4月12日 đến 4月19日, viết báo cáo ngày 19 (thứ Hai), báo cáo khách trong họp ngày 4月20日 (thứ Ba)."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Diễn biến hội thoại",
+     "items": [
+      "Khách mở 定例会議. PM mời xem báo cáo đã gửi hôm trước, báo việc đã xong trước: đã 納品 (giao) thiết kế chi tiết, sửa hết 指摘 (góp ý) và kiểm tra cuối, nhờ khách xem lại.",
+      "Tiếp theo là việc đang làm: hai chức năng code và unit test làm 並行 (song song). Chức năng quản lý tài liệu bị trễ, sẽ nói ở phần 課題.",
+      "Phần vấn đề, nói theo khung: trễ việc gì, bao nhiêu → 原因 (lập trình viên ốm, 欠勤) → 対策 (giao thêm một người, trưởng nhóm đi làm cuối tuần) → câu kết báo cáo.",
+      "Khách nhắc lại và hỏi: có chắc bù được không? PM nêu căn cứ: người hỗ trợ từng làm dự án tương tự, nên không ảnh hưởng công đoạn sau.",
+      "Khách soi ra chỗ không khớp: việc số 6 không có 実績の開始日 (ngày bắt đầu thực tế); việc số 7 ghi 未着手 mà đã qua ngày bắt đầu, vậy chẳng phải là 遅延 sao?",
+      "PM nhận lỗi: việc 6 đã làm một phần, trễ 1 ngày công; việc 7 cũng trễ 1 ngày công vì cùng một người phụ trách.",
+      "Khách nhắc: từ nay trễ phải 週報に記載 (ghi vào báo cáo tuần), kẻo không ai nhận ra rồi thành chuyện lớn.",
+      "PM xin lỗi, hứa có vấn đề sẽ ghi cả nội dung lẫn cách xử lý."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Bài học lớn nhất: quá ngày bắt đầu mà chưa làm thì là 遅延, đừng ghi 未着手 cho nhẹ. Khách Nhật khó chịu vì BỊ GIẤU hơn là vì trễ."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Thuật ngữ trong hội thoại (tr.107)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Tiếng Anh",
+      "Hiểu thế nào"
+     ],
+     "rows": [
+      [
+       "問題",
+       "もんだい",
+       "Problem",
+       "Trở ngại dự án đang gặp, cản việc đạt mục tiêu"
+      ],
+      [
+       "課題",
+       "かだい",
+       "Issue",
+       "Vấn đề đã được xác định sau khi bàn bạc, phân tích, cần giải quyết"
+      ],
+      [
+       "リスク",
+       "リスク",
+       "Risk",
+       "Việc CHƯA xảy ra. Cần phân tích, theo dõi và có cách giảm khả năng xảy ra"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "定例会議",
+     "r": "ていれいかいぎ",
+     "ro": "teireikaigi"
+    },
+    {
+     "w": "納品",
+     "r": "のうひん",
+     "ro": "noohin"
+    },
+    {
+     "w": "指摘",
+     "r": "してき",
+     "ro": "shiteki"
+    },
+    {
+     "w": "並行",
+     "r": "へいこう",
+     "ro": "heikoo"
+    },
+    {
+     "w": "課題",
+     "r": "かだい",
+     "ro": "kadai"
+    },
+    {
+     "w": "欠勤",
+     "r": "けっきん",
+     "ro": "kekkin"
+    },
+    {
+     "w": "対策",
+     "r": "たいさく",
+     "ro": "taisaku"
+    },
+    {
+     "w": "未着手",
+     "r": "みちゃくしゅ",
+     "ro": "michakushu"
+    },
+    {
+     "w": "遅延",
+     "r": "ちえん",
+     "ro": "chien"
+    },
+    {
+     "w": "実績の開始日",
+     "r": "じっせきのかいしび",
+     "ro": "jissekinokaishibi"
+    },
+    {
+     "w": "週報に記載",
+     "r": "しゅうほうにきさい",
+     "ro": "shuuhoonikisai"
+    },
+    {
+     "w": "問題",
+     "r": "もんだい",
+     "ro": "mondai"
+    },
+    {
+     "w": "リスク",
+     "r": "リスク",
+     "ro": "risuku"
+    }
+   ]
+  },
+  {
+   "no": "9-6",
+   "p": 108,
+   "jp": "覚えましょう",
+   "vi": "Từ và mẫu câu cần nhớ",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Từ trong hội thoại (tr.108)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "解決策",
+       "かいけつさく",
+       "Cách giải quyết"
+      ],
+      [
+       "人日",
+       "にんにち",
+       "Ngày công (một người làm một ngày)"
+      ],
+      [
+       "欠勤",
+       "けっきん",
+       "Nghỉ làm"
+      ],
+      [
+       "割り当てる",
+       "わりあてる",
+       "Giao (việc), phân bổ"
+      ],
+      [
+       "週末に出勤する",
+       "しゅうまつにしゅっきんする",
+       "Đi làm cuối tuần"
+      ],
+      [
+       "類似",
+       "るいじ",
+       "Tương tự"
+      ],
+      [
+       "遅れを挽回する",
+       "おくれをばんかいする",
+       "Gỡ lại phần trễ"
+      ],
+      [
+       "遅れを解消する",
+       "おくれをかいしょうする",
+       "Xóa hết phần trễ"
+      ],
+      [
+       "記載",
+       "きさい",
+       "Ghi vào"
+      ],
+      [
+       "並行して実施する",
+       "へいこうしてじっしする",
+       "Làm song song"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bốn mẫu câu (tr.108)",
+     "head": [
+      "Mẫu",
+      "Nghĩa",
+      "Ghép và dùng thế nào",
+      "Ví dụ tự viết"
+     ],
+     "rows": [
+      [
+       "原因は～ためです",
+       "Nguyên nhân là do…",
+       "Thể thường + ためです; danh từ + のためです",
+       "原因は、設定ファイルの更新を忘れたためです。(Nguyên nhân là chúng tôi quên cập nhật file cài đặt.)"
+      ],
+      [
+       "以上で報告を終わります",
+       "Tôi xin kết thúc báo cáo",
+       "Câu đóng, nói nguyên câu. Sau đó im lặng chờ câu hỏi",
+       "進捗は以上です。以上で報告を終わります。(Tiến độ là như vậy. Tôi xin hết phần báo cáo.)"
+      ],
+      [
+       "～後で大事になる",
+       "… thì sau này thành chuyện lớn",
+       "Thường đi sau と, たら hoặc て. 大事 ở đây đọc おおごと, KHÔNG phải だいじ",
+       "小さなミスを隠すと、後で大事になります。(Giấu lỗi nhỏ thì sau thành chuyện lớn.)"
+      ],
+      [
+       "今後は十分注意するようにします",
+       "Từ nay tôi sẽ hết sức chú ý",
+       "Nói sau lời xin lỗi. Tốt nhất thêm việc sẽ làm cụ thể",
+       "申し訳ございません。今後は十分注意するようにします。提出前に二人で確認します。(Tôi xin lỗi. Từ nay sẽ hết sức chú ý, trước khi nộp sẽ có hai người kiểm.)"
+      ]
+     ],
+     "jp": [
+      0
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Từ gợi ý để tự luyện: 手戻りが発生する, 担当者が病気になる, レビューに多くの時間を要する (ようする, tốn); 隠ぺいしようとする (いんぺい, che giấu), 自己判断で実施する (じこはんだん, tự ý làm), セキュリティ対策を講じない (こうじない, không có biện pháp bảo mật)."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "以上で報告を終わります",
+     "r": "いじょうでほうこくをおわります",
+     "ro": "ijoodehookokuwoowarimasu"
+    },
+    {
+     "w": "後で大事になる",
+     "r": "あとでおおごとになる",
+     "ro": "atodeoogotoninaru"
+    },
+    {
+     "w": "今後は十分注意するようにします",
+     "r": "こんごはじゅうぶんちゅういするようにします",
+     "ro": "kongohajuubunchuuisuruyoonishimasu"
+    },
+    {
+     "w": "解決策",
+     "r": "かいけつさく",
+     "ro": "kaiketsusaku"
+    },
+    {
+     "w": "人日",
+     "r": "にんにち",
+     "ro": "ninnichi"
+    },
+    {
+     "w": "欠勤",
+     "r": "けっきん",
+     "ro": "kekkin"
+    },
+    {
+     "w": "割り当てる",
+     "r": "わりあてる",
+     "ro": "wariateru"
+    },
+    {
+     "w": "週末に出勤する",
+     "r": "しゅうまつにしゅっきんする",
+     "ro": "shuumatsunishukkinsuru"
+    },
+    {
+     "w": "類似",
+     "r": "るいじ",
+     "ro": "ruiji"
+    },
+    {
+     "w": "遅れを挽回する",
+     "r": "おくれをばんかいする",
+     "ro": "okurewobankaisuru"
+    },
+    {
+     "w": "遅れを解消する",
+     "r": "おくれをかいしょうする",
+     "ro": "okurewokaishoosuru"
+    },
+    {
+     "w": "記載",
+     "r": "きさい",
+     "ro": "kisai"
+    },
+    {
+     "w": "並行して実施する",
+     "r": "へいこうしてじっしする",
+     "ro": "heikooshitejisshisuru"
+    }
+   ]
+  },
+  {
+   "no": "9-7",
+   "p": 109,
+   "jp": "会話の練習・IT用語",
+   "vi": "Luyện báo cáo với một báo cáo tuần có sẵn",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bài đóng vai: họp báo cáo tiến độ dự án kế toán trên web, báo cáo lập ngày 10月21日 cho việc từ 10月15日 đến 10月21日. Tập đọc bảng này thành lời."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Năm việc trong báo cáo luyện tập (tr.109)",
+     "head": [
+      "作業",
+      "予定",
+      "実績",
+      "状態",
+      "課題・リスク"
+     ],
+     "rows": [
+      [
+       "伝票入力機能 (nhập chứng từ): viết thiết kế chi tiết",
+       "10/12～10/18",
+       "10/12～10/18",
+       "完了",
+       "-"
+      ],
+      [
+       "伝票入力機能: review thiết kế chi tiết",
+       "10/19～10/21",
+       "10/19～10/21",
+       "完了",
+       "-"
+      ],
+      [
+       "支払管理機能 (quản lý thanh toán): コーディング",
+       "10/18～10/28",
+       "10/19～",
+       "遅延",
+       "前工程遅延 (công đoạn trước trễ) nên trễ 1人日"
+      ],
+      [
+       "支払管理機能: コードレビュー",
+       "10/21～11/2",
+       "10/21～",
+       "進行中",
+       "-"
+      ],
+      [
+       "帳票の形式確認 (xác nhận mẫu biểu)",
+       "10/21～10/26",
+       "Chưa có",
+       "保留",
+       "お客様提供待ち (chờ khách cung cấp)"
+      ]
+     ],
+     "jp": [
+      1,
+      3
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Gợi ý thứ tự nói (thêm): hai việc đã xong → một việc đang làm → việc trễ (bao nhiêu, vì sao, bù thế nào) → việc đang chờ khách, xin ngày gửi → câu kết."
+     ]
+    },
+    {
+     "t": "check",
+     "h": "Tự kiểm tra bài 9",
+     "items": [
+      {
+       "q": "Kết quả thực làm, đặt cạnh kế hoạch để so, gọi là gì?",
+       "a": "作業実績 (さぎょうじっせき)"
+      },
+      {
+       "q": "Máy thật chưa tới, tạm dừng việc test. Ghi trạng thái nào?",
+       "a": "保留 (ほりゅう)"
+      },
+      {
+       "q": "Cuộc họp mỗi tuần một lần là ＿＿会議?",
+       "a": "週次 (しゅうじ)"
+      },
+      {
+       "q": "Kiểm tra cuối để quyết có giao hàng được không là gì?",
+       "a": "最終検査 (さいしゅうけんさ)"
+      },
+      {
+       "q": "Quản lý những điều xấu CÓ THỂ xảy ra về bảo mật gọi là gì?",
+       "a": "リスクマネジメント"
+      },
+      {
+       "q": "Cấp cho mỗi người dùng một chứng thư điện tử, “cấp, phân cho” là động từ nào?",
+       "a": "割り当てる (わりあてる)"
+      },
+      {
+       "q": "“Ghi thông tin máy vào đơn” dùng từ nào?",
+       "a": "記載する (きさいする)"
+      },
+      {
+       "q": "大事になる trong “後で大事になる” đọc thế nào?",
+       "a": "おおごとになる"
+      }
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "伝票入力機能",
+     "r": "でんぴょうにゅうりょくきのう",
+     "ro": "denpyoonyuuryokukinoo"
+    },
+    {
+     "w": "支払管理機能",
+     "r": "しはらいかんりきのう",
+     "ro": "shiharaikanrikinoo"
+    },
+    {
+     "w": "コードレビュー",
+     "r": "コードレビュー",
+     "ro": "koodorebyuu"
+    },
+    {
+     "w": "帳票の形式確認",
+     "r": "ちょうひょうのけいしきかくにん",
+     "ro": "choohyoonokeishikikakunin"
+    },
+    {
+     "w": "前工程遅延",
+     "r": "ぜんこうていちえん",
+     "ro": "zenkooteichien"
+    },
+    {
+     "w": "お客様提供待ち",
+     "r": "おきゃくさまていきょうまち",
+     "ro": "okyakusamateikyoomachi"
+    }
+   ]
+  },
+  {
+   "no": "9-8",
+   "p": 178,
+   "jp": "付録1 用語の補足（会議・連絡）",
+   "vi": "Phụ lục 1: từ còn thiếu về họp, liên lạc",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Từ bổ sung (tr.178-188)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "アドホック会議",
+       "アドホックかいぎ",
+       "Họp đột xuất"
+      ],
+      [
+       "臨時会議",
+       "りんじかいぎ",
+       "Họp bất thường, cùng nghĩa trên"
+      ],
+      [
+       "テレビ会議",
+       "テレビかいぎ",
+       "Họp qua truyền hình"
+      ],
+      [
+       "出先",
+       "でさき",
+       "Nơi đang đi việc bên ngoài công ty"
+      ],
+      [
+       "掲示板",
+       "けいじばん",
+       "Bảng thông báo"
+      ],
+      [
+       "否認",
+       "ひにん",
+       "Không duyệt, từ chối (trái với 承認)"
+      ],
+      [
+       "クロスレビュー",
+       "クロスレビュー",
+       "Review chéo cho nhau"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "アドホック会議",
+     "r": "アドホックかいぎ",
+     "ro": "adohokkukaigi"
+    },
+    {
+     "w": "臨時会議",
+     "r": "りんじかいぎ",
+     "ro": "rinjikaigi"
+    },
+    {
+     "w": "テレビ会議",
+     "r": "テレビかいぎ",
+     "ro": "terebikaigi"
+    },
+    {
+     "w": "出先",
+     "r": "でさき",
+     "ro": "desaki"
+    },
+    {
+     "w": "掲示板",
+     "r": "けいじばん",
+     "ro": "keijiban"
+    },
+    {
+     "w": "否認",
+     "r": "ひにん",
+     "ro": "hinin"
+    },
+    {
+     "w": "クロスレビュー",
+     "r": "クロスレビュー",
+     "ro": "kurosurebyuu"
+    }
+   ]
+  }
+ ]
 }

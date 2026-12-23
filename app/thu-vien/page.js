@@ -36,7 +36,7 @@ export default function LibraryHome() {
 
       {CATEGORIES.map((c) => (
         <section key={c.id} className="homesec lbcatsec" id={c.id} style={{ "--el": `rgb(${c.color})` }}>
-          <h2 className="a22th"><span>{c.ico} {c.name}</span> <small>{c.sub}</small> <Link href={`/thu-vien/${c.id}`} className="lbmorelink" onClick={() => sfx.page()}>Xem riêng khu này ›</Link></h2>
+          <h2 className="a22th"><span>{c.ico} {c.name}</span> <small><Y t={c.sub} tap={false} /></small> <Link href={`/thu-vien/${c.id}`} className="lbmorelink" onClick={() => sfx.page()}>Xem riêng khu này ›</Link></h2>
           <Shelf cat={c.id} />
         </section>
       ))}
