@@ -73,10 +73,122 @@
     },
     {
       "t": "text",
+      "h": "Đọc quy trình như hình chữ V",
+      "p": [
+        "Mô hình chữ V ghép mỗi bước thiết kế với một bước kiểm thử: 要件定義 ↔ 受入テスト (đúng thứ khách cần chưa), 基本設計 ↔ 総合テスト (cả hệ thống chạy đúng chưa), 詳細設計 ↔ 結合テスト, lập trình ↔ 単体テスト. Lỗi sinh ra ở bước càng sớm mà phát hiện càng muộn thì sửa càng đắt.",
+        "ウォーターフォール: làm xong bước này mới sang bước sau, tài liệu đầy đủ, hợp khi yêu cầu rõ. アジャイル: làm từng vòng ngắn (スプリント 1–4 tuần), cho khách xem sớm, hợp khi yêu cầu còn đổi. Dự án với khách Nhật nhiều nơi vẫn dùng waterfall và rất coi trọng tài liệu."
+      ]
+    },
+    {
+      "t": "table",
+      "h": "Tài liệu và cuộc họp",
+      "head": [
+        "Từ",
+        "Cách đọc",
+        "Dùng để"
+      ],
+      "jp": [
+        0
+      ],
+      "rows": [
+        [
+          "要件定義書",
+          "ようけんていぎしょ",
+          "Hai bên chốt làm gì và KHÔNG làm gì"
+        ],
+        [
+          "設計書",
+          "せっけいしょ",
+          "Cách làm"
+        ],
+        [
+          "テスト仕様書",
+          "テストしようしょ",
+          "Bước kiểm, dữ liệu, kết quả mong đợi"
+        ],
+        [
+          "議事録",
+          "ぎじろく",
+          "Điều đã quyết, ai làm, hạn khi nào"
+        ],
+        [
+          "課題管理表",
+          "かだいかんりひょう",
+          "Danh sách vấn đề, người phụ trách, trạng thái"
+        ],
+        [
+          "ＷＢＳ",
+          "ダブリュービーエス",
+          "Chia nhỏ công việc để lên lịch"
+        ],
+        [
+          "キックオフ",
+          "キックオフ",
+          "Họp mở đầu dự án"
+        ],
+        [
+          "進捗会議",
+          "しんちょくかいぎ",
+          "Họp tiến độ định kỳ"
+        ],
+        [
+          "レビュー",
+          "レビュー",
+          "Người khác xem tài liệu, mã để tìm lỗi sớm"
+        ]
+      ]
+    },
+    {
+      "t": "text",
       "h": "Báo cáo kiểu Nhật",
       "p": [
         "Kết luận → nguyên nhân → biện pháp và thời hạn. Tin xấu báo sớm. Luôn có con số: trễ mấy ngày, mấy lỗi, xong khi nào.",
         "QCD là ba trục quyết định: 品質 (chất lượng), 費用 (chi phí), 納期 (thời hạn). Khách xin thêm chức năng thì phải nói rõ ảnh hưởng tới cả ba."
+      ]
+    },
+    {
+      "t": "steps",
+      "h": "Khi dự án bị trễ, báo cáo thế nào",
+      "items": [
+        "Nói ngay khi THẤY NGUY CƠ, không chờ tới hạn. Khách Nhật khó chịu vì biết muộn hơn là vì trễ.",
+        "Sự thật và con số: “単体テスト đang trễ 3 ngày, 20 trên 80 mục chưa làm”.",
+        "Nguyên nhân gốc: hỏi “vì sao” nhiều lần (なぜなぜ分析), không dừng ở “do bất cẩn”.",
+        "Phương án: ít nhất hai lựa chọn kèm ảnh hưởng tới QCD.",
+        "Đề nghị điều cần khách quyết và hạn trả lời."
+      ]
+    },
+    {
+      "t": "text",
+      "p": [
+        "“Thêm người” không phải lúc nào cũng nhanh hơn: người mới cần được hướng dẫn, nên thời gian đầu có thể chậm đi. Vì vậy phải nêu cả rủi ro này khi đề xuất."
+      ]
+    },
+    {
+      "t": "text",
+      "h": "Khách đổi yêu cầu (仕様変更)",
+      "p": [
+        "Không gật đầu ngay, cũng không từ chối ngay. Nhận lời xem xét 「持ち帰って検討します」, đánh giá công số, ngày, phần bị ảnh hưởng, rồi báo giá và lịch mới. Chỉ làm khi đã có xác nhận bằng văn bản. Làm trước rồi tính sau là nguồn của tranh chấp.",
+        "Câu Nhật mơ hồ cần hỏi lại: 「なるべく早く」 (sớm nhất có thể) thì hỏi ngày cụ thể; 「いい感じに」 thì xin ví dụ; 「検討します」 của khách nhiều khi là từ chối khéo."
+      ]
+    },
+    {
+      "t": "text",
+      "h": "Ứng xử với khách: những cảnh hay ra đề",
+      "p": [
+        "Đến công ty khách: tới trước 5–10 phút, ở quầy nói theo thứ tự CÔNG TY → TÊN MÌNH → GIỜ HẸN → NGƯỜI GẶP: 「ABC社のグエンと申します。10時に山田様とお約束をしております」. Khi nói về người công ty mình với khách thì không thêm さん.",
+        "Khách hỏi điều chưa biết: không đoán, không nói mỗi “tôi không biết”. Nói sẽ xác nhận và cho GIỜ trả lời: 「確認して、本日17時までにご連絡いたします」. Tới giờ mà chưa xong vẫn phải gọi.",
+        "Demo bị treo: xin lỗi ngắn, nói đang làm gì, xin chờ. Quá vài phút thì chuyển sang tài liệu hoặc ảnh chụp dự phòng. Không đổ lỗi cho mạng, cho đồng nghiệp trước mặt khách.",
+        "Họp nghe không kịp: hỏi lại đúng PHẦN thiếu 「すみません、納期のところをもう一度お願いできますか」, tốt hơn là nói chung “tôi không hiểu”. Cuối họp tóm tắt lại điều đã chốt.",
+        "Chia tay sau onsite: 「大変お世話になりました。今後ともよろしくお願いいたします」. Hiểu lệch đặc tả: dùng ví dụ, hình vẽ, rồi xác nhận bằng VĂN BẢN."
+      ]
+    },
+    {
+      "t": "text",
+      "h": "Viết báo cáo lỗi và nhận xét mã",
+      "p": [
+        "Báo cáo lỗi (バグ票) phải để người khác làm lại được: môi trường và phiên bản, 再現手順 (các bước tái hiện), 期待結果 (mong đợi), 実際の結果 (thực tế), tần suất, ảnh hoặc log, mức nghiêm trọng. “Không chạy” là vô dụng.",
+        "Nhận xét mã: nói về MÃ chứ không nói về NGƯỜI. Nêu điều kiện, hậu quả, đề nghị: 「この条件だと、値が空のときエラーになりそうです。ご確認いただけますか」. Khen cả chỗ tốt.",
+        "Lỡ xóa dữ liệu: DỪNG thao tác, báo leader ngay. Càng làm tiếp càng ghi đè, khó cứu."
       ]
     },
     {
@@ -85,6 +197,328 @@
       "p": [
         "機密性: chỉ người được phép mới xem. 完全性: dữ liệu đúng, không bị sửa. 可用性: cần là dùng được.",
         "Sự cố bảo mật: báo ngay, không tự xử lý một mình, không xóa dấu vết. Báo chậm luôn là đáp án sai."
+      ]
+    },
+    {
+      "t": "table",
+      "h": "Mối đe dọa thường gặp",
+      "head": [
+        "Từ",
+        "Cách đọc",
+        "Là gì, phòng thế nào"
+      ],
+      "jp": [
+        0
+      ],
+      "rows": [
+        [
+          "フィッシング",
+          "フィッシング",
+          "Thư, trang giả để lấy mật khẩu. Không bấm link, tự mở trang chính"
+        ],
+        [
+          "標的型攻撃メール",
+          "ひょうてきがたこうげきメール",
+          "Thư giả nhắm riêng công ty mình, giống thư công việc thật"
+        ],
+        [
+          "ランサムウェア",
+          "ランサムウェア",
+          "Mã hóa dữ liệu rồi đòi tiền. Sao lưu tách khỏi mạng"
+        ],
+        [
+          "ソーシャルエンジニアリング",
+          "ソーシャルエンジニアリング",
+          "Lừa người thay vì phá máy: giả làm nhân viên hỗ trợ hỏi mật khẩu"
+        ],
+        [
+          "ＳＱＬインジェクション",
+          "エスキューエルインジェクション",
+          "Chèn lệnh qua ô nhập. Dùng câu lệnh có tham số"
+        ],
+        [
+          "多要素認証",
+          "たようそにんしょう",
+          "Hai loại chứng cứ trở lên: mật khẩu và điện thoại"
+        ],
+        [
+          "最小権限",
+          "さいしょうけんげん",
+          "Chỉ cấp quyền vừa đủ cho công việc"
+        ]
+      ]
+    },
+    {
+      "t": "steps",
+      "h": "Bấm nhầm link lạ trên máy công ty",
+      "items": [
+        "Ngắt mạng (rút dây, tắt Wi-Fi). KHÔNG tắt máy, không xóa gì, để còn dấu vết điều tra.",
+        "Gọi ngay cho người phụ trách bảo mật. Không gửi thư từ chính máy đó.",
+        "Nói đúng: mấy giờ, thư gì, đã nhập gì.",
+        "Làm theo chỉ dẫn: đổi mật khẩu từ máy khác."
+      ]
+    },
+    {
+      "t": "text",
+      "p": [
+        "Không đưa mã nguồn, dữ liệu khách vào dịch vụ AI hay công cụ dịch công cộng khi chưa được phép. Không dùng dữ liệu cá nhân thật để kiểm thử, phải che đi (マスキング)."
+      ]
+    },
+    {
+      "t": "text",
+      "h": "Vận hành và sự cố",
+      "p": [
+        "障害 xảy ra: ưu tiên KHÔI PHỤC dịch vụ (暫定対応) trước, tìm nguyên nhân gốc và sửa hẳn (恒久対応) sau. Báo khách: ảnh hưởng ai, từ khi nào, đang làm gì, giờ báo tiếp theo.",
+        "Trước khi phát hành phải có: bước làm, người duyệt, cách quay lại bản cũ (切り戻し), và kiểm tra sau phát hành."
+      ]
+    },
+    {
+      "t": "text",
+      "h": "Quy tắc hằng ngày",
+      "p": [
+        "Mật khẩu: DÀI, khó đoán, mỗi dịch vụ một cái, dùng trình quản lý mật khẩu, bật xác thực nhiều yếu tố. Không dán giấy lên màn hình, không gửi qua chat.",
+        "Thư lạ có tệp hóa đơn: không mở, không trả lời, báo bộ phận phụ trách. Nghi ngờ thì gọi người gửi bằng số đã biết từ trước, không dùng số trong thư.",
+        "Mất hoặc để quên máy tính, điện thoại công ty: báo công ty NGAY để khóa từ xa, rồi mới hỏi nhà ga, công an. Tự tìm trước mất thời gian quý nhất.",
+        "Mạng xã hội: không viết tên khách, nội dung dự án, ảnh màn hình, bàn làm việc, kể cả tài khoản riêng tư. Rời chỗ thì khóa màn hình (クリアスクリーン), không để giấy tờ trên bàn (クリアデスク)."
+      ]
+    },
+    {
+      "t": "cases",
+      "h": "Tình huống",
+      "items": [
+        {
+          "s": "Thứ Sáu 17 giờ, bạn thấy lỗi nặng, khách nhận bàn giao thứ Hai. Chưa ai biết.",
+          "why": "Muốn tự sửa trong cuối tuần cho êm là 隠蔽 trong mắt khách nếu sau này lộ ra.",
+          "ok": "Báo leader ngay, nêu ảnh hưởng và phương án, để leader quyết việc báo khách."
+        },
+        {
+          "s": "Khách nói miệng khi họp: “Tiện thể thêm nút xuất Excel nhé.”",
+          "why": "Đó là thay đổi phạm vi. Nhỏ với khách nhưng có thiết kế, kiểm thử đi kèm.",
+          "ok": "Ghi vào 議事録, nói sẽ báo công số và lịch, chờ xác nhận rồi làm."
+        },
+        {
+          "s": "Đồng nghiệp nhờ cho mượn tài khoản vì quên mật khẩu, việc gấp.",
+          "why": "Dùng chung tài khoản thì không biết ai đã làm gì.",
+          "ok": "Từ chối lịch sự, giúp họ liên hệ quản trị để cấp lại."
+        }
+      ]
+    },
+    {
+      "t": "sent",
+      "h": "Câu nói trong dự án",
+      "items": [
+        {
+          "jp": "確認してから、明日の午前中に回答いたします。",
+          "ro": "Kakuninshitekara, ashita no gozenchuu ni kaitoo itashimasu.",
+          "vi": "Tôi sẽ kiểm tra rồi trả lời trong sáng mai.",
+          "words": [
+            {
+              "w": "確認してから",
+              "r": "かくにんしてから",
+              "ro": "kakuninshitekara",
+              "pos": "động từ",
+              "vi": "sau khi xác nhận"
+            },
+            {
+              "w": "、",
+              "pos": "dấu câu"
+            },
+            {
+              "w": "明日",
+              "r": "あした",
+              "ro": "ashita",
+              "pos": "danh từ",
+              "vi": "ngày mai"
+            },
+            {
+              "w": "の",
+              "ro": "no",
+              "pos": "trợ từ",
+              "vi": "của; (nối danh từ)"
+            },
+            {
+              "w": "午前中",
+              "r": "ごぜんちゅう",
+              "ro": "gozenchuu",
+              "pos": "danh từ",
+              "vi": "trong buổi sáng"
+            },
+            {
+              "w": "に",
+              "ro": "ni",
+              "pos": "trợ từ",
+              "vi": "ở, vào, cho, tới"
+            },
+            {
+              "w": "回答",
+              "r": "かいとう",
+              "ro": "kaitoo",
+              "pos": "danh từ",
+              "vi": "câu trả lời"
+            },
+            {
+              "w": "いたします",
+              "ro": "itashimasu",
+              "pos": "động từ",
+              "vi": "làm – khiêm nhường ngữ của する"
+            },
+            {
+              "w": "。",
+              "pos": "dấu câu"
+            }
+          ]
+        },
+        {
+          "jp": "影響範囲を調べています。",
+          "ro": "Eikyoo han'i o shirabete imasu.",
+          "vi": "Chúng tôi đang điều tra phạm vi ảnh hưởng.",
+          "words": [
+            {
+              "w": "影響範囲",
+              "r": "えいきょうはんい",
+              "ro": "eikyoo han'i",
+              "pos": "danh từ",
+              "vi": "phạm vi ảnh hưởng"
+            },
+            {
+              "w": "を",
+              "ro": "o",
+              "pos": "trợ từ",
+              "vi": "(chỉ đối tượng)"
+            },
+            {
+              "w": "調べて",
+              "r": "しらべて",
+              "ro": "shirabete",
+              "pos": "động từ",
+              "vi": "kiểm tra, điều tra"
+            },
+            {
+              "w": "います",
+              "ro": "imasu",
+              "pos": "động từ",
+              "vi": "có, ở; đang"
+            },
+            {
+              "w": "。",
+              "pos": "dấu câu"
+            }
+          ]
+        },
+        {
+          "jp": "仕様変更になりますので、工数を見積もります。",
+          "ro": "Shiyoo henkoo ni narimasu node, koosuu o mitsumorimasu.",
+          "vi": "Vì đây là thay đổi đặc tả nên chúng tôi sẽ ước tính công số.",
+          "words": [
+            {
+              "w": "仕様変更",
+              "r": "しようへんこう",
+              "ro": "shiyoo henkoo",
+              "pos": "danh từ",
+              "vi": "thay đổi đặc tả"
+            },
+            {
+              "w": "に",
+              "ro": "ni",
+              "pos": "trợ từ",
+              "vi": "ở, vào, cho, tới"
+            },
+            {
+              "w": "なります",
+              "ro": "narimasu",
+              "pos": "động từ",
+              "vi": "trở nên"
+            },
+            {
+              "w": "ので",
+              "ro": "node",
+              "pos": "trợ từ",
+              "vi": "vì, nên"
+            },
+            {
+              "w": "、",
+              "pos": "dấu câu"
+            },
+            {
+              "w": "工数",
+              "r": "こうすう",
+              "ro": "koosuu",
+              "pos": "danh từ",
+              "vi": "công số"
+            },
+            {
+              "w": "を",
+              "ro": "o",
+              "pos": "trợ từ",
+              "vi": "(chỉ đối tượng)"
+            },
+            {
+              "w": "見積もります",
+              "r": "みつもります",
+              "ro": "mitsumorimasu",
+              "pos": "động từ",
+              "vi": "ước tính"
+            },
+            {
+              "w": "。",
+              "pos": "dấu câu"
+            }
+          ]
+        },
+        {
+          "jp": "認識が合っているか、確認させてください。",
+          "ro": "Ninshiki ga atte iru ka, kakunin sasete kudasai.",
+          "vi": "Cho tôi xác nhận xem chúng ta hiểu giống nhau không.",
+          "words": [
+            {
+              "w": "認識",
+              "r": "にんしき",
+              "ro": "ninshiki",
+              "pos": "danh từ",
+              "vi": "nhận thức, cách hiểu"
+            },
+            {
+              "w": "が",
+              "ro": "ga",
+              "pos": "trợ từ",
+              "vi": "(chỉ chủ ngữ)"
+            },
+            {
+              "w": "合って",
+              "r": "あって",
+              "ro": "atte",
+              "pos": "động từ",
+              "vi": "khớp, vừa (thể て)"
+            },
+            {
+              "w": "いる",
+              "ro": "iru",
+              "pos": "động từ",
+              "vi": "đang"
+            },
+            {
+              "w": "か",
+              "ro": "ka",
+              "pos": "trợ từ",
+              "vi": "(câu hỏi); hoặc"
+            },
+            {
+              "w": "、",
+              "pos": "dấu câu"
+            },
+            {
+              "w": "確認させてください",
+              "r": "かくにんさせてください",
+              "ro": "kakunin sasete kudasai",
+              "pos": "động từ",
+              "vi": "cho phép tôi kiểm tra"
+            },
+            {
+              "w": "。",
+              "pos": "dấu câu"
+            }
+          ]
+        }
       ]
     },
     {
@@ -415,6 +849,36 @@
               "pos": "dấu câu"
             }
           ]
+        }
+      ]
+    },
+    {
+      "t": "check",
+      "h": "Tự kiểm tra",
+      "items": [
+        {
+          "q": "受入テスト đối chiếu với tài liệu nào?",
+          "a": "要件定義書, vì khách kiểm tra xem có đúng thứ đã yêu cầu không."
+        },
+        {
+          "q": "Sửa một lỗi rồi phải kiểm lại các phần cũ gọi là gì?",
+          "a": "回帰テスト."
+        },
+        {
+          "q": "Website bị sập 2 giờ: yếu tố nào trong CIA bị ảnh hưởng?",
+          "a": "可用性."
+        },
+        {
+          "q": "Bấm link lạ xong nên tắt máy ngay không?",
+          "a": "Không. Ngắt mạng, giữ nguyên máy, báo ngay."
+        },
+        {
+          "q": "議事録 phải có tối thiểu gì?",
+          "a": "Điều đã quyết, việc cần làm, người phụ trách, thời hạn."
+        },
+        {
+          "q": "暫定対応 và 恒久対応 khác nhau thế nào?",
+          "a": "Tạm để chạy lại; sửa tận gốc để không tái diễn."
         }
       ]
     }

@@ -33,7 +33,7 @@ function Reading({ b }) {
 function Pics({ b }) {
   const [hide, setHide] = useState(false), [open, setOpen] = useState({});
   return (
-    <section className="panel lbsec">
+    <section className="panel lbsec" id={hid(b)}>
       <div className="lbdhead"><h2>🖼️ {b.h}</h2><button className="chip sm" aria-pressed={hide} onClick={() => { sfx.click(); setHide(!hide); setOpen({}); }}>{hide ? "Hiện tên" : "Che tên để tự nhớ"}</button></div>
       <div className="lbpics">
         {b.items.map((x, i) => {
@@ -57,9 +57,10 @@ function Pics({ b }) {
   );
 }
 
+const hid = (b) => (b.h ? "m-" + b.h.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-") : undefined);
 export function Block({ b, readings }) {
   if (b.t === "text") return (
-    <section className="panel lbsec">
+    <section className="panel lbsec" id={hid(b)}>
       {b.h && <h2>{b.h}</h2>}
       {b.p.map((x, i) => <p key={i}>{x}</p>)}
     </section>
@@ -67,7 +68,7 @@ export function Block({ b, readings }) {
   if (b.t === "table") {
     const jp = new Set(b.jp || []);
     return (
-      <section className="panel lbsec">
+      <section className="panel lbsec" id={hid(b)}>
         {b.h && <h2>{b.h}</h2>}
         <div className="gvscroll">
           <table className="vnvocab lbtable">
@@ -86,15 +87,39 @@ export function Block({ b, readings }) {
   }
   if (b.t === "sent" && b.play) return <Reading b={b} />;
   if (b.t === "sent") return (
-    <section className="panel lbsec">
+    <section className="panel lbsec" id={hid(b)}>
       {b.h && <h2>{b.h}</h2>}
       {b.items.map((s, i) => <Sentence key={i} s={s} no={i + 1} />)}
+    </section>
+  );
+  // các bước làm theo thứ tự
+  if (b.t === "steps") return (
+    <section className="panel lbsec" id={hid(b)}>
+      <h2>🪜 {b.h}</h2>
+      <ol className="lbsteps">{b.items.map((x, i) => <li key={i}>{x}</li>)}</ol>
+    </section>
+  );
+  // tình huống: tự nghĩ trước rồi mở lời giải
+  if (b.t === "cases") return (
+    <section className="panel lbsec" id={hid(b)}>
+      <h2>🧩 {b.h} <small>tự nghĩ trước, rồi mở lời giải</small></h2>
+      {b.items.map((x, i) => (
+        <details key={i} className="lbcase"><summary><b>Tình huống {i + 1}.</b> {x.s}</summary>
+          <p><b>Phân tích:</b> {x.why}</p><p className="ok"><b>Nên làm:</b> {x.ok}</p>
+        </details>
+      ))}
+    </section>
+  );
+  if (b.t === "check") return (
+    <section className="panel lbsec" id={hid(b)}>
+      <h2>✅ {b.h} <small>trả lời rồi bấm để xem đáp án</small></h2>
+      {b.items.map((x, i) => <details key={i} className="lbcase"><summary><b>{i + 1}.</b> {x.q}</summary><p className="ok">{x.a}</p></details>)}
     </section>
   );
   // hình dụng cụ, máy móc: bấm "Che tên" để tự kiểm tra
   if (b.t === "pics") return <Pics b={b} />;
   if (b.t === "people") return (
-    <section className="panel lbsec">
+    <section className="panel lbsec" id={hid(b)}>
       {b.h && <h2>{b.h}</h2>}
       <div className="lbcast">
         {b.items.map((p, i) => (
@@ -131,6 +156,11 @@ export default function ExtraView({ bookId, id, children }) {
         <div className="lbbar"><ViewBar /></div>
         {X === undefined && <p className="hint" style={{ textAlign: "center" }}>Đang tải…</p>}
         {X === null && <p className="panel lbsec" style={{ textAlign: "center" }}>Không tải được trang này. Hãy kiểm tra mạng rồi tải lại trang.</p>}
+        {X?.blocks?.filter((b) => b.h).length > 8 && (
+          <details className="panel lbsec lbtoc"><summary><b>📑 Mục lục trang này</b> <small>{X.blocks.filter((b) => b.h).length} mục</small></summary>
+            <ol>{X.blocks.filter((b) => b.h).map((b, i) => <li key={i}><a href={`#${b.t === "sent" && b.play ? "bai-doc" : hid(b)}`}>{b.h}</a></li>)}</ol>
+          </details>
+        )}
         {X?.blocks?.map((b, i) => <Block key={i} b={b} readings={readings} />)}
         {X && id !== "tu-vung" && B.cat && <ExamFor book={bookId} id={id} />}
       </>}

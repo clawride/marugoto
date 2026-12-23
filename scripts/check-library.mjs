@@ -126,6 +126,9 @@ export async function checkExtra(file) {
     } else if (b.t === "sent") (b.items || []).forEach((s, j) => checkSentence(s, `${at}.items[${j}]`, E, W));
     else if (b.t === "people") (b.items || []).forEach((p, j) => { if (!p.name || !p.role) E.push(`${at}.items[${j}]: cần name, role`); });
     else if (b.t === "pics") (b.items || []).forEach((p, j) => { if (!p.jp || !p.r || !p.vi || !p.p) E.push(`${at}.items[${j}]: cần jp, r, vi, p`); if (!fs.existsSync(path.join(ROOT, "public", p.img || "?"))) E.push(`${at}.items[${j}]: không có hình ${p.img}`); });
+    else if (b.t === "steps") { if (!b.h || !b.items?.length || b.items.some((x) => typeof x !== "string")) E.push(`${at}: steps cần h và items là chữ`); }
+    else if (b.t === "cases") { if (!b.items?.length || b.items.some((x) => !x.s || !x.why || !x.ok)) E.push(`${at}: cases cần s, why, ok`); }
+    else if (b.t === "check") { if (!b.items?.length || b.items.some((x) => !x.q || !x.a)) E.push(`${at}: check cần q, a`); }
     else if (b.t === "practice") { if (!b.track) E.push(`${at}: thiếu track`); }
     else if (b.t === "quiz") (b.q || []).forEach((q, j) => { const w = `${at}.q[${j}]`; if (q.choices?.length !== q.ex?.opts?.length || !q.choices[q.answer]) E.push(`${w}: lựa chọn / đáp án sai`); if (!q.ex.vi || q.ex.opts.some((o) => !o.why)) E.push(`${w}: thiếu lời giải`); checkSentence(q.ex.stem, w, E, W); q.ex.opts.forEach((o, k) => checkSentence(o.s, `${w}.opts[${k}]`, E, W)); (q.audio || []).filter((l) => l.words).forEach((l, k) => checkSentence(l, `${w}.audio[${k}]`, E, W)); });
     else E.push(`${at}: "t" không hợp lệ: ${b.t}`);

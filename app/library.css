@@ -244,3 +244,17 @@
 .lbpics .lbcell{font-size:18px;font-weight:700}
 .lbpics p{margin:2px 0 0;font-size:14px;line-height:1.55}
 @media (max-width:560px){.lbpics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.lbpics .lbcell{font-size:16px}}
+
+/* trang kiến thức: các bước, tình huống, tự kiểm tra, mục lục */
+.lbsteps{margin:8px 0 0;padding-left:26px;line-height:1.7}
+.lbsteps li{margin:6px 0;padding-left:4px}
+.lbsteps li::marker{color:#9fd8a8;font-weight:700}
+.lbcase{border-top:1px dashed rgba(211,188,142,.25);padding:10px 0}
+.lbcase:first-of-type{border-top:0}
+.lbcase summary{cursor:pointer;line-height:1.6}
+.lbcase p{margin:8px 0 0;padding-left:14px;border-left:3px solid rgba(211,188,142,.4)}
+.lbcase p.ok{border-left-color:#7fd39a}
+.lbtoc summary{cursor:pointer}
+.lbtoc ol{columns:2;column-gap:28px;margin:10px 0 0;padding-left:26px;line-height:1.8}
+.lbtoc li{break-inside:avoid}
+@media (max-width:640px){.lbtoc ol{columns:1}}
