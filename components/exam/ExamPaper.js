@@ -230,14 +230,14 @@ function Paper({ E }) {
         {back}
         <div className="pagehead" style={{ marginTop: 10 }}>
           <p style={{ letterSpacing: 2, margin: "0 0 6px" }} className="jpt">{E.jp || K?.jp}</p>
-          <h1>{E.title}</h1>
+          <h1><Y t={E.title} /></h1>
           {E.source && <p>Nguồn: {E.source}</p>}
           <div className="orn"><span /></div>
         </div>
         <div className="panel lbsec">
           <h2>📋 Cấu trúc đề</h2>
           <table className="vnvocab extab"><thead><tr><th>Phần thi</th><th>Số câu</th><th>Thời gian</th></tr></thead><tbody>
-            {E.sections.map((S2, i) => <tr key={i}><td className="jpt">{S2.jp}</td><td>{S2.parts.reduce((a, P) => a + P.questions.length, 0)} câu</td><td>{S2.minutes ? `${S2.minutes} phút` : "—"}</td></tr>)}
+            {E.sections.map((S2, i) => <tr key={i}><td className="jpt"><Y t={S2.jp} /></td><td>{S2.parts.reduce((a, P) => a + P.questions.length, 0)} câu</td><td>{S2.minutes ? `${S2.minutes} phút` : "—"}</td></tr>)}
           </tbody></table>
           <h3>🎯 Cách chấm</h3>
           <ul>
@@ -277,7 +277,7 @@ function Paper({ E }) {
       {back}
       <div className="panel lbsec exbetween">
         <h2>✅ Đã nộp phần trước</h2>
-        <p>Phần tiếp theo: <b className="jpt">{S.jp}</b> — {secQs.length} câu{real && S.minutes ? ` · ${S.minutes} phút` : ""}</p>
+        <p>Phần tiếp theo: <b className="jpt"><Y t={S.jp} /></b> — {secQs.length} câu{real && S.minutes ? ` · ${S.minutes} phút` : ""}</p>
         <button className="gbtn tri" onClick={() => set((r) => { r.phase = "sec"; return r; })}><span className="c" />Bắt đầu phần thi</button>
       </div>
     </>
@@ -342,7 +342,7 @@ function Paper({ E }) {
           <table className="vnvocab extab"><thead><tr><th>Phần thi</th><th>問題</th><th>Sai / Tổng</th><th></th></tr></thead><tbody>
             {R.parts.map((p, i) => (
               <tr key={i}>
-                <td className="jpt">{p.sec}</td><td className="jpt">{p.part} {p.title && <small>{p.title}</small>}</td>
+                <td className="jpt"><Y t={p.sec} /></td><td className="jpt"><Y t={p.part} /> {p.title && <small><Y t={p.title} /></small>}</td>
                 <td><b className={p.wrong ? "exbad" : "exok"}>{p.wrong}</b> / {p.n}{p.blank ? <small> (bỏ trống {p.blank})</small> : null}</td>
                 <td><div className="bar exbar"><i style={{ width: `${Math.round(((p.n - p.wrong) / p.n) * 100)}%` }} /></div></td>
               </tr>
@@ -370,7 +370,7 @@ function Paper({ E }) {
   return (
     <>
       <div className="exbar-top">
-        <div><b className="jpt">{S.jp}</b><small>Phần {run.si + 1}/{E.sections.length} · {E.title}</small></div>
+        <div><b className="jpt"><Y t={S.jp} /></b><small>Phần {run.si + 1}/{E.sections.length} · {E.title}</small></div>
         <span className="exprog">{nDone}/{secQs.length} câu</span>
         {real && S.minutes ? <span className={`extimer ${left < 300 ? "low" : ""}`}>⏱ {fmtTime(left)}</span> : <span className="extimer">📖 Luyện tập</span>}
         <button className="chip sm" onClick={() => { if (nDone < secQs.length && !confirm(`Còn ${secQs.length - nDone} câu chưa làm (tính là sai). Nộp phần này?`)) return; finishSection(); }}>Nộp phần này ›</button>
@@ -381,9 +381,9 @@ function Paper({ E }) {
         const allDone = pq.every((x) => run.answers[x.id] != null);
         return (
           <section key={pi} className="expart">
-            <h2 className="exparth"><span className="jpt">{P.jp}</span> {P.title && <small>{P.title}{P.titleVi ? ` · ${P.titleVi}` : ""}</small>}</h2>
+            <h2 className="exparth"><span className="jpt"><Y t={P.jp} /></span> {P.title && <small><Y t={P.title} />{P.titleVi ? ` · ${P.titleVi}` : ""}</small>}</h2>
             {P.instr && <p className="exinstr jpt">{P.instr}</p>}
-            {P.instrVi && <p className="exinstrvi">{P.instrVi}</p>}
+            {P.instrVi && <p className="exinstrvi"><Y t={P.instrVi} /></p>}
             <PassageView P={P} revealed={allDone} />
             {pq.map((x) => { no++; return (
               <QuestionCard key={x.id} Q={x.Q} qid={x.id} no={x.Q.no ?? no} ans={run.answers[x.id]} onAnswer={answer}

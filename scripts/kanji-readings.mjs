@@ -20,6 +20,16 @@ const roma = (r) => wanakana.toRomaji(wanakana.toKatakana(r).replace(EXR, (m) =>
 const CNT = { 人: "にん", 名: "めい", 年: "ねん", 月: "がつ", 日: "にち", 時: "じ", 分: "ふん", 秒: "びょう", 回: "かい", 度: "ど", 割: "わり", 条: "じょう", 項: "こう", 号: "ごう", 級: "きゅう", 歳: "さい", 本: "ほん", 台: "だい", 階: "かい", 件: "けん", 枚: "まい", 個: "こ", 倍: "ばい", 円: "えん", 万: "まん", 段: "だん", 点: "てん", 章: "しょう", 課: "か", 版: "はん", 位: "い", 種: "しゅ", 類: "るい", 床: "しょう", 杯: "はい", 食: "しょく", 次: "じ", 番: "ばん", 以上: "いじょう", 時間: "じかん", 年間: "ねんかん", 日間: "にちかん", 週間: "しゅうかん", 人日: "にんにち", 人月: "にんげつ" };
 
 const FIX = fs.existsSync(FIXF) ? JSON.parse(fs.readFileSync(FIXF, "utf8")) : {};
+// riêng đề thi: bảng sửa và âm On cho chữ đứng một mình (kho Kanji của web + exam-fix.json)
+const EXAM = /build-exams/.test(process.argv[1] || "") || process.env.YOMI_EXAM === "1";
+const ON = {};
+if (EXAM) {
+  const e = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "readings", "exam-fix.json"), "utf8"));
+  Object.assign(FIX, e.fix);
+  const kd = path.join(ROOT, "data", "kanji");
+  for (const f of fs.readdirSync(kd)) if (f.startsWith("lv-")) for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(kd, f), "utf8")))) if (v.on?.[0]) ON[k] = [hira(v.on[0].replace(/[.\-]/g, "")), v.vi || ""];
+  for (const k in e.on) ON[k] ||= [e.on[k], ""];
+}
 const OKF = path.join(ROOT, "data", "readings", "library-ok.json"); // từ máy đoán đã được xem lại: {từ: cách đọc}
 export const OK = fs.existsSync(OKF) ? JSON.parse(fs.readFileSync(OKF, "utf8")) : {};
 const V = new Map(), M = new Map(), AMB = new Map(); // từ → cách đọc / nghĩa (lấy lần gặp đầu) · từ có nhiều cách đọc
@@ -31,6 +41,12 @@ for (const x of all) for (const v of [...(x.vocab || []), ...(x.terms || [])]) i
 for (const x of all) for (const s of x.full || []) for (const k of s.key || []) note(k.w, k.r);
 const words = (o) => { if (Array.isArray(o)) o.forEach(words); else if (o && typeof o === "object") { if (typeof o.w === "string" && o.r) note(o.w, o.r, typeof o.vi === "string" ? o.vi : ""); Object.values(o).forEach(words); } };
 all.forEach(words);
+// từ trong phần tách từ của đề thi và từ vựng các khóa (đã kiểm): chỉ dùng khi Thư viện chưa có và mọi nơi đọc giống nhau
+const X = new Map();
+const ex = (o) => { if (Array.isArray(o)) o.forEach(ex); else if (o && typeof o === "object") { if (typeof o.w === "string" && typeof o.r === "string" && KANJI.test(o.w) && !KANJI.test(o.r)) { const e = X.get(o.w) || X.set(o.w, { r: new Map(), vi: typeof o.vi === "string" ? o.vi : "" }).get(o.w), h = hira(o.r); e.r.set(h, (e.r.get(h) || 0) + 1); } Object.values(o).forEach(ex); } };
+const dir = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) dir(p); else if (e.name.endsWith(".json")) ex(JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""))); } };
+dir(path.join(ROOT, "data", "exams"));
+for (const [w, e] of X) if (!V.has(w) && e.r.size === 1 && (EXAM || ([...w].length > 1 && !["済み", "切り", "施工", "盛り土"].includes(w)))) note(w, [...e.r.keys()][0], e.vi);
 
 const tk = await new Promise((ok, no) => kuromoji.builder({ dicPath: path.join(ROOT, "node_modules", "kuromoji", "dict") }).build((e, t) => (e ? no(e) : ok(t))));
 export const guessed = new Map();
@@ -39,6 +55,7 @@ export const guessed = new Map();
 const FIXK = Object.keys(FIX).filter((w) => [...w].length > 1).sort((a, b) => b.length - a.length);
 function split(run, before) {
   if (!KANJI.test(run)) return [[run, run, { は: "wa", へ: "e", を: "o" }[run]]]; // toàn kana: để nguyên cụm
+  if (ON[run] && !V.has(run)) return [[run, ON[run][0], , ON[run][1]]]; // chữ đứng một mình trong đề: âm On
   if (FIX[run]) return [[run, FIX[run]]];
   // khóa 2 chữ chỉ khớp khi không dính chữ Hán khác hai bên (tránh 睡眠時|間)
   const at = (k) => { for (let i = run.indexOf(k); i >= 0; i = run.indexOf(k, i + 1)) if ([...k].length > 2 || !((KANJI.test(k[0]) && KANJI.test(run[i - 1] || "")) || (KANJI.test(k.at(-1)) && KANJI.test(run[i + k.length] || "")))) return i; return -1; };
@@ -100,6 +117,8 @@ export function readingsFor(L) {
         const id = (d ? "#" : "") + run;
         if (rd[id]) continue;
         const seg = split(run, b);
+        // đáp án nhiễu là từ không có thật (商晶, 解認…): không bịa cách đọc
+        if (EXAM && /^[㐀-鿿]{2}$/.test(run) && seg.length === 2 && !seg.some(([w]) => FIX[w] || /[一二三四五六七八九十百千万]/.test(w)) && !d) { rd[id] = [run]; continue; }
         rd[id] = seg.map((s) => s[0]);
         for (const [w, r, ro, vi] of seg) { const k = d && w === seg[0][0] ? "#" + w : w; if (!rw[k] && !KANJI.test(r)) { rw[k] = [r === w ? 0 : r, ro || roma(r), (k[0] === "#" ? "" : mean(w, r) || vi || "").slice(0, 90)]; const ps = parts(w, r); if (ps) rw[k].push(ps); } }
       }
