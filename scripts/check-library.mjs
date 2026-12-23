@@ -132,6 +132,7 @@ function checkBlocks(blocks, name, E, W) {
     } else if (b.t === "sent") (b.items || []).forEach((s, j) => checkSentence(s, `${at}.items[${j}]`, E, W));
     else if (b.t === "people") (b.items || []).forEach((p, j) => { if (!p.name || !p.role) E.push(`${at}.items[${j}]: cần name, role`); });
     else if (b.t === "pics") (b.items || []).forEach((p, j) => { if (!p.jp || !p.r || !p.vi || !p.p) E.push(`${at}.items[${j}]: cần jp, r, vi, p`); if (!fs.existsSync(path.join(ROOT, "public", p.img || "?"))) E.push(`${at}.items[${j}]: không có hình ${p.img}`); });
+    else if (b.t === "fig") { if (!b.h || !b.p || !fs.existsSync(path.join(ROOT, "public", b.img || "?"))) E.push(`${at}: fig cần h, p và hình có thật (${b.img})`); }
     else if (b.t === "steps") { if (!b.h || !b.items?.length || b.items.some((x) => typeof x !== "string")) E.push(`${at}: steps cần h và items là chữ`); }
     else if (b.t === "cases") { if (!b.items?.length || b.items.some((x) => !x.s || !x.why || !x.ok)) E.push(`${at}: cases cần s, why, ok`); }
     else if (b.t === "check") { if (!b.items?.length || b.items.some((x) => !x.q || !x.a)) E.push(`${at}: check cần q, a`); }

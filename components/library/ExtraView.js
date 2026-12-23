@@ -98,6 +98,14 @@ export function Block({ b }) {
       <ol className="lbsteps">{b.items.map((x, i) => <li key={i}><Y t={x} /></li>)}</ol>
     </section>
   );
+  // hình vẽ kỹ thuật (SVG tự vẽ)
+  if (b.t === "fig") return (
+    <figure className="panel lbsec lbfig" id={hid(b)}>
+      <h2>🖼️ <Y t={b.h} /></h2>
+      <a href={b.img} target="_blank" rel="noreferrer" title="Mở hình lớn"><img src={b.img} alt={`${b.h}. ${b.p}`} loading="lazy" /></a>
+      <figcaption><Y t={b.p} /> <small>(Hình tự vẽ, không theo tỉ lệ. Bấm vào hình để mở lớn.)</small></figcaption>
+    </figure>
+  );
   // tình huống: tự nghĩ trước rồi mở lời giải
   if (b.t === "cases") return (
     <section className="panel lbsec" id={hid(b)}>
