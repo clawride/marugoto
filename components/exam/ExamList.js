@@ -24,8 +24,9 @@ function runBusy(id) {
 function ExamCard({ x, S }) {
   const me = S?.exam?.[x.id];
   const busy = runBusy(x.id);
-  const name = x.mini ? "Đề mẫu" : `Đề ${String(x.order || 1).padStart(2, "0")}`;
-  const muc = (x.note || "").replace(/^Mức\s*/i, "").split(/\s*[·(]/)[0];
+  const part = x.id.match(/-kokka-([abc])-/)?.[1];
+  const name = x.mini ? "Đề mẫu" : part ? `Phần ${part.toUpperCase()}` : `Đề ${String(x.order || 1).padStart(2, "0")}`;
+  const muc = part ? "" : (x.note || "").replace(/^Mức\s*/i, "").split(/\s*[·(]/)[0];
   const tag = x.mini ? "Rút gọn" : x.kind === "nghe" ? `Đỗ từ ${x.pass}%` : x.era === "2010" ? "Khuôn 2010–2020" : x.kind === "kyu" ? "Khuôn 2003–2009" : "Hiện hành";
   const state = busy ? ["run", "▶ Đang làm dở"] : me ? [me.passed ? "pass" : "done", `${me.passed ? "Đỗ · " : ""}Cao nhất ${me.best}`] : ["new", "Chưa làm"];
   return (
