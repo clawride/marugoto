@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Block } from "@/components/library/ExtraView";
 import { ViewBar } from "@/components/library/Sentence";
+import { QuizBlock, PracticeBlock, ReviewNext } from "@/components/exam/ReviewBlocks";
 import { sfx } from "@/lib/sfx";
 
 export default function ReviewPage() {
@@ -13,7 +14,7 @@ export default function ReviewPage() {
   useEffect(() => { fetch(`/exams/on-thi/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(setX); }, [id]);
   return (
     <>
-      <Link href="/de-thi/on-thi" className="back" onClick={() => sfx.page()}>‹ Ôn thi</Link>
+      <Link href={X?.cat ? "/de-thi/on-thi#nghe" : "/de-thi/on-thi"} className="back" onClick={() => sfx.page()}>‹ Ôn thi</Link>
       {X === undefined && <p className="hint" style={{ textAlign: "center", marginTop: 30 }}>Đang tải…</p>}
       {X === null && <p style={{ marginTop: 30 }}>Không tìm thấy bài ôn. <Link href="/de-thi/on-thi">Về danh sách</Link></p>}
       {X && <>
@@ -24,7 +25,8 @@ export default function ReviewPage() {
           <div className="orn"><span /></div>
         </div>
         <div className="lbbar"><ViewBar /></div>
-        {X.blocks.map((b, i) => <Block key={i} b={b} />)}
+        {X.blocks.map((b, i) => b.t === "quiz" ? <QuizBlock key={i} b={b} /> : b.t === "practice" ? <PracticeBlock key={i} b={b} /> : <Block key={i} b={b} />)}
+        {X.cat && <ReviewNext X={X} />}
         {X.source && <p className="hint lbnote">Tổng hợp tham khảo: {X.source}</p>}
       </>}
     </>

@@ -30,6 +30,33 @@ function Reading({ b }) {
   );
 }
 
+function Pics({ b }) {
+  const [hide, setHide] = useState(false), [open, setOpen] = useState({});
+  return (
+    <section className="panel lbsec">
+      <div className="lbdhead"><h2>🖼️ {b.h}</h2><button className="chip sm" aria-pressed={hide} onClick={() => { sfx.click(); setHide(!hide); setOpen({}); }}>{hide ? "Hiện tên" : "Che tên để tự nhớ"}</button></div>
+      <div className="lbpics">
+        {b.items.map((x, i) => {
+          const off = hide && !open[i];
+          return (
+            <figure key={i}>
+              <img src={x.img} alt={off ? "Dụng cụ cần nhớ tên" : x.vi} width="640" height="480" loading="lazy" />
+              {off ? <button className="chip" onClick={() => setOpen({ ...open, [i]: true })}>Xem đáp án</button> : (
+                <figcaption>
+                  <button className="lbcell jpt" onClick={() => say(x.jp)} title="Bấm để nghe">{x.jp}</button>
+                  {x.r !== x.jp && <small className="jpt">{x.r}</small>}
+                  <b>{x.vi}</b>
+                  <p>{x.p}</p>
+                </figcaption>
+              )}
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function Block({ b, readings }) {
   if (b.t === "text") return (
     <section className="panel lbsec">
@@ -64,6 +91,8 @@ export function Block({ b, readings }) {
       {b.items.map((s, i) => <Sentence key={i} s={s} no={i + 1} />)}
     </section>
   );
+  // hình dụng cụ, máy móc: bấm "Che tên" để tự kiểm tra
+  if (b.t === "pics") return <Pics b={b} />;
   if (b.t === "people") return (
     <section className="panel lbsec">
       {b.h && <h2>{b.h}</h2>}

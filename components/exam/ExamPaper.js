@@ -79,7 +79,7 @@ function Explain({ Q, open, ans, refs }) {
   );
 }
 
-function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlayed, review, gain, refs }) {
+export function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlayed, review, gain, refs }) {
   const done = ans != null;
   const showChoices = done || !Q.hideChoices;
   return (
@@ -109,7 +109,7 @@ function QuestionCard({ Q, qid, no, ans, onAnswer, locked, real, played, onPlaye
   );
 }
 
-function PassageView({ P, revealed }) {
+export function PassageView({ P, revealed }) {
   const [an, setAn] = useState(false);
   if (!P.passage) return null;
   return (

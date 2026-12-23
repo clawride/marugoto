@@ -10,8 +10,8 @@ import { sfx } from "@/lib/sfx";
 import ProGuide from "@/components/exam/ProGuide";
 import { REVIEW_INDEX } from "@/components/exam/ReviewList";
 
-const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "安全", "IT", "介護読解・聴解", "安全読解・聴解", "IT読解・聴解"] };
-const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "安全": "An toàn lao động", IT: "Dự án IT", "介護読解・聴解": "Chăm sóc: đọc và nghe", "安全読解・聴解": "An toàn: đọc và nghe", "IT読解・聴解": "IT: đọc và nghe" };
+const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "介護福祉士", "安全", "建設（学科）", "建設（実技）", "IT", "介護読解・聴解", "安全読解・聴解", "IT読解・聴解"] };
+const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "介護福祉士": "Chăm sóc: thi quốc gia", "安全": "An toàn lao động", "建設（学科）": "Xây dựng: lý thuyết", "建設（実技）": "Xây dựng: thực hành", IT: "Dự án IT", "介護読解・聴解": "Chăm sóc: đọc và nghe", "安全読解・聴解": "An toàn: đọc và nghe", "IT読解・聴解": "IT: đọc và nghe" };
 const EQ = { "4級": "N5", "3級": "N4", "2級": "N2", "1級": "N1" }; // ôn thi tương đương cho đề cũ
 const LV_KEY = "exam_level";
 const getLv = () => { try { return localStorage.getItem(LV_KEY) || ""; } catch { return ""; } };
@@ -48,7 +48,7 @@ function ReviewLinks({ lv, reviews }) {
   if (!reviews) return null;
   const want = EQ[lv] || lv;
   const mine = reviews.filter((r) => r.level === want);
-  const general = reviews.filter((r) => !r.level);
+  const general = reviews.filter((r) => !r.level && !r.cat);
   if (!mine.length && !general.length) return null;
   return (
     <div className="exrevbar">
@@ -81,8 +81,10 @@ export default function ExamList({ kind }) {
   }, [list, kind]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!tabs.length) return;
-    const q = new URLSearchParams(location.search).get("cap");
-    const want = [q, getLv()].find((v) => v && tabs.some((t) => t.lv === v));
+    const P = new URLSearchParams(location.search), q = P.get("cap"), cat = P.get("nghe");
+    // ?nghe=<cat>: mở tab đề đầu tiên của nghề đó
+    const byCat = cat && tabs.find((t) => t.kind === "nghe" && list.some((x) => x.kind === "nghe" && x.level === t.lv && x.cat === cat))?.lv;
+    const want = [q, byCat, getLv()].find((v) => v && tabs.some((t) => t.lv === v));
     setLv(want || tabs[0].lv);
   }, [tabs]);
   const pick = (v) => { setLv(v); setLvStore(v); sfx.click?.(); };
@@ -123,7 +125,7 @@ export default function ExamList({ kind }) {
       {cur && (
         <section className="exlvsec">
           <div className="exgrid">{shown.map((x) => <ExamCard key={x.id} x={x} S={S} />)}</div>
-          {cur.kind === "nghe" ? <ProGuide list={shown} /> : <ReviewLinks lv={lv} reviews={reviews} />}
+          {cur.kind === "nghe" ? <ProGuide list={shown} reviews={reviews} /> : <ReviewLinks lv={lv} reviews={reviews} />}
         </section>
       )}
       {Array.isArray(list) && !tabs.length && <p className="panel lbsec exempty">Chưa có đề nào.</p>}

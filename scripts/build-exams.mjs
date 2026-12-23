@@ -124,7 +124,7 @@ for (const f of fs.readdirSync(RSRC).filter((f) => f.endsWith(".json")).sort()) 
   E.forEach((x) => console.log("  ✗ " + x));
   if (CHECK) W.forEach((x) => console.log("  ! " + x));
   if (E.length) { bad += E.length; continue; }
-  review.push({ id: L.id, jp: L.jp, vi: L.vi, intro: L.intro || "", ico: L.ico || "📘", level: L.level || "", tag: L.tag || "", order: L.order ?? 99, source: L.source || "" });
+  review.push({ id: L.id, jp: L.jp, vi: L.vi, intro: L.intro || "", ico: L.ico || "📘", level: L.level || "", ...(L.cat ? { cat: L.cat } : {}), tag: L.tag || "", order: L.order ?? 99, source: L.source || "" });
   if (!CHECK) fs.writeFileSync(path.join(ROUT, `${L.id}.json`), JSON.stringify(L));
 }
 review.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
