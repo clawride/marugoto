@@ -7,6 +7,7 @@ import path from "path";
 
 process.argv.push("--nokuro"); // đóng gói nhanh: bỏ phần đối chiếu cách đọc bằng kuromoji
 const { checkLesson, checkExtra } = await import("./check-library.mjs");
+const { readingsFor, writeUi } = await import("./kanji-readings.mjs"); // cách đọc cho Kanji lẫn trong câu tiếng Việt
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const SRC = path.join(ROOT, "data", "library");
@@ -24,8 +25,8 @@ for (const book of fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, 
     if (!lesson && !extra) continue;
     const { E, L } = await (lesson ? checkLesson : checkExtra)(path.join(dir, f));
     if (E.length) { bad += E.length; console.error(`✗ ${book}/${f}:\n  ` + E.slice(0, 8).join("\n  ") + (E.length > 8 ? `\n  … và ${E.length - 8} lỗi nữa` : "")); continue; }
-    if (extra) { fs.writeFileSync(path.join(out, `${L.id}.json`), JSON.stringify(L)); extras++; continue; }
-    fs.writeFileSync(path.join(out, `${L.n}.json`), JSON.stringify(L));
+    if (extra) { fs.writeFileSync(path.join(out, `${L.id}.json`), JSON.stringify({ ...L, yomi: readingsFor(L) })); extras++; continue; }
+    fs.writeFileSync(path.join(out, `${L.n}.json`), JSON.stringify({ ...L, yomi: readingsFor(L) }));
     lessons++;
     for (const v of L.vocab) {
       const k = `${v.w}|${v.r || ""}`;
@@ -38,4 +39,5 @@ for (const book of fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, 
   fs.writeFileSync(path.join(out, "vocab.json"), JSON.stringify(list));
   console.log(`📚 ${book}: ${lessons} bài, ${extras} trang tra cứu, ${list.length} từ vựng → public/library/${book}/`);
 }
+writeUi();
 if (bad) { console.error(`\n✗ Thư viện sách: ${bad} lỗi dữ liệu — sửa rồi chạy lại (chi tiết: node scripts/check-library.mjs)`); process.exit(1); }

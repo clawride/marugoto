@@ -1,10 +1,10 @@
 "use client";
 // 📚 Một cuốn sách trong Thư viện: thông tin sách · danh sách bài · trang tra cứu thêm
-import KaigoText from "@/components/library/KaigoText";
 import practiceReadings from "@/data/readings/kaigo-romaji-practice.json";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useGame } from "@/components/Game";
+import Y from "@/components/library/Yomi";
 import { bookById, lessonName, catById } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
 
@@ -19,11 +19,11 @@ export default function BookPage() {
     <>
       <Link href={`/thu-vien/${B.cat || "it"}`} className="back" onClick={() => sfx.page()}>‹ {catById(B.cat || "it")?.name || "Thư viện sách"}</Link>
       <div className="pagehead" style={{ marginTop: 10 }}>
-        <p style={{ letterSpacing: 2, margin: "0 0 6px" }}>{B.level} · <KaigoText text={B.sub} readings={readings} /></p>
-        <h1 className="jpt">{B.title}</h1>
+        <p style={{ letterSpacing: 2, margin: "0 0 6px" }}>{B.level} · <Y t={B.sub} tap={false} /></p>
+        <h1 className="jpt"><Y t={B.title} tap={false} /></h1>
         {readings && <p className="lbromaji" lang="ja-Latn">{B.titleRo}</p>}
         <p>{B.vi}</p>
-        <p className="hint" style={{ marginTop: 4 }}>{B.authors} · {B.publisher}</p>
+        <p className="hint" style={{ marginTop: 4 }}><Y t={B.authors} tap={false} /> · {B.publisher}</p>
         <div className="orn"><span /></div>
       </div>
 
@@ -48,7 +48,7 @@ export default function BookPage() {
           <div className="lbextras">
             {B.extras.filter((x) => x.kt).map((x) => (
               <Link key={x.id} href={`/thu-vien/${B.id}/${x.id}`} className="panel lbextra" onClick={() => sfx.page()}>
-                <span aria-hidden="true">{x.ico}</span><b>{x.vi}</b><small className="jpt">{x.jp}</small>
+                <span aria-hidden="true">{x.ico}</span><b><Y t={x.vi} tap={false} /></b><small className="jpt"><Y t={x.jp} tap={false} /></small>
               </Link>
             ))}
           </div>
@@ -59,7 +59,7 @@ export default function BookPage() {
         <div className="lbextras">
           {B.extras.filter((x) => !x.kt).map((x) => (
             <Link key={x.id} href={`/thu-vien/${B.id}/${x.id}`} className="panel lbextra" onClick={() => sfx.page()}>
-              <span aria-hidden="true">{x.ico}</span><b>{x.vi}</b><small className="jpt"><KaigoText text={x.jp} readings={readings} /></small>
+              <span aria-hidden="true">{x.ico}</span><b><Y t={x.vi} tap={false} /></b><small className="jpt"><Y t={x.jp} tap={false} /></small>
             </Link>
           ))}
         </div>
@@ -70,11 +70,11 @@ export default function BookPage() {
         <div className="lblessons">
           {B.lessons.map((l) => (
             <Link key={l.n} href={`/thu-vien/${B.id}/${l.n}`} className={`panel lbles ${done[l.n] ? "done" : ""}`} onClick={() => sfx.page()}>
-              <span className="lblesn"><KaigoText text={lessonName(B, l.n)} readings={readings} /></span>
+              <span className="lblesn"><Y t={lessonName(B, l.n)} tap={false} /></span>
               <div>
-                <b className="jpt">{l.jp}</b>
+                <b className="jpt"><Y t={l.jp} tap={false} /></b>
                 {readings && <span className="lbromaji" lang="ja-Latn">{l.ro}</span>}
-                <small>{l.vi}</small>
+                <small><Y t={l.vi} tap={false} /></small>
               </div>
               <em>{done[l.n] ? "✓ Đã học" : `tr. ${l.page}`}</em>
             </Link>

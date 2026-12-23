@@ -1,6 +1,4 @@
 "use client";
-import KaigoText from "./KaigoText";
-import practiceReadings from "@/data/readings/kaigo-romaji-practice.json";
 import Rom from "@/components/Rom";
 // 📚 Một bài trong Thư viện sách: tình huống · các mẫu câu chính (giải thích + ví dụ) · hội thoại luyện đọc · cách nói tương tự · từ vựng · mẹo
 // Dữ liệu: public/library/<sách>/<bài>.json (scripts/build-library.mjs)
@@ -13,6 +11,7 @@ import { speakLines, stopSpeak } from "@/lib/tts";
 import { bookById, lessonUrl, lessonName } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
 import ExamFor from "@/components/library/ExamFor";
+import Y, { YomiProvider } from "@/components/library/Yomi";
 import Practice from "@/components/library/Practice";
 import { Block } from "@/components/library/ExtraView";
 import { PASS, practiceOf, saveScore } from "@/lib/chuyenmon";
@@ -61,19 +60,18 @@ export default function LessonView({ bookId, n, children }) {
   const L = useLibJson(lessonUrl(bookId, n));
   const { S, update } = useGame();
   if (!B || !meta) return <p style={{ marginTop: 40 }}>Không tìm thấy bài. <Link href="/thu-vien">Về Thư viện</Link></p>;
-  const annotate = text => bookId === "kaigo-jiko" ? <KaigoText text={text} readings={practiceReadings} /> : text;
   const done = !!S?.lib?.[bookId]?.[n];
   const prev = B.lessons.find((l) => l.n === n - 1), next = B.lessons.find((l) => l.n === n + 1);
   const toggleDone = () => { update((s) => { s.lib ||= {}; s.lib[bookId] ||= {}; if (done) delete s.lib[bookId][n]; else s.lib[bookId][n] = Date.now(); }); sfx.click(); };
 
   return (
-    <>
-      <Link href={`/thu-vien/${bookId}`} className="back" onClick={() => sfx.page()}>‹ {annotate(B.title)}</Link>
+    <YomiProvider data={L?.yomi}>
+      <Link href={`/thu-vien/${bookId}`} className="back" onClick={() => sfx.page()}>‹ <Y t={B.title} tap={false} /></Link>
       <div className="pagehead lbhead" style={{ marginTop: 10 }}>
-        <p style={{ letterSpacing: 2, margin: "0 0 6px" }}>{annotate(lessonName(B, n))} · BÀI {n} · sách tr. {meta.page}–{meta.endPage ?? (next ? next.page - 1 : meta.page + 10)}</p>
-        <h1 className="jpt">{meta.jp}</h1>
+        <p style={{ letterSpacing: 2, margin: "0 0 6px" }}><Y t={lessonName(B, n)} tap={false} /> · BÀI {n} · sách tr. {meta.page}–{meta.endPage ?? (next ? next.page - 1 : meta.page + 10)}</p>
+        <h1 className="jpt"><Y t={meta.jp} /></h1>
         <p className="lbro" style={{ margin: "6px 0 0" }}>{meta.ro}</p>
-        <p>{meta.vi}</p>
+        <p><Y t={meta.vi} /></p>
         <div className="orn"><span /></div>
       </div>
 
@@ -92,19 +90,19 @@ export default function LessonView({ bookId, n, children }) {
       {L && <>
         <section className="panel lbsec" id="tinh-huong">
           <h2>{B.sceneHead || "🎬 Tình huống trong sách"}</h2>
-          <p>{annotate(L.scene)}</p>
-          {!!L.people?.length && <div className="lbpeople">{L.people.map((p, i) => <span key={i} className="lbperson"><b className="jpt">{p.name}</b> {p.ro && <i>{p.ro}</i>} — {p.role}</span>)}</div>}
-          {!!L.goals?.length && <><h3>🎯 Sau bài này bạn có thể</h3><ul>{L.goals.map((g, i) => <li key={i}>{annotate(g)}</li>)}</ul></>}
+          <p><Y t={L.scene} /></p>
+          {!!L.people?.length && <div className="lbpeople">{L.people.map((p, i) => <span key={i} className="lbperson"><b className="jpt">{p.name}</b> {p.ro && <i>{p.ro}</i>} — <Y t={p.role} /></span>)}</div>}
+          {!!L.goals?.length && <><h3>🎯 Sau bài này bạn có thể</h3><ul>{L.goals.map((g, i) => <li key={i}><Y t={g} /></li>)}</ul></>}
         </section>
 
         {!!L.full?.length && (
           <section className="lbfull" id="theo-sach">
             <h2 className="a22th">📗 Nội dung đầy đủ theo sách</h2>
             <p className="hint">Đi theo đúng thứ tự và số trang của sách, diễn giải lại bằng tiếng Việt. Có thêm ghi chú ở chỗ quy định đã thay đổi.</p>
-            {L.full.length > 1 && <ol className="panel lbsec lbfulltoc">{L.full.map((s, i) => <li key={i}><a href={`#muc-${i + 1}`}><span className="jpt">{s.jp}</span> {s.vi} <small>tr. {s.p}</small></a></li>)}</ol>}
+            {L.full.length > 1 && <ol className="panel lbsec lbfulltoc">{L.full.map((s, i) => <li key={i}><a href={`#muc-${i + 1}`}><span className="jpt"><Y t={s.jp} tap={false} /></span> <Y t={s.vi} tap={false} /> <small>tr. {s.p}</small></a></li>)}</ol>}
             {L.full.map((s, i) => (
               <div key={i} id={`muc-${i + 1}`} className="lbfs">
-                <h3><small>{s.no} · tr. {s.p}</small><span className="jpt">{s.jp}</span> {s.vi}</h3>
+                <h3><small>{s.no} · tr. {s.p}</small><span className="jpt"><Y t={s.jp} /></span> <Y t={s.vi} /></h3>
                 {!!s.key?.length && (
                   <details className="lbkey"><summary>🔤 Cách đọc {s.key.length} từ khóa của mục này</summary>
                     <div>{s.key.map((k, j) => <button key={j} className="lbkw" onClick={() => say(k.r.split("（")[0])} title="Bấm để nghe"><b className="jpt">{k.w}</b>{k.r !== k.w && <span className="jpt">{k.r}</span>}<i>{k.ro}</i></button>)}</div>
@@ -119,14 +117,14 @@ export default function LessonView({ bookId, n, children }) {
         {!!L.know?.length && (
           <section className="panel lbsec" id="kien-thuc">
             <h2>📖 Kiến thức nền <small>chủ đề của bài đọc trong sách, giải thích ngắn</small></h2>
-            {L.know.map((p, i) => <p key={i}>{annotate(p)}</p>)}
+            {L.know.map((p, i) => <p key={i}><Y t={p} /></p>)}
           </section>
         )}
 
         {!!L.facts?.length && (
           <section className="panel lbsec" id="chi-tiet">
             <h2>📌 Chi tiết trong sách <small>số liệu, chú thích hình và bảng</small></h2>
-            <ul>{L.facts.map((f, i) => <li key={i}>{f.vi} <small className="lbfact"><span className="jpt">{f.jp}</span> (tr. {f.p})</small></li>)}</ul>
+            <ul>{L.facts.map((f, i) => <li key={i}><Y t={f.vi} /> <small className="lbfact"><span className="jpt">{f.jp}</span> (tr. {f.p})</small></li>)}</ul>
           </section>
         )}
 
@@ -138,7 +136,7 @@ export default function LessonView({ bookId, n, children }) {
                 <div key={i} className="lbterm">
                   <button className="lbcell jpt" onClick={() => say(t.r || t.w)} title="Bấm để nghe"><b>{t.w}</b></button>
                   {t.r && t.r !== t.w && <span className="jpt lbwr"> {t.r}</span>} <i className={bookId === "kaigo-jiko" ? "lbromaji" : "lbro"}>{t.ro}</i>{t.en && <em> · {t.en}</em>}
-                  <p>{t.vi}</p>
+                  <p><Y t={t.vi} /></p>
                 </div>
               ))}
             </div>
@@ -154,14 +152,14 @@ export default function LessonView({ bookId, n, children }) {
                 <div>
                   <b className="jpt">{g.p}</b>
                   <div className="lbro">{g.ro}</div>
-                  <div className="lbvi">{g.vi}</div>
+                  <div className="lbvi"><Y t={g.vi} /></div>
                 </div>
                 <button className="lbspk" onClick={() => say(g.p.replace(/〇〇|○○/g, "まるまる"))} aria-label="Nghe mẫu câu">🔊</button>
               </div>
               <dl className="lbgdl">
-                <dt>Cấu tạo</dt><dd className="jpt">{annotate(g.form)}</dd>
-                <dt>Cách dùng</dt><dd>{annotate(g.use)}</dd>
-                {!!g.notes?.length && <><dt>Lưu ý</dt><dd><ul>{g.notes.map((x, i) => <li key={i}>{annotate(x)}</li>)}</ul></dd></>}
+                <dt>Cấu tạo</dt><dd className="jpt"><Y t={g.form} /></dd>
+                <dt>Cách dùng</dt><dd><Y t={g.use} /></dd>
+                {!!g.notes?.length && <><dt>Lưu ý</dt><dd><ul>{g.notes.map((x, i) => <li key={i}><Y t={x} /></li>)}</ul></dd></>}
               </dl>
               <div className="lbexs">
                 <h4>Ví dụ</h4>
@@ -183,7 +181,7 @@ export default function LessonView({ bookId, n, children }) {
             <h2>🗣 Cách nói tương tự</h2>
             {L.phrases.map((p, i) => (
               <div key={i} className="lbphr">
-                <h3>{p.h}</h3>
+                <h3><Y t={p.h} /></h3>
                 {p.items.map((s, j) => <Sentence key={j} s={s} />)}
               </div>
             ))}
@@ -193,7 +191,7 @@ export default function LessonView({ bookId, n, children }) {
         {!!L.discuss?.length && (
           <section className="panel lbsec" id="thao-luan">
             <h2>🤔 Câu hỏi thảo luận <small>tự trả lời bằng tiếng Nhật</small></h2>
-            <ol>{L.discuss.map((q, i) => <li key={i}>{typeof q === "string" ? annotate(q) : <><span className="jpt">{q.jp}</span><Rom text={q.jp} /><small className="lbvi">{q.vi}</small></>}</li>)}</ol>
+            <ol>{L.discuss.map((q, i) => <li key={i}>{typeof q === "string" ? <Y t={q} /> : <><span className="jpt">{q.jp}</span><Rom text={q.jp} /><small className="lbvi">{q.vi}</small></>}</li>)}</ol>
           </section>
         )}
 
@@ -205,7 +203,7 @@ export default function LessonView({ bookId, n, children }) {
         {!!L.tips?.length && (
           <section className="panel lbsec" id="meo">
             <h2>{B.tipsHead || "💡 Mẹo công sở Nhật"}</h2>
-            <ul>{L.tips.map((t, i) => <li key={i}>{annotate(t)}</li>)}</ul>
+            <ul>{L.tips.map((t, i) => <li key={i}><Y t={t} /></li>)}</ul>
           </section>
         )}
 
@@ -227,6 +225,6 @@ export default function LessonView({ bookId, n, children }) {
           {next ? <Link href={`/thu-vien/${bookId}/${next.n}`} className="chip dk" onClick={() => sfx.page()}>Bài {next.n} ›</Link> : <span />}
         </div>
       </>}
-    </>
+    </YomiProvider>
   );
 }

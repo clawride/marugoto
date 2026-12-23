@@ -1,219 +1,2814 @@
 {
-  "n": 12,
-  "scene": "Nhóm học cùng đọc một câu hỏi tình huống. Mỗi người gạch chân từ khóa, chọn một đáp án và giải thích vì sao đáp án đó phù hợp với mong muốn của người được chăm sóc.",
-  "goals": ["Đọc đúng yêu cầu của đề và đối chiếu các lựa chọn.","Dùng một chi tiết trong tình huống làm căn cứ giải thích."],
-  "people": [],
-  "know": [
-    "Chương cuối nối kinh nghiệm đi làm với các chủ đề trong kỳ thi, như tự lập, phẩm giá, quan sát và giao tiếp. Hãy đọc cả yêu cầu của đề: 適切なもの hỏi phương án phù hợp, còn 不適切なもの hỏi phương án không phù hợp."
-  ],
-  "terms": [
-    {"w":"国家試験","r":"こっかしけん","ro":"kokkashiken","vi":"kỳ thi quốc gia","pos":"danh từ"},
-    {"w":"介護福祉士","r":"かいごふくしし","ro":"kaigofukushishi","vi":"chuyên viên chăm sóc được chứng nhận tại Nhật","pos":"danh từ"},
-    {"w":"事例","r":"じれい","ro":"jirei","vi":"tình huống điển hình","pos":"danh từ"},
-    {"w":"選択肢","r":"せんたくし","ro":"sentakushi","vi":"phương án lựa chọn","pos":"danh từ"},
-    {"w":"根拠","r":"こんきょ","ro":"konkyo","vi":"căn cứ","pos":"danh từ"},
-    {"w":"自立支援","r":"じりつしえん","ro":"jiritsushien","vi":"hỗ trợ tự lập","pos":"danh từ"}
-  ],
-  "grammar": [
-    {
-      "no": 1,
-      "p": "〜を選びます",
-      "ro": "… o erabimasu",
-      "vi": "Chọn…",
-      "form": "Danh từ + を + 選びます",
-      "use": "Nhắc lại đối tượng cần chọn trước khi làm bài.",
-      "ex": [
-        {
-          "jp": "適切なものを選びます。",
-          "ro": "tekisetsuna mono o erabimasu.",
-          "vi": "Tôi chọn phương án phù hợp.",
-          "words": [
-            {"w":"適切な","r":"てきせつな","ro":"tekisetsuna","vi":"phù hợp","pos":"tính từ"},
-            {"w":"もの","ro":"mono","vi":"thứ, phương án","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"選びます","r":"えらびます","ro":"erabimasu","vi":"chọn","pos":"động từ"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "不適切なものを選びます。",
-          "ro": "futekisetsuna mono o erabimasu.",
-          "vi": "Tôi chọn phương án không phù hợp.",
-          "words": [
-            {"w":"不適切な","r":"ふてきせつな","ro":"futekisetsuna","vi":"không phù hợp","pos":"tính từ"},
-            {"w":"もの","ro":"mono","vi":"thứ, phương án","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"選びます","r":"えらびます","ro":"erabimasu","vi":"chọn","pos":"động từ"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "p": "〜が大切です",
-      "ro": "… ga taisetsu desu",
-      "vi": "… là điều quan trọng",
-      "form": "Danh từ + が + 大切です",
-      "use": "Chỉ ra nguyên tắc được hỏi trong tình huống.",
-      "ex": [
-        {
-          "jp": "本人の意思が大切です。",
-          "ro": "honnin no ishi ga taisetsu desu.",
-          "vi": "Ý muốn của bản thân cụ rất quan trọng.",
-          "words": [
-            {"w":"本人","r":"ほんにん","ro":"honnin","vi":"bản thân người đó","pos":"danh từ"},
-            {"w":"の","ro":"no","vi":"của, nối hai danh từ","pos":"trợ từ"},
-            {"w":"意思","r":"いし","ro":"ishi","vi":"ý muốn","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"大切","r":"たいせつ","ro":"taisetsu","vi":"quan trọng","pos":"tính từ"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "自立支援が大切です。",
-          "ro": "jiritsushien ga taisetsu desu.",
-          "vi": "Việc hỗ trợ tự lập rất quan trọng.",
-          "words": [
-            {"w":"自立支援","r":"じりつしえん","ro":"jiritsushien","vi":"hỗ trợ tự lập","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"大切","r":"たいせつ","ro":"taisetsu","vi":"quan trọng","pos":"tính từ"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "p": "〜からです",
-      "ro": "… kara desu",
-      "vi": "Là vì…",
-      "form": "Câu nêu lý do + からです",
-      "use": "Đưa ra căn cứ cho một lựa chọn.",
-      "ex": [
-        {
-          "jp": "本人の希望に合うからです。",
-          "ro": "honnin no kibou ni au karadesu.",
-          "vi": "Vì điều đó phù hợp với mong muốn của cụ.",
-          "words": [
-            {"w":"本人","r":"ほんにん","ro":"honnin","vi":"bản thân người đó","pos":"danh từ"},
-            {"w":"の","ro":"no","vi":"của, nối hai danh từ","pos":"trợ từ"},
-            {"w":"希望","r":"きぼう","ro":"kibou","vi":"nguyện vọng","pos":"danh từ"},
-            {"w":"に","ro":"ni","vi":"ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)","pos":"trợ từ"},
-            {"w":"合う","r":"あう","ro":"au","vi":"phù hợp","pos":"động từ"},
-            {"w":"からです","ro":"karadesu","vi":"là vì…","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "自分で選べるからです。",
-          "ro": "jibun de eraberu karadesu.",
-          "vi": "Vì cụ có thể tự chọn.",
-          "words": [
-            {"w":"自分","r":"じぶん","ro":"jibun","vi":"bản thân","pos":"danh từ"},
-            {"w":"で","ro":"de","vi":"ở, bằng","pos":"trợ từ"},
-            {"w":"選べる","r":"えらべる","ro":"eraberu","vi":"có thể tự chọn","pos":"động từ"},
-            {"w":"からです","ro":"karadesu","vi":"là vì…","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    }
-  ],
-  "dialog": {
-    "title": "Giải thích một đáp án trong nhóm ôn thi",
-    "lines": [
-      {
-        "jp": "何が大切ですか。",
-        "ro": "nani ga taisetsu desu ka?",
-        "vi": "Điều gì là quan trọng?",
-        "words": [
-          {"w":"何","r":"なに","ro":"nani","vi":"gì","pos":"từ để hỏi"},
-          {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-          {"w":"大切","r":"たいせつ","ro":"taisetsu","vi":"quan trọng","pos":"tính từ"},
-          {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-          {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-          {"w":"。"}
-        ],
-        "sp": "Người học A"
-      },
-      {
-        "jp": "本人の意思が大切です。",
-        "ro": "honnin no ishi ga taisetsu desu.",
-        "vi": "Ý muốn của bản thân cụ rất quan trọng.",
-        "words": [
-          {"w":"本人","r":"ほんにん","ro":"honnin","vi":"bản thân người đó","pos":"danh từ"},
-          {"w":"の","ro":"no","vi":"của, nối hai danh từ","pos":"trợ từ"},
-          {"w":"意思","r":"いし","ro":"ishi","vi":"ý muốn","pos":"danh từ"},
-          {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-          {"w":"大切","r":"たいせつ","ro":"taisetsu","vi":"quan trọng","pos":"tính từ"},
-          {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Người học B"
-      },
-      {
-        "jp": "どうしてこの答えを選びましたか。",
-        "ro": "doushite kono kotae o erabimashita ka?",
-        "vi": "Vì sao bạn chọn đáp án này?",
-        "words": [
-          {"w":"どうして","ro":"doushite","vi":"tại sao","pos":"từ để hỏi"},
-          {"w":"この","ro":"kono","vi":"… này","pos":"từ chỉ định"},
-          {"w":"答え","r":"こたえ","ro":"kotae","vi":"đáp án","pos":"danh từ"},
-          {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-          {"w":"選びました","r":"えらびました","ro":"erabimashita","vi":"đã chọn","pos":"động từ"},
-          {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-          {"w":"。"}
-        ],
-        "sp": "Người học A"
-      },
-      {
-        "jp": "本人の希望に合うからです。",
-        "ro": "honnin no kibou ni au karadesu.",
-        "vi": "Vì điều đó phù hợp với mong muốn của cụ.",
-        "words": [
-          {"w":"本人","r":"ほんにん","ro":"honnin","vi":"bản thân người đó","pos":"danh từ"},
-          {"w":"の","ro":"no","vi":"của, nối hai danh từ","pos":"trợ từ"},
-          {"w":"希望","r":"きぼう","ro":"kibou","vi":"nguyện vọng","pos":"danh từ"},
-          {"w":"に","ro":"ni","vi":"ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)","pos":"trợ từ"},
-          {"w":"合う","r":"あう","ro":"au","vi":"phù hợp","pos":"động từ"},
-          {"w":"からです","ro":"karadesu","vi":"là vì…","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Người học B"
-      }
-    ]
+ "n": 12,
+ "scene": "Nhóm học cùng đọc một câu hỏi tình huống. Mỗi người gạch chân từ khóa, chọn một đáp án và giải thích vì sao đáp án đó phù hợp với mong muốn của người được chăm sóc.",
+ "goals": [
+  "Đọc đúng yêu cầu của đề và đối chiếu các lựa chọn.",
+  "Dùng một chi tiết trong tình huống làm căn cứ giải thích."
+ ],
+ "people": [],
+ "know": [
+  "Chương cuối nối kinh nghiệm đi làm với các chủ đề trong kỳ thi, như tự lập, phẩm giá, quan sát và giao tiếp. Hãy đọc cả yêu cầu của đề: 適切なもの hỏi phương án phù hợp, còn 不適切なもの hỏi phương án không phù hợp."
+ ],
+ "terms": [
+  {
+   "w": "国家試験",
+   "r": "こっかしけん",
+   "ro": "kokkashiken",
+   "vi": "kỳ thi quốc gia",
+   "pos": "danh từ"
   },
-  "phrases": [],
-  "vocab": [
-    {"w":"国家試験","r":"こっかしけん","ro":"kokkashiken","vi":"kỳ thi quốc gia","pos":"danh từ"},
-    {"w":"介護福祉士","r":"かいごふくしし","ro":"kaigofukushishi","vi":"chuyên viên chăm sóc được chứng nhận tại Nhật","pos":"danh từ"},
-    {"w":"事例","r":"じれい","ro":"jirei","vi":"tình huống điển hình","pos":"danh từ"},
-    {"w":"選択肢","r":"せんたくし","ro":"sentakushi","vi":"phương án lựa chọn","pos":"danh từ"},
-    {"w":"根拠","r":"こんきょ","ro":"konkyo","vi":"căn cứ","pos":"danh từ"},
-    {"w":"自立支援","r":"じりつしえん","ro":"jiritsushien","vi":"hỗ trợ tự lập","pos":"danh từ"},
-    {"w":"適切な","r":"てきせつな","ro":"tekisetsuna","vi":"phù hợp","pos":"tính từ"},
-    {"w":"もの","ro":"mono","vi":"thứ, phương án","pos":"danh từ"},
-    {"w":"選びます","r":"えらびます","ro":"erabimasu","vi":"chọn","pos":"động từ"},
-    {"w":"不適切な","r":"ふてきせつな","ro":"futekisetsuna","vi":"không phù hợp","pos":"tính từ"},
-    {"w":"本人","r":"ほんにん","ro":"honnin","vi":"bản thân người đó","pos":"danh từ"},
-    {"w":"意思","r":"いし","ro":"ishi","vi":"ý muốn","pos":"danh từ"},
-    {"w":"大切","r":"たいせつ","ro":"taisetsu","vi":"quan trọng","pos":"tính từ"},
-    {"w":"希望","r":"きぼう","ro":"kibou","vi":"nguyện vọng","pos":"danh từ"},
-    {"w":"合う","r":"あう","ro":"au","vi":"phù hợp","pos":"động từ"},
-    {"w":"自分","r":"じぶん","ro":"jibun","vi":"bản thân","pos":"danh từ"},
-    {"w":"選べる","r":"えらべる","ro":"eraberu","vi":"có thể tự chọn","pos":"động từ"},
-    {"w":"答え","r":"こたえ","ro":"kotae","vi":"đáp án","pos":"danh từ"},
-    {"w":"選びました","r":"えらびました","ro":"erabimashita","vi":"đã chọn","pos":"động từ"},
-    {"w":"問題文","r":"もんだいぶん","ro":"mondaibun","vi":"phần dẫn của câu hỏi"},
-    {"w":"設問","r":"せつもん","ro":"setsumon","vi":"câu hỏi trong đề"},
-    {"w":"解答","r":"かいとう","ro":"kaitou","vi":"lời giải hoặc đáp án"},
-    {"w":"判断","r":"はんだん","ro":"handan","vi":"phán đoán"},
-    {"w":"復習","r":"ふくしゅう","ro":"fukushuu","vi":"ôn tập"},
-    {"w":"解説","r":"かいせつ","ro":"kaisetsu","vi":"lời giải thích đáp án"}
-  ],
-  "discuss": ["Cụ muốn tự chọn quần áo. Giữa việc chọn hộ và đưa cho cụ hai bộ để lựa, bạn chọn cách nào? Giải thích bằng 〜からです."],
-  "tips": ["Khoanh 不 trong 不適切 trước khi đọc các phương án. Một chữ này làm đổi yêu cầu của cả câu hỏi."]
+  {
+   "w": "介護福祉士",
+   "r": "かいごふくしし",
+   "ro": "kaigofukushishi",
+   "vi": "chuyên viên chăm sóc được chứng nhận tại Nhật",
+   "pos": "danh từ"
+  },
+  {
+   "w": "事例",
+   "r": "じれい",
+   "ro": "jirei",
+   "vi": "tình huống điển hình",
+   "pos": "danh từ"
+  },
+  {
+   "w": "選択肢",
+   "r": "せんたくし",
+   "ro": "sentakushi",
+   "vi": "phương án lựa chọn",
+   "pos": "danh từ"
+  },
+  {
+   "w": "根拠",
+   "r": "こんきょ",
+   "ro": "konkyo",
+   "vi": "căn cứ",
+   "pos": "danh từ"
+  },
+  {
+   "w": "自立支援",
+   "r": "じりつしえん",
+   "ro": "jiritsushien",
+   "vi": "hỗ trợ tự lập",
+   "pos": "danh từ"
+  }
+ ],
+ "grammar": [
+  {
+   "no": 1,
+   "p": "〜を選びます",
+   "ro": "… o erabimasu",
+   "vi": "Chọn…",
+   "form": "Danh từ + を + 選びます",
+   "use": "Nhắc lại đối tượng cần chọn trước khi làm bài.",
+   "ex": [
+    {
+     "jp": "適切なものを選びます。",
+     "ro": "tekisetsuna mono o erabimasu.",
+     "vi": "Tôi chọn phương án phù hợp.",
+     "words": [
+      {
+       "w": "適切な",
+       "r": "てきせつな",
+       "ro": "tekisetsuna",
+       "vi": "phù hợp",
+       "pos": "tính từ"
+      },
+      {
+       "w": "もの",
+       "ro": "mono",
+       "vi": "thứ, phương án",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "選びます",
+       "r": "えらびます",
+       "ro": "erabimasu",
+       "vi": "chọn",
+       "pos": "động từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "不適切なものを選びます。",
+     "ro": "futekisetsuna mono o erabimasu.",
+     "vi": "Tôi chọn phương án không phù hợp.",
+     "words": [
+      {
+       "w": "不適切な",
+       "r": "ふてきせつな",
+       "ro": "futekisetsuna",
+       "vi": "không phù hợp",
+       "pos": "tính từ"
+      },
+      {
+       "w": "もの",
+       "ro": "mono",
+       "vi": "thứ, phương án",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "選びます",
+       "r": "えらびます",
+       "ro": "erabimasu",
+       "vi": "chọn",
+       "pos": "động từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "p": "〜が大切です",
+   "ro": "… ga taisetsu desu",
+   "vi": "… là điều quan trọng",
+   "form": "Danh từ + が + 大切です",
+   "use": "Chỉ ra nguyên tắc được hỏi trong tình huống.",
+   "ex": [
+    {
+     "jp": "本人の意思が大切です。",
+     "ro": "honnin no ishi ga taisetsu desu.",
+     "vi": "Ý muốn của bản thân cụ rất quan trọng.",
+     "words": [
+      {
+       "w": "本人",
+       "r": "ほんにん",
+       "ro": "honnin",
+       "vi": "bản thân người đó",
+       "pos": "danh từ"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "vi": "của, nối hai danh từ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "意思",
+       "r": "いし",
+       "ro": "ishi",
+       "vi": "ý muốn",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "大切",
+       "r": "たいせつ",
+       "ro": "taisetsu",
+       "vi": "quan trọng",
+       "pos": "tính từ"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "自立支援が大切です。",
+     "ro": "jiritsushien ga taisetsu desu.",
+     "vi": "Việc hỗ trợ tự lập rất quan trọng.",
+     "words": [
+      {
+       "w": "自立支援",
+       "r": "じりつしえん",
+       "ro": "jiritsushien",
+       "vi": "hỗ trợ tự lập",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "大切",
+       "r": "たいせつ",
+       "ro": "taisetsu",
+       "vi": "quan trọng",
+       "pos": "tính từ"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "p": "〜からです",
+   "ro": "… kara desu",
+   "vi": "Là vì…",
+   "form": "Câu nêu lý do + からです",
+   "use": "Đưa ra căn cứ cho một lựa chọn.",
+   "ex": [
+    {
+     "jp": "本人の希望に合うからです。",
+     "ro": "honnin no kibou ni au karadesu.",
+     "vi": "Vì điều đó phù hợp với mong muốn của cụ.",
+     "words": [
+      {
+       "w": "本人",
+       "r": "ほんにん",
+       "ro": "honnin",
+       "vi": "bản thân người đó",
+       "pos": "danh từ"
+      },
+      {
+       "w": "の",
+       "ro": "no",
+       "vi": "của, nối hai danh từ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "希望",
+       "r": "きぼう",
+       "ro": "kibou",
+       "vi": "nguyện vọng",
+       "pos": "danh từ"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "vi": "ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "合う",
+       "r": "あう",
+       "ro": "au",
+       "vi": "phù hợp",
+       "pos": "động từ"
+      },
+      {
+       "w": "からです",
+       "ro": "karadesu",
+       "vi": "là vì…",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "自分で選べるからです。",
+     "ro": "jibun de eraberu karadesu.",
+     "vi": "Vì cụ có thể tự chọn.",
+     "words": [
+      {
+       "w": "自分",
+       "r": "じぶん",
+       "ro": "jibun",
+       "vi": "bản thân",
+       "pos": "danh từ"
+      },
+      {
+       "w": "で",
+       "ro": "de",
+       "vi": "ở, bằng",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "選べる",
+       "r": "えらべる",
+       "ro": "eraberu",
+       "vi": "có thể tự chọn",
+       "pos": "động từ"
+      },
+      {
+       "w": "からです",
+       "ro": "karadesu",
+       "vi": "là vì…",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dialog": {
+  "title": "Giải thích một đáp án trong nhóm ôn thi",
+  "lines": [
+   {
+    "jp": "何が大切ですか。",
+    "ro": "nani ga taisetsu desu ka?",
+    "vi": "Điều gì là quan trọng?",
+    "words": [
+     {
+      "w": "何",
+      "r": "なに",
+      "ro": "nani",
+      "vi": "gì",
+      "pos": "từ để hỏi"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "vi": "đánh dấu chủ ngữ",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "大切",
+      "r": "たいせつ",
+      "ro": "taisetsu",
+      "vi": "quan trọng",
+      "pos": "tính từ"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "vi": "đánh dấu câu hỏi",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Người học A"
+   },
+   {
+    "jp": "本人の意思が大切です。",
+    "ro": "honnin no ishi ga taisetsu desu.",
+    "vi": "Ý muốn của bản thân cụ rất quan trọng.",
+    "words": [
+     {
+      "w": "本人",
+      "r": "ほんにん",
+      "ro": "honnin",
+      "vi": "bản thân người đó",
+      "pos": "danh từ"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "vi": "của, nối hai danh từ",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "意思",
+      "r": "いし",
+      "ro": "ishi",
+      "vi": "ý muốn",
+      "pos": "danh từ"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "vi": "đánh dấu chủ ngữ",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "大切",
+      "r": "たいせつ",
+      "ro": "taisetsu",
+      "vi": "quan trọng",
+      "pos": "tính từ"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Người học B"
+   },
+   {
+    "jp": "どうしてこの答えを選びましたか。",
+    "ro": "doushite kono kotae o erabimashita ka?",
+    "vi": "Vì sao bạn chọn đáp án này?",
+    "words": [
+     {
+      "w": "どうして",
+      "ro": "doushite",
+      "vi": "tại sao",
+      "pos": "từ để hỏi"
+     },
+     {
+      "w": "この",
+      "ro": "kono",
+      "vi": "… này",
+      "pos": "từ chỉ định"
+     },
+     {
+      "w": "答え",
+      "r": "こたえ",
+      "ro": "kotae",
+      "vi": "đáp án",
+      "pos": "danh từ"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "vi": "đánh dấu đối tượng của hành động",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "選びました",
+      "r": "えらびました",
+      "ro": "erabimashita",
+      "vi": "đã chọn",
+      "pos": "động từ"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "vi": "đánh dấu câu hỏi",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Người học A"
+   },
+   {
+    "jp": "本人の希望に合うからです。",
+    "ro": "honnin no kibou ni au karadesu.",
+    "vi": "Vì điều đó phù hợp với mong muốn của cụ.",
+    "words": [
+     {
+      "w": "本人",
+      "r": "ほんにん",
+      "ro": "honnin",
+      "vi": "bản thân người đó",
+      "pos": "danh từ"
+     },
+     {
+      "w": "の",
+      "ro": "no",
+      "vi": "của, nối hai danh từ",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "希望",
+      "r": "きぼう",
+      "ro": "kibou",
+      "vi": "nguyện vọng",
+      "pos": "danh từ"
+     },
+     {
+      "w": "に",
+      "ro": "ni",
+      "vi": "ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "合う",
+      "r": "あう",
+      "ro": "au",
+      "vi": "phù hợp",
+      "pos": "động từ"
+     },
+     {
+      "w": "からです",
+      "ro": "karadesu",
+      "vi": "là vì…",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Người học B"
+   }
+  ]
+ },
+ "phrases": [],
+ "vocab": [
+  {
+   "w": "国家試験",
+   "r": "こっかしけん",
+   "ro": "kokkashiken",
+   "vi": "kỳ thi quốc gia",
+   "pos": "danh từ"
+  },
+  {
+   "w": "介護福祉士",
+   "r": "かいごふくしし",
+   "ro": "kaigofukushishi",
+   "vi": "chuyên viên chăm sóc được chứng nhận tại Nhật",
+   "pos": "danh từ"
+  },
+  {
+   "w": "事例",
+   "r": "じれい",
+   "ro": "jirei",
+   "vi": "tình huống điển hình",
+   "pos": "danh từ"
+  },
+  {
+   "w": "選択肢",
+   "r": "せんたくし",
+   "ro": "sentakushi",
+   "vi": "phương án lựa chọn",
+   "pos": "danh từ"
+  },
+  {
+   "w": "根拠",
+   "r": "こんきょ",
+   "ro": "konkyo",
+   "vi": "căn cứ",
+   "pos": "danh từ"
+  },
+  {
+   "w": "自立支援",
+   "r": "じりつしえん",
+   "ro": "jiritsushien",
+   "vi": "hỗ trợ tự lập",
+   "pos": "danh từ"
+  },
+  {
+   "w": "適切な",
+   "r": "てきせつな",
+   "ro": "tekisetsuna",
+   "vi": "phù hợp",
+   "pos": "tính từ"
+  },
+  {
+   "w": "もの",
+   "ro": "mono",
+   "vi": "thứ, phương án",
+   "pos": "danh từ"
+  },
+  {
+   "w": "選びます",
+   "r": "えらびます",
+   "ro": "erabimasu",
+   "vi": "chọn",
+   "pos": "động từ"
+  },
+  {
+   "w": "不適切な",
+   "r": "ふてきせつな",
+   "ro": "futekisetsuna",
+   "vi": "không phù hợp",
+   "pos": "tính từ"
+  },
+  {
+   "w": "本人",
+   "r": "ほんにん",
+   "ro": "honnin",
+   "vi": "bản thân người đó",
+   "pos": "danh từ"
+  },
+  {
+   "w": "意思",
+   "r": "いし",
+   "ro": "ishi",
+   "vi": "ý muốn",
+   "pos": "danh từ"
+  },
+  {
+   "w": "大切",
+   "r": "たいせつ",
+   "ro": "taisetsu",
+   "vi": "quan trọng",
+   "pos": "tính từ"
+  },
+  {
+   "w": "希望",
+   "r": "きぼう",
+   "ro": "kibou",
+   "vi": "nguyện vọng",
+   "pos": "danh từ"
+  },
+  {
+   "w": "合う",
+   "r": "あう",
+   "ro": "au",
+   "vi": "phù hợp",
+   "pos": "động từ"
+  },
+  {
+   "w": "自分",
+   "r": "じぶん",
+   "ro": "jibun",
+   "vi": "bản thân",
+   "pos": "danh từ"
+  },
+  {
+   "w": "選べる",
+   "r": "えらべる",
+   "ro": "eraberu",
+   "vi": "có thể tự chọn",
+   "pos": "động từ"
+  },
+  {
+   "w": "答え",
+   "r": "こたえ",
+   "ro": "kotae",
+   "vi": "đáp án",
+   "pos": "danh từ"
+  },
+  {
+   "w": "選びました",
+   "r": "えらびました",
+   "ro": "erabimashita",
+   "vi": "đã chọn",
+   "pos": "động từ"
+  },
+  {
+   "w": "問題文",
+   "r": "もんだいぶん",
+   "ro": "mondaibun",
+   "vi": "phần dẫn của câu hỏi"
+  },
+  {
+   "w": "設問",
+   "r": "せつもん",
+   "ro": "setsumon",
+   "vi": "câu hỏi trong đề"
+  },
+  {
+   "w": "解答",
+   "r": "かいとう",
+   "ro": "kaitou",
+   "vi": "lời giải hoặc đáp án"
+  },
+  {
+   "w": "判断",
+   "r": "はんだん",
+   "ro": "handan",
+   "vi": "phán đoán"
+  },
+  {
+   "w": "復習",
+   "r": "ふくしゅう",
+   "ro": "fukushuu",
+   "vi": "ôn tập"
+  },
+  {
+   "w": "解説",
+   "r": "かいせつ",
+   "ro": "kaisetsu",
+   "vi": "lời giải thích đáp án"
+  }
+ ],
+ "discuss": [
+  "Cụ muốn tự chọn quần áo. Giữa việc chọn hộ và đưa cho cụ hai bộ để lựa, bạn chọn cách nào? Giải thích bằng 〜からです."
+ ],
+ "tips": [
+  "Khoanh 不 trong 不適切 trước khi đọc các phương án. Một chữ này làm đổi yêu cầu của cả câu hỏi."
+ ],
+ "full": [
+  {
+   "no": "12-1",
+   "p": 64,
+   "jp": "現場経験の強み",
+   "vi": "Lợi thế của người đang đi làm",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Nhiều 技能実習生 (thực tập sinh) và 特定技能 sợ 国家試験 (kỳ thi quốc gia) vì tiếng Nhật khó. Nhưng họ có thứ sinh viên không có: 実践力 (năng lực thực tế). Tác giả ước chừng sách này phủ 30～40% kiến thức cốt lõi của kỳ thi."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Chương sách và môn thi",
+     "head": [
+      "Trong sách",
+      "Môn thi",
+      "Cách đọc",
+      "Phần liên quan"
+     ],
+     "rows": [
+      [
+       "Chương 1: rủi ro, pháp lý",
+       "介護の基本",
+       "かいごのきほん",
+       "An toàn, đạo đức nghề"
+      ],
+      [
+       "Chương 2: ヒヤリハット, PDCA",
+       "介護過程",
+       "かいごかてい",
+       "Đánh giá, lập kế hoạch"
+      ],
+      [
+       "Chương 3: tai nạn, y tế",
+       "発達と老化の理解・医療的ケア",
+       "はったつとろうかのりかい・いりょうてきケア",
+       "Hiểu lão hóa; chăm sóc y tế"
+      ],
+      [
+       "Chương 4: cấp cứu, bệnh học",
+       "こころとからだのしくみ",
+       "こころとからだのしくみ",
+       "Bệnh học, khẩn cấp"
+      ],
+      [
+       "Chương 5: ghi chép, giao tiếp",
+       "コミュニケーション技術",
+       "コミュニケーションぎじゅつ",
+       "Kỹ năng giao tiếp"
+      ]
+     ],
+     "jp": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Từ kỳ thi tháng 1/2026 có パート合格: đề chia thành 3 phần, đỗ phần nào thì được miễn thi phần đó trong hai năm tiếp theo. Người vừa làm vừa học có thể chia sức theo từng phần."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "国家試験",
+     "r": "こっかしけん",
+     "ro": "kokkashiken"
+    },
+    {
+     "w": "実践力",
+     "r": "じっせんりょく",
+     "ro": "jissenryoku"
+    },
+    {
+     "w": "技能実習生",
+     "r": "ぎのうじっしゅうせい",
+     "ro": "ginoojisshuusei"
+    },
+    {
+     "w": "特定技能",
+     "r": "とくていぎのう",
+     "ro": "tokuteiginoo"
+    },
+    {
+     "w": "介護の基本",
+     "r": "かいごのきほん",
+     "ro": "kaigonokihon"
+    },
+    {
+     "w": "介護過程",
+     "r": "かいごかてい",
+     "ro": "kaigokatei"
+    },
+    {
+     "w": "発達と老化の理解",
+     "r": "はったつとろうかのりかい",
+     "ro": "hattatsutorookanorikai"
+    },
+    {
+     "w": "医療的ケア",
+     "r": "いりょうてきケア",
+     "ro": "iryootekikea"
+    },
+    {
+     "w": "こころとからだのしくみ",
+     "r": "こころとからだのしくみ",
+     "ro": "kokorotokaradanoshikumi"
+    },
+    {
+     "w": "コミュニケーション技術",
+     "r": "コミュニケーションぎじゅつ",
+     "ro": "komyunikeeshongijutsu"
+    }
+   ]
+  },
+  {
+   "no": "12-2",
+   "p": 64,
+   "jp": "試験のキーワード",
+   "vi": "Từ khóa vàng trong đề",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đánh dấu những từ bạn đã giải thích được bằng lời của mình."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bảy từ khóa",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Nhớ gì"
+     ],
+     "rows": [
+      [
+       "尊厳",
+       "そんげん",
+       "Phẩm giá",
+       "Quan trọng nhất. Không trói, không mắng, che chắn khi thay đồ đều vì từ này"
+      ],
+      [
+       "自立支援",
+       "じりつしえん",
+       "Hỗ trợ tự lập",
+       "Không làm thay. Cụ liệt nửa người thì đưa đồ vào tay lành (健側, けんそく)"
+      ],
+      [
+       "PDCAサイクル",
+       "ピーディーシーエーサイクル",
+       "Vòng Plan-Do-Check-Action",
+       "Quản lý rủi ro"
+      ],
+      [
+       "受容",
+       "じゅよう",
+       "Chấp nhận",
+       "Thái độ khi giao tiếp với cụ, gia đình"
+      ],
+      [
+       "共感",
+       "きょうかん",
+       "Đồng cảm",
+       "Đi cùng 受容"
+      ],
+      [
+       "嚥下障害",
+       "えんげしょうがい",
+       "Rối loạn nuốt",
+       "Nguyên nhân gây 誤嚥"
+      ],
+      [
+       "褥瘡",
+       "じょくそう",
+       "Loét tì đè",
+       "Hậu quả của việc không đổi tư thế (体位変換, たいいへんかん)"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "尊厳",
+     "r": "そんげん",
+     "ro": "songen"
+    },
+    {
+     "w": "自立支援",
+     "r": "じりつしえん",
+     "ro": "jiritsushien"
+    },
+    {
+     "w": "PDCAサイクル",
+     "r": "PDCAサイクル",
+     "ro": "pdkasaikuru"
+    },
+    {
+     "w": "受容",
+     "r": "じゅよう",
+     "ro": "juyoo"
+    },
+    {
+     "w": "共感",
+     "r": "きょうかん",
+     "ro": "kyookan"
+    },
+    {
+     "w": "嚥下障害",
+     "r": "えんげしょうがい",
+     "ro": "engeshoogai"
+    },
+    {
+     "w": "褥瘡",
+     "r": "じょくそう",
+     "ro": "jokusoo"
+    },
+    {
+     "w": "体位変換",
+     "r": "たいいへんかん",
+     "ro": "taiihenkan"
+    },
+    {
+     "w": "健側",
+     "r": "けんそく",
+     "ro": "kensoku"
+    }
+   ]
+  },
+  {
+   "no": "12-3",
+   "p": 65,
+   "jp": "リスク管理で解く事例問題",
+   "vi": "Giải đề tình huống bằng tư duy rủi ro",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đề thường đưa 事例 (tình huống) và hỏi nên làm gì đầu tiên. Dùng nguyên tắc của sách để loại đáp án sai.",
+      "Tình huống mô phỏng: cụ ngã trong nhà vệ sinh, nhăn mặt, ôm hông trái. Nhân viên làm gì ĐẦU TIÊN?"
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Phân tích 4 lựa chọn",
+     "head": [
+      "Lựa chọn",
+      "Kết quả",
+      "Vì sao"
+     ],
+     "rows": [
+      [
+       "1. Bế ngay lên xe lăn đưa về giường",
+       "Loại",
+       "Vi phạm 動かさない khi nghi gãy xương"
+      ],
+      [
+       "2. Xoa bóp vùng hông",
+       "Loại",
+       "Tự ý xử lý y tế; xoa chỗ gãy làm nặng thêm"
+      ],
+      [
+       "3. Bảo cụ đứng dậy đi thử",
+       "Loại",
+       "Cũng vi phạm 動かさない"
+      ],
+      [
+       "4. Giữ nguyên tư thế, 観察 (quan sát) chân, gọi 看護師 (điều dưỡng)",
+       "ĐÚNG",
+       "Đúng quy trình chương 3"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Gạch chân các chữ 最も適切 (phù hợp nhất), 最初に (đầu tiên), 不適切 (không phù hợp) trước khi đọc các lựa chọn."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "事例",
+     "r": "じれい",
+     "ro": "jirei"
+    },
+    {
+     "w": "動かさない",
+     "r": "うごかさない",
+     "ro": "ugokasanai"
+    },
+    {
+     "w": "看護師",
+     "r": "かんごし",
+     "ro": "kangoshi"
+    },
+    {
+     "w": "観察",
+     "r": "かんさつ",
+     "ro": "kansatsu"
+    }
+   ]
+  },
+  {
+   "no": "12-4",
+   "p": 65,
+   "jp": "先輩の勉強法",
+   "vi": "Lời khuyên ôn thi",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Ba cách học",
+     "head": [
+      "Cách",
+      "Làm thế nào"
+     ],
+     "rows": [
+      [
+       "Học tại 現場 (げんば, nơi làm việc)",
+       "Khi thay bỉm thấy vết đỏ, tự nhẩm: đây là 発赤, dấu hiệu sớm của 褥瘡"
+      ],
+      [
+       "Viết ghi chép là luyện thi",
+       "Viết bằng 書き言葉 (văn viết) ở bài 5 chính là luyện đọc hiểu đề"
+      ],
+      [
+       "Luôn hỏi “tại sao” (根拠, こんきょ)",
+       "Ví dụ: vì sao hết co giật phải đặt 側臥位? Để tránh 誤嚥 đờm dãi"
+      ]
+     ],
+     "jp": []
+    }
+   ],
+   "key": [
+    {
+     "w": "現場",
+     "r": "げんば",
+     "ro": "genba"
+    },
+    {
+     "w": "発赤",
+     "r": "ほっせき",
+     "ro": "hosseki"
+    },
+    {
+     "w": "褥瘡",
+     "r": "じょくそう",
+     "ro": "jokusoo"
+    },
+    {
+     "w": "書き言葉",
+     "r": "かきことば",
+     "ro": "kakikotoba"
+    },
+    {
+     "w": "根拠",
+     "r": "こんきょ",
+     "ro": "konkyo"
+    },
+    {
+     "w": "側臥位",
+     "r": "そくがい",
+     "ro": "sokugai"
+    },
+    {
+     "w": "誤嚥",
+     "r": "ごえん",
+     "ro": "goen"
+    }
+   ]
+  },
+  {
+   "no": "12-5",
+   "p": 66,
+   "jp": "最後のメッセージ",
+   "vi": "Lời nhắn cuối: tấm bằng mang lại gì",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Theo tác giả, bằng 介護福祉士 mang lại ba thứ: cơ hội ở Nhật lâu dài, 給料 (lương) cao hơn, và sự tôn trọng của xã hội. Bạn đã làm được việc khó nhất là xử lý tai nạn, cấp cứu, thì kỳ thi giấy cũng vượt qua được.",
+      "Ghi chú: sách gọi đây là “visa vĩnh trú”. Có bằng thì xin được 在留資格「介護」 (tư cách lưu trú Kaigo), gia hạn không giới hạn số lần và đưa vợ/chồng, con sang được. Nhưng đó KHÔNG phải 永住 (vĩnh trú): muốn vĩnh trú phải xin riêng và có điều kiện riêng."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "介護福祉士",
+     "r": "かいごふくしし",
+     "ro": "kaigofukushishi"
+    },
+    {
+     "w": "在留資格",
+     "r": "ざいりゅうしかく",
+     "ro": "zairyuushikaku"
+    },
+    {
+     "w": "給料",
+     "r": "きゅうりょう",
+     "ro": "kyuuryoo"
+    },
+    {
+     "w": "永住",
+     "r": "えいじゅう",
+     "ro": "eijuu"
+    }
+   ]
+  },
+  {
+   "no": "付録5-1",
+   "p": 74,
+   "jp": "用語辞典 A～E",
+   "vi": "Phụ lục 5: từ điển tra nhanh A đến E",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Sách xếp theo cách đọc romaji. Các từ có nhãn “tránh” là từ không nên nói với cụ (bài 9)."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "A, B",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "危ないですよ",
+       "あぶないですよ",
+       "Nguy hiểm đấy ạ (thay cho ダメ)"
+      ],
+      [
+       "安静",
+       "あんせい",
+       "Nghỉ yên, bất động"
+      ],
+      [
+       "安全配慮義務",
+       "あんぜんはいりょぎむ",
+       "Nghĩa vụ đảm bảo an toàn"
+      ],
+      [
+       "圧迫止血",
+       "あっぱくしけつ",
+       "Ép cầm máu"
+      ],
+      [
+       "アセスメント",
+       "アセスメント",
+       "Đánh giá tình trạng"
+      ],
+      [
+       "バランスを崩す",
+       "バランスをくずす",
+       "Mất thăng bằng"
+      ],
+      [
+       "便・うんち",
+       "べん・うんち",
+       "Phân, đại tiện"
+      ],
+      [
+       "便秘",
+       "べんぴ",
+       "Táo bón"
+      ],
+      [
+       "微熱",
+       "びねつ",
+       "Sốt nhẹ (37.0 đến 37.4 độ)"
+      ],
+      [
+       "ボケ",
+       "ぼけ",
+       "Lú lẫn (tránh)"
+      ],
+      [
+       "暴言",
+       "ぼうげん",
+       "Lời thô bạo"
+      ],
+      [
+       "暴力",
+       "ぼうりょく",
+       "Bạo lực"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "C, D, E",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "チアノーゼ",
+       "チアノーゼ",
+       "Tím tái do thiếu oxy"
+      ],
+      [
+       "窒息",
+       "ちっそく",
+       "Ngạt, tắc đường thở"
+      ],
+      [
+       "カンファレンス",
+       "カンファレンス",
+       "Họp chuyên môn"
+      ],
+      [
+       "心肺停止 (CPA)",
+       "しんぱいていし",
+       "Ngưng tim ngưng thở"
+      ],
+      [
+       "打撲",
+       "だぼく",
+       "Va đập, chấn thương phần mềm"
+      ],
+      [
+       "大腿部",
+       "だいたいぶ",
+       "Vùng đùi"
+      ],
+      [
+       "ダメ",
+       "だめ",
+       "Không được (tránh)"
+      ],
+      [
+       "到着時死亡 (DOA)",
+       "とうちゃくじしぼう",
+       "Tử vong trước khi đến viện"
+      ],
+      [
+       "独歩",
+       "どっぽ",
+       "Tự đi, không gậy, không người đỡ"
+      ],
+      [
+       "ドクターコール",
+       "ドクターコール",
+       "Gọi bác sĩ khẩn cấp"
+      ],
+      [
+       "嚥下障害",
+       "えんげしょうがい",
+       "Rối loạn nuốt"
+      ],
+      [
+       "退院 (Ent)",
+       "たいいん",
+       "Xuất viện"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "危ないですよ",
+     "r": "あぶないですよ",
+     "ro": "abunaidesuyo"
+    },
+    {
+     "w": "安静",
+     "r": "あんせい",
+     "ro": "ansei"
+    },
+    {
+     "w": "安全配慮義務",
+     "r": "あんぜんはいりょぎむ",
+     "ro": "anzenhairyogimu"
+    },
+    {
+     "w": "圧迫止血",
+     "r": "あっぱくしけつ",
+     "ro": "appakushiketsu"
+    },
+    {
+     "w": "アセスメント",
+     "r": "アセスメント",
+     "ro": "asesumento"
+    },
+    {
+     "w": "バランスを崩す",
+     "r": "バランスをくずす",
+     "ro": "baransuwokuzusu"
+    },
+    {
+     "w": "便",
+     "r": "べん",
+     "ro": "ben"
+    },
+    {
+     "w": "便秘",
+     "r": "べんぴ",
+     "ro": "benpi"
+    },
+    {
+     "w": "微熱",
+     "r": "びねつ",
+     "ro": "binetsu"
+    },
+    {
+     "w": "ボケ",
+     "r": "ボケ",
+     "ro": "boke"
+    },
+    {
+     "w": "暴言",
+     "r": "ぼうげん",
+     "ro": "boogen"
+    },
+    {
+     "w": "暴力",
+     "r": "ぼうりょく",
+     "ro": "booryoku"
+    },
+    {
+     "w": "チアノーゼ",
+     "r": "チアノーゼ",
+     "ro": "chianooze"
+    },
+    {
+     "w": "窒息",
+     "r": "ちっそく",
+     "ro": "chissoku"
+    },
+    {
+     "w": "カンファレンス",
+     "r": "カンファレンス",
+     "ro": "kanfarensu"
+    },
+    {
+     "w": "心肺停止",
+     "r": "しんぱいていし",
+     "ro": "shinpaiteishi"
+    },
+    {
+     "w": "打撲",
+     "r": "だぼく",
+     "ro": "daboku"
+    },
+    {
+     "w": "大腿部",
+     "r": "だいたいぶ",
+     "ro": "daitaibu"
+    },
+    {
+     "w": "ダメ",
+     "r": "ダメ",
+     "ro": "dame"
+    },
+    {
+     "w": "到着時死亡",
+     "r": "とうちゃくじしぼう",
+     "ro": "toochakujishiboo"
+    },
+    {
+     "w": "独歩",
+     "r": "どっぽ",
+     "ro": "doppo"
+    },
+    {
+     "w": "ドクターコール",
+     "r": "ドクターコール",
+     "ro": "dokutaakooru"
+    },
+    {
+     "w": "嚥下障害",
+     "r": "えんげしょうがい",
+     "ro": "engeshoogai"
+    },
+    {
+     "w": "退院",
+     "r": "たいいん",
+     "ro": "taiin"
+    }
+   ]
+  },
+  {
+   "no": "付録5-2",
+   "p": 75,
+   "jp": "用語辞典 F～I",
+   "vi": "Từ điển F đến I",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "F, G",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "不注意",
+       "ふちゅうい",
+       "Bất cẩn"
+      ],
+      [
+       "腹部突き上げ法",
+       "ふくぶつきあげほう",
+       "Heimlich"
+      ],
+      [
+       "服薬情報",
+       "ふくやくじょうほう",
+       "Thông tin thuốc"
+      ],
+      [
+       "ふらつく",
+       "ふらつく",
+       "Loạng choạng"
+      ],
+      [
+       "不穏",
+       "ふおん",
+       "Bứt rứt, kích động"
+      ],
+      [
+       "浮腫",
+       "ふしゅ",
+       "Phù (むくみ)"
+      ],
+      [
+       "外旋",
+       "がいせん",
+       "Xoay ngoài (dấu hiệu gãy xương đùi)"
+      ],
+      [
+       "顔面蒼白",
+       "がんめんそうはく",
+       "Mặt tái nhợt"
+      ],
+      [
+       "臥床",
+       "がしょう",
+       "Nằm tại giường"
+      ],
+      [
+       "下痢",
+       "げり",
+       "Tiêu chảy"
+      ],
+      [
+       "誤嚥",
+       "ごえん",
+       "Hít sặc vào đường thở"
+      ],
+      [
+       "誤薬",
+       "ごやく",
+       "Dùng nhầm thuốc"
+      ],
+      [
+       "虐待",
+       "ぎゃくたい",
+       "Ngược đãi"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "H, I",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "背部叩打法",
+       "はいぶこうだほう",
+       "Vỗ lưng khi hóc"
+      ],
+      [
+       "徘徊",
+       "はいかい",
+       "Đi lang thang (nay hay nói ひとり歩き)"
+      ],
+      [
+       "排泄",
+       "はいせつ",
+       "Bài tiết"
+      ],
+      [
+       "吐き気",
+       "はきけ",
+       "Buồn nôn"
+      ],
+      [
+       "発見",
+       "はっけん",
+       "Phát hiện"
+      ],
+      [
+       "搬送",
+       "はんそう",
+       "Vận chuyển đi viện"
+      ],
+      [
+       "早くして",
+       "はやくして",
+       "Nhanh lên (tránh)"
+      ],
+      [
+       "変形",
+       "へんけい",
+       "Biến dạng xương, khớp"
+      ],
+      [
+       "皮下出血",
+       "ひかしゅっけつ",
+       "Xuất huyết dưới da (あざ)"
+      ],
+      [
+       "膝折れ",
+       "ひざおれ",
+       "Khuỵu gối"
+      ],
+      [
+       "保護",
+       "ほご",
+       "Bảo vệ, che chắn"
+      ],
+      [
+       "歩行",
+       "ほこう",
+       "Đi bộ"
+      ],
+      [
+       "発赤",
+       "ほっせき",
+       "Đỏ da"
+      ],
+      [
+       "発熱",
+       "はつねつ",
+       "Sốt (sách ghi hotsunetsu)"
+      ],
+      [
+       "表皮剥離",
+       "ひょうひはくり",
+       "Tróc da, rách da"
+      ],
+      [
+       "意識混濁",
+       "いしきこんだく",
+       "Ý thức lơ mơ"
+      ],
+      [
+       "意識清明",
+       "いしきせいめい",
+       "Tỉnh táo"
+      ],
+      [
+       "意識消失",
+       "いしきしょうしつ",
+       "Mất ý thức"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "不注意",
+     "r": "ふちゅうい",
+     "ro": "fuchuui"
+    },
+    {
+     "w": "腹部突き上げ法",
+     "r": "ふくぶつきあげほう",
+     "ro": "fukubutsukiagehoo"
+    },
+    {
+     "w": "服薬情報",
+     "r": "ふくやくじょうほう",
+     "ro": "fukuyakujoohoo"
+    },
+    {
+     "w": "ふらつく",
+     "r": "ふらつく",
+     "ro": "furatsuku"
+    },
+    {
+     "w": "不穏",
+     "r": "ふおん",
+     "ro": "fuon"
+    },
+    {
+     "w": "浮腫",
+     "r": "ふしゅ",
+     "ro": "fushu"
+    },
+    {
+     "w": "外旋",
+     "r": "がいせん",
+     "ro": "gaisen"
+    },
+    {
+     "w": "顔面蒼白",
+     "r": "がんめんそうはく",
+     "ro": "ganmensoohaku"
+    },
+    {
+     "w": "臥床",
+     "r": "がしょう",
+     "ro": "gashoo"
+    },
+    {
+     "w": "下痢",
+     "r": "げり",
+     "ro": "geri"
+    },
+    {
+     "w": "誤嚥",
+     "r": "ごえん",
+     "ro": "goen"
+    },
+    {
+     "w": "誤薬",
+     "r": "ごやく",
+     "ro": "goyaku"
+    },
+    {
+     "w": "虐待",
+     "r": "ぎゃくたい",
+     "ro": "gyakutai"
+    },
+    {
+     "w": "背部叩打法",
+     "r": "はいぶこうだほう",
+     "ro": "haibukoodahoo"
+    },
+    {
+     "w": "徘徊",
+     "r": "はいかい",
+     "ro": "haikai"
+    },
+    {
+     "w": "排泄",
+     "r": "はいせつ",
+     "ro": "haisetsu"
+    },
+    {
+     "w": "吐き気",
+     "r": "はきけ",
+     "ro": "hakike"
+    },
+    {
+     "w": "発見",
+     "r": "はっけん",
+     "ro": "hakken"
+    },
+    {
+     "w": "搬送",
+     "r": "はんそう",
+     "ro": "hansoo"
+    },
+    {
+     "w": "早くして",
+     "r": "はやくして",
+     "ro": "hayakushite"
+    },
+    {
+     "w": "変形",
+     "r": "へんけい",
+     "ro": "henkei"
+    },
+    {
+     "w": "皮下出血",
+     "r": "ひかしゅっけつ",
+     "ro": "hikashukketsu"
+    },
+    {
+     "w": "膝折れ",
+     "r": "ひざおれ",
+     "ro": "hizaore"
+    },
+    {
+     "w": "保護",
+     "r": "ほご",
+     "ro": "hogo"
+    },
+    {
+     "w": "歩行",
+     "r": "ほこう",
+     "ro": "hokoo"
+    },
+    {
+     "w": "発赤",
+     "r": "ほっせき",
+     "ro": "hosseki"
+    },
+    {
+     "w": "発熱",
+     "r": "はつねつ",
+     "ro": "hatsunetsu"
+    },
+    {
+     "w": "表皮剥離",
+     "r": "ひょうひはくり",
+     "ro": "hyoohihakuri"
+    },
+    {
+     "w": "意識混濁",
+     "r": "いしきこんだく",
+     "ro": "ishikikondaku"
+    },
+    {
+     "w": "意識清明",
+     "r": "いしきせいめい",
+     "ro": "ishikiseimei"
+    },
+    {
+     "w": "意識消失",
+     "r": "いしきしょうしつ",
+     "ro": "ishikishooshitsu"
+    }
+   ]
+  },
+  {
+   "no": "付録5-3",
+   "p": 76,
+   "jp": "用語辞典 J～M",
+   "vi": "Từ điển J đến M",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "J và K (phần 1)",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "人工呼吸",
+       "じんこうこきゅう",
+       "Hô hấp nhân tạo"
+      ],
+      [
+       "自立支援",
+       "じりつしえん",
+       "Hỗ trợ tự lập"
+      ],
+      [
+       "褥瘡",
+       "じょくそう",
+       "Loét tì đè"
+      ],
+      [
+       "除細動",
+       "じょさいどう",
+       "Khử rung tim (AED)"
+      ],
+      [
+       "巡視",
+       "じゅんし",
+       "Đi tuần, hay dùng ở ca đêm"
+      ],
+      [
+       "受診",
+       "じゅしん",
+       "Đi khám"
+      ],
+      [
+       "解雇",
+       "かいこ",
+       "Sa thải"
+      ],
+      [
+       "活気がない",
+       "かっきがない",
+       "Uể oải"
+      ],
+      [
+       "喀血",
+       "かっけつ",
+       "Ho ra máu"
+      ],
+      [
+       "確認不足",
+       "かくにんぶそく",
+       "Thiếu kiểm tra"
+      ],
+      [
+       "覚醒",
+       "かくせい",
+       "Tỉnh, thức"
+      ],
+      [
+       "環境不備",
+       "かんきょうふび",
+       "Môi trường chưa đảm bảo"
+      ],
+      [
+       "観察",
+       "かんさつ",
+       "Quan sát"
+      ],
+      [
+       "過失",
+       "かしつ",
+       "Sơ suất, vô ý"
+      ],
+      [
+       "経過観察",
+       "けいかかんさつ",
+       "Theo dõi diễn biến"
+      ],
+      [
+       "傾眠",
+       "けいみん",
+       "Ngủ gà"
+      ],
+      [
+       "痙攣",
+       "けいれん",
+       "Co giật"
+      ],
+      [
+       "気道確保",
+       "きどうかくほ",
+       "Khai thông đường thở"
+      ],
+      [
+       "起座呼吸",
+       "きざこきゅう",
+       "Phải ngồi mới thở được (sách ghi nhầm Kikousei)"
+      ],
+      [
+       "帰宅願望",
+       "きたくがんぼう",
+       "Muốn về nhà"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "K (phần 2) và M",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "声かけ",
+       "こえかけ",
+       "Lên tiếng, nhắc"
+      ],
+      [
+       "故意",
+       "こい",
+       "Cố ý"
+      ],
+      [
+       "股関節",
+       "こかんせつ",
+       "Khớp háng"
+      ],
+      [
+       "呼吸困難",
+       "こきゅうこんなん",
+       "Khó thở"
+      ],
+      [
+       "骨折",
+       "こっせつ",
+       "Gãy xương"
+      ],
+      [
+       "硬直",
+       "こうちょく",
+       "Co cứng cơ"
+      ],
+      [
+       "後頭部",
+       "こうとうぶ",
+       "Vùng chẩm"
+      ],
+      [
+       "拒否",
+       "きょひ",
+       "Từ chối"
+      ],
+      [
+       "胸骨圧迫",
+       "きょうこつあっぱく",
+       "Ép tim"
+      ],
+      [
+       "急変",
+       "きゅうへん",
+       "Biến đổi xấu đột ngột"
+      ],
+      [
+       "救急要請",
+       "きゅうきゅうようせい",
+       "Gọi cấp cứu 119"
+      ],
+      [
+       "麻痺",
+       "まひ",
+       "Liệt"
+      ],
+      [
+       "見守り",
+       "みまもり",
+       "Trông chừng"
+      ],
+      [
+       "未然に防ぐ",
+       "みぜんにふせぐ",
+       "Ngăn từ trước"
+      ],
+      [
+       "申し送り",
+       "もうしおくり",
+       "Bàn giao ca"
+      ],
+      [
+       "むせ込み",
+       "むせこみ",
+       "Ho sặc"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "人工呼吸",
+     "r": "じんこうこきゅう",
+     "ro": "jinkookokyuu"
+    },
+    {
+     "w": "自立支援",
+     "r": "じりつしえん",
+     "ro": "jiritsushien"
+    },
+    {
+     "w": "褥瘡",
+     "r": "じょくそう",
+     "ro": "jokusoo"
+    },
+    {
+     "w": "除細動",
+     "r": "じょさいどう",
+     "ro": "josaidoo"
+    },
+    {
+     "w": "巡視",
+     "r": "じゅんし",
+     "ro": "junshi"
+    },
+    {
+     "w": "受診",
+     "r": "じゅしん",
+     "ro": "jushin"
+    },
+    {
+     "w": "解雇",
+     "r": "かいこ",
+     "ro": "kaiko"
+    },
+    {
+     "w": "活気がない",
+     "r": "かっきがない",
+     "ro": "kakkiganai"
+    },
+    {
+     "w": "喀血",
+     "r": "かっけつ",
+     "ro": "kakketsu"
+    },
+    {
+     "w": "確認不足",
+     "r": "かくにんぶそく",
+     "ro": "kakuninbusoku"
+    },
+    {
+     "w": "覚醒",
+     "r": "かくせい",
+     "ro": "kakusei"
+    },
+    {
+     "w": "環境不備",
+     "r": "かんきょうふび",
+     "ro": "kankyoofubi"
+    },
+    {
+     "w": "観察",
+     "r": "かんさつ",
+     "ro": "kansatsu"
+    },
+    {
+     "w": "過失",
+     "r": "かしつ",
+     "ro": "kashitsu"
+    },
+    {
+     "w": "経過観察",
+     "r": "けいかかんさつ",
+     "ro": "keikakansatsu"
+    },
+    {
+     "w": "傾眠",
+     "r": "けいみん",
+     "ro": "keimin"
+    },
+    {
+     "w": "痙攣",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "気道確保",
+     "r": "きどうかくほ",
+     "ro": "kidookakuho"
+    },
+    {
+     "w": "起座呼吸",
+     "r": "きざこきゅう",
+     "ro": "kizakokyuu"
+    },
+    {
+     "w": "帰宅願望",
+     "r": "きたくがんぼう",
+     "ro": "kitakuganboo"
+    },
+    {
+     "w": "声かけ",
+     "r": "こえかけ",
+     "ro": "koekake"
+    },
+    {
+     "w": "故意",
+     "r": "こい",
+     "ro": "koi"
+    },
+    {
+     "w": "股関節",
+     "r": "こかんせつ",
+     "ro": "kokansetsu"
+    },
+    {
+     "w": "呼吸困難",
+     "r": "こきゅうこんなん",
+     "ro": "kokyuukonnan"
+    },
+    {
+     "w": "骨折",
+     "r": "こっせつ",
+     "ro": "kossetsu"
+    },
+    {
+     "w": "硬直",
+     "r": "こうちょく",
+     "ro": "koochoku"
+    },
+    {
+     "w": "後頭部",
+     "r": "こうとうぶ",
+     "ro": "kootoobu"
+    },
+    {
+     "w": "拒否",
+     "r": "きょひ",
+     "ro": "kyohi"
+    },
+    {
+     "w": "胸骨圧迫",
+     "r": "きょうこつあっぱく",
+     "ro": "kyookotsuappaku"
+    },
+    {
+     "w": "急変",
+     "r": "きゅうへん",
+     "ro": "kyuuhen"
+    },
+    {
+     "w": "救急要請",
+     "r": "きゅうきゅうようせい",
+     "ro": "kyuukyuuyoosei"
+    },
+    {
+     "w": "麻痺",
+     "r": "まひ",
+     "ro": "mahi"
+    },
+    {
+     "w": "見守り",
+     "r": "みまもり",
+     "ro": "mimamori"
+    },
+    {
+     "w": "未然に防ぐ",
+     "r": "みぜんにふせぐ",
+     "ro": "mizennifusegu"
+    },
+    {
+     "w": "申し送り",
+     "r": "もうしおくり",
+     "ro": "mooshiokuri"
+    },
+    {
+     "w": "むせ込み",
+     "r": "むせこみ",
+     "ro": "musekomi"
+    }
+   ]
+  },
+  {
+   "no": "付録5-4",
+   "p": 78,
+   "jp": "用語辞典 N～Y",
+   "vi": "Từ điển N đến Y",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "N, O, R",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "熱傷",
+       "ねっしょう",
+       "Bỏng (やけど)"
+      ],
+      [
+       "認知症",
+       "にんちしょう",
+       "Sa sút trí tuệ"
+      ],
+      [
+       "入眠",
+       "にゅうみん",
+       "Vào giấc"
+      ],
+      [
+       "お爺ちゃん・お婆ちゃん",
+       "おじいちゃん・おばあちゃん",
+       "Ông ơi, bà ơi (tránh)"
+      ],
+      [
+       "思い込み",
+       "おもいこみ",
+       "Chủ quan, định kiến"
+      ],
+      [
+       "おむつ",
+       "おむつ",
+       "Bỉm (tránh nói trước mặt cụ)"
+      ],
+      [
+       "お手洗い",
+       "おてあらい",
+       "Nhà vệ sinh (lịch sự)"
+      ],
+      [
+       "嘔吐",
+       "おうと",
+       "Nôn"
+      ],
+      [
+       "冷汗",
+       "れいかん",
+       "Mồ hôi lạnh"
+      ],
+      [
+       "冷却",
+       "れいきゃく",
+       "Làm mát, chườm lạnh"
+      ],
+      [
+       "連携",
+       "れんけい",
+       "Phối hợp"
+      ],
+      [
+       "離臀",
+       "りでん",
+       "Nhấc mông khỏi ghế (sách in 離殿)"
+      ],
+      [
+       "離床",
+       "りしょう",
+       "Rời giường"
+      ],
+      [
+       "呂律が回らない",
+       "ろれつがまわらない",
+       "Nói ngọng, dấu hiệu tai biến"
+      ],
+      [
+       "労災",
+       "ろうさい",
+       "Tai nạn lao động"
+      ],
+      [
+       "流涎",
+       "りゅうぜん",
+       "Chảy dãi"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "S",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "擦過傷",
+       "さっかしょう",
+       "Trầy xước"
+      ],
+      [
+       "仙骨部",
+       "せんこつぶ",
+       "Vùng xương cùng"
+      ],
+      [
+       "摂取",
+       "せっしゅ",
+       "Ăn, nạp vào"
+      ],
+      [
+       "指示",
+       "しじ",
+       "Chỉ thị"
+      ],
+      [
+       "始末書",
+       "しまつしょ",
+       "Bản kiểm điểm, tường trình"
+      ],
+      [
+       "心肺蘇生",
+       "しんぱいそせい",
+       "Hồi sức tim phổi"
+      ],
+      [
+       "心肺停止",
+       "しんぱいていし",
+       "Ngưng tim ngưng thở"
+      ],
+      [
+       "白目",
+       "しろめ",
+       "Mắt trợn trắng"
+      ],
+      [
+       "死戦期呼吸",
+       "しせんきこきゅう",
+       "Thở ngáp cá"
+      ],
+      [
+       "使用者責任",
+       "しようしゃせきにん",
+       "Trách nhiệm người sử dụng lao động"
+      ],
+      [
+       "食事",
+       "しょくじ",
+       "Bữa ăn"
+      ],
+      [
+       "省略",
+       "しょうりゃく",
+       "Làm tắt"
+      ],
+      [
+       "腫脹",
+       "しゅちょう",
+       "Sưng"
+      ],
+      [
+       "出血",
+       "しゅっけつ",
+       "Chảy máu"
+      ],
+      [
+       "就寝",
+       "しゅうしん",
+       "Đi ngủ"
+      ],
+      [
+       "側臥位",
+       "そくがい",
+       "Nằm nghiêng"
+      ],
+      [
+       "損害賠償",
+       "そんがいばいしょう",
+       "Bồi thường thiệt hại"
+      ],
+      [
+       "尊厳",
+       "そんげん",
+       "Phẩm giá"
+      ],
+      [
+       "掻破",
+       "そうは",
+       "Cào gãi"
+      ],
+      [
+       "滑る",
+       "すべる",
+       "Trượt"
+      ],
+      [
+       "水分補給",
+       "すいぶんほきゅう",
+       "Bổ sung nước"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "T, Y",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "直ちに",
+       "ただちに",
+       "Ngay lập tức"
+      ],
+      [
+       "多動",
+       "たどう",
+       "Cựa quậy nhiều"
+      ],
+      [
+       "対応済み",
+       "たいおうずみ",
+       "Đã xử lý xong"
+      ],
+      [
+       "端坐位",
+       "たんざい",
+       "Ngồi mép giường"
+      ],
+      [
+       "てんかん",
+       "てんかん",
+       "Động kinh (tên bệnh)"
+      ],
+      [
+       "転落",
+       "てんらく",
+       "Ngã rơi từ trên cao"
+      ],
+      [
+       "転倒",
+       "てんとう",
+       "Té ngã"
+      ],
+      [
+       "徹底",
+       "てってい",
+       "Làm triệt để"
+      ],
+      [
+       "吐血",
+       "とけつ",
+       "Nôn ra máu"
+      ],
+      [
+       "疼痛",
+       "とうつう",
+       "Đau"
+      ],
+      [
+       "つまずく",
+       "つまずく",
+       "Vấp"
+      ],
+      [
+       "予測",
+       "よそく",
+       "Dự đoán"
+      ],
+      [
+       "様子観察",
+       "ようすかんさつ",
+       "Theo dõi tình trạng"
+      ],
+      [
+       "指差呼称",
+       "ゆびさしこしょう",
+       "Chỉ tay và đọc to"
+      ],
+      [
+       "誘導",
+       "ゆうどう",
+       "Dẫn, hướng dẫn"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "熱傷",
+     "r": "ねっしょう",
+     "ro": "nesshoo"
+    },
+    {
+     "w": "認知症",
+     "r": "にんちしょう",
+     "ro": "ninchishoo"
+    },
+    {
+     "w": "入眠",
+     "r": "にゅうみん",
+     "ro": "nyuumin"
+    },
+    {
+     "w": "お爺ちゃん",
+     "r": "おじいちゃん",
+     "ro": "ojiichan"
+    },
+    {
+     "w": "お婆ちゃん",
+     "r": "おばあちゃん",
+     "ro": "obaachan"
+    },
+    {
+     "w": "思い込み",
+     "r": "おもいこみ",
+     "ro": "omoikomi"
+    },
+    {
+     "w": "おむつ",
+     "r": "おむつ",
+     "ro": "omutsu"
+    },
+    {
+     "w": "お手洗い",
+     "r": "おてあらい",
+     "ro": "otearai"
+    },
+    {
+     "w": "嘔吐",
+     "r": "おうと",
+     "ro": "ooto"
+    },
+    {
+     "w": "冷汗",
+     "r": "れいかん",
+     "ro": "reikan"
+    },
+    {
+     "w": "冷却",
+     "r": "れいきゃく",
+     "ro": "reikyaku"
+    },
+    {
+     "w": "連携",
+     "r": "れんけい",
+     "ro": "renkei"
+    },
+    {
+     "w": "離臀",
+     "r": "りでん",
+     "ro": "riden"
+    },
+    {
+     "w": "離床",
+     "r": "りしょう",
+     "ro": "rishoo"
+    },
+    {
+     "w": "呂律が回らない",
+     "r": "ろれつがまわらない",
+     "ro": "roretsugamawaranai"
+    },
+    {
+     "w": "労災",
+     "r": "ろうさい",
+     "ro": "roosai"
+    },
+    {
+     "w": "流涎",
+     "r": "りゅうぜん",
+     "ro": "ryuuzen"
+    },
+    {
+     "w": "擦過傷",
+     "r": "さっかしょう",
+     "ro": "sakkashoo"
+    },
+    {
+     "w": "仙骨部",
+     "r": "せんこつぶ",
+     "ro": "senkotsubu"
+    },
+    {
+     "w": "摂取",
+     "r": "せっしゅ",
+     "ro": "sesshu"
+    },
+    {
+     "w": "指示",
+     "r": "しじ",
+     "ro": "shiji"
+    },
+    {
+     "w": "始末書",
+     "r": "しまつしょ",
+     "ro": "shimatsusho"
+    },
+    {
+     "w": "心肺蘇生",
+     "r": "しんぱいそせい",
+     "ro": "shinpaisosei"
+    },
+    {
+     "w": "心肺停止",
+     "r": "しんぱいていし",
+     "ro": "shinpaiteishi"
+    },
+    {
+     "w": "白目",
+     "r": "しろめ",
+     "ro": "shirome"
+    },
+    {
+     "w": "死戦期呼吸",
+     "r": "しせんきこきゅう",
+     "ro": "shisenkikokyuu"
+    },
+    {
+     "w": "使用者責任",
+     "r": "しようしゃせきにん",
+     "ro": "shiyooshasekinin"
+    },
+    {
+     "w": "食事",
+     "r": "しょくじ",
+     "ro": "shokuji"
+    },
+    {
+     "w": "省略",
+     "r": "しょうりゃく",
+     "ro": "shooryaku"
+    },
+    {
+     "w": "腫脹",
+     "r": "しゅちょう",
+     "ro": "shuchoo"
+    },
+    {
+     "w": "出血",
+     "r": "しゅっけつ",
+     "ro": "shukketsu"
+    },
+    {
+     "w": "就寝",
+     "r": "しゅうしん",
+     "ro": "shuushin"
+    },
+    {
+     "w": "側臥位",
+     "r": "そくがい",
+     "ro": "sokugai"
+    },
+    {
+     "w": "損害賠償",
+     "r": "そんがいばいしょう",
+     "ro": "songaibaishoo"
+    },
+    {
+     "w": "尊厳",
+     "r": "そんげん",
+     "ro": "songen"
+    },
+    {
+     "w": "掻破",
+     "r": "そうは",
+     "ro": "sooha"
+    },
+    {
+     "w": "滑る",
+     "r": "すべる",
+     "ro": "suberu"
+    },
+    {
+     "w": "水分補給",
+     "r": "すいぶんほきゅう",
+     "ro": "suibunhokyuu"
+    },
+    {
+     "w": "直ちに",
+     "r": "ただちに",
+     "ro": "tadachini"
+    },
+    {
+     "w": "多動",
+     "r": "たどう",
+     "ro": "tadoo"
+    },
+    {
+     "w": "対応済み",
+     "r": "たいおうずみ",
+     "ro": "taioozumi"
+    },
+    {
+     "w": "端坐位",
+     "r": "たんざい",
+     "ro": "tanzai"
+    },
+    {
+     "w": "てんかん",
+     "r": "てんかん",
+     "ro": "tenkan"
+    },
+    {
+     "w": "転落",
+     "r": "てんらく",
+     "ro": "tenraku"
+    },
+    {
+     "w": "転倒",
+     "r": "てんとう",
+     "ro": "tentoo"
+    },
+    {
+     "w": "徹底",
+     "r": "てってい",
+     "ro": "tettei"
+    },
+    {
+     "w": "吐血",
+     "r": "とけつ",
+     "ro": "toketsu"
+    },
+    {
+     "w": "疼痛",
+     "r": "とうつう",
+     "ro": "tootsuu"
+    },
+    {
+     "w": "つまずく",
+     "r": "つまずく",
+     "ro": "tsumazuku"
+    },
+    {
+     "w": "予測",
+     "r": "よそく",
+     "ro": "yosoku"
+    },
+    {
+     "w": "様子観察",
+     "r": "ようすかんさつ",
+     "ro": "yoosukansatsu"
+    },
+    {
+     "w": "指差呼称",
+     "r": "ゆびさしこしょう",
+     "ro": "yubisashikoshoo"
+    },
+    {
+     "w": "誘導",
+     "r": "ゆうどう",
+     "ro": "yuudoo"
+    }
+   ]
+  },
+  {
+   "no": "おわりに",
+   "p": 80,
+   "jp": "おわりに",
+   "vi": "Lời kết (trang 80, 81)",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Tác giả mong người đọc đi từ “sợ hãi” sang “cảnh giác”, từ “lúng túng” sang “có quy trình”. Bài học lớn nhất sau 7 năm: người chăm sóc không phải người giúp việc mà là 専門職 (chuyên gia)."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ba việc nhỏ có giá trị lớn",
+     "head": [
+      "Khi bạn",
+      "Nghĩa là bạn"
+     ],
+     "rows": [
+      [
+       "Phát hiện và chặn một ヒヤリハット",
+       "Đang cứu một người"
+      ],
+      [
+       "Sơ cứu đúng lúc nguy cấp",
+       "Là người hùng thầm lặng"
+      ],
+      [
+       "Viết báo cáo rõ ràng, logic",
+       "Khiến bác sĩ, điều dưỡng, gia đình tôn trọng bạn và cả cộng đồng người Việt"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "Sẽ vẫn có ngày mệt, ca đêm dài và sự cố bất ngờ. Khi hoang mang, hãy mở lại bài: kiến thức là tấm khiên trước rủi ro pháp lý và là kim chỉ nam giữ an toàn cho các cụ. Làm việc bằng cái đầu lạnh và trái tim nóng.",
+      "Trang 81 là lời cảm ơn, giới thiệu lớp học (JLPT, hội thoại, 実務者研修, ôn thi 介護福祉士 và 特定技能), hỗ trợ tìm việc và kênh liên lạc của tác giả. Phần này không có nội dung học nên không chép lại."
+     ]
+    },
+    {
+     "t": "check",
+     "h": "Tự kiểm tra bài 12",
+     "items": [
+      {
+       "q": "Ví dụ nào thể hiện 自立支援 với cụ liệt nửa người?",
+       "a": "Đưa đồ vào tay lành (健側) để cụ tự làm, không làm thay."
+      },
+      {
+       "q": "Đề hỏi “nên làm gì đầu tiên” khi cụ ngã và đau hông. Loại những đáp án nào?",
+       "a": "Mọi đáp án di chuyển, cho đứng thử hoặc xoa bóp. Chọn giữ yên, quan sát, gọi điều dưỡng."
+      },
+      {
+       "q": "Vì sao đặt nằm nghiêng sau cơn co giật?",
+       "a": "Để đờm dãi chảy ra, tránh hít sặc (誤嚥)."
+      },
+      {
+       "q": "褥瘡 xảy ra do đâu, dấu hiệu sớm là gì?",
+       "a": "Do đè ép lâu, không đổi tư thế (体位変換). Dấu hiệu sớm là 発赤 (đỏ da)."
+      },
+      {
+       "q": "Có bằng 介護福祉士 thì được vĩnh trú ngay đúng không?",
+       "a": "Không. Được xin tư cách lưu trú 「介護」, gia hạn nhiều lần. Vĩnh trú (永住) phải xin riêng."
+      }
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "専門職",
+     "r": "せんもんしょく",
+     "ro": "senmonshoku"
+    }
+   ]
+  }
+ ]
 }

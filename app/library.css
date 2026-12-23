@@ -272,3 +272,12 @@
 .lbkey div{display:flex;flex-wrap:wrap;gap:8px}
 .lbkw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid rgba(128,140,170,.35);border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .lbkw span,.lbkw i{font-size:.82rem;opacity:.8}
+.yomi{cursor:pointer;border-radius:4px}
+.yomi:hover{background:rgba(159,216,168,.16)}
+.yomi ruby,.yomi0 ruby{ruby-align:center}
+.yomi rt,.yomi0 rt{font-size:.58em;color:#9fd8a8;letter-spacing:-.02em;line-height:1.1;user-select:none}
+.lbover{margin-left:8px}
+.lbsec p:has(ruby),.lbsec li:has(ruby),.lbtable td:has(ruby),.xpwhy:has(ruby),.exvi:has(ruby),.lbfs h3:has(ruby){line-height:2.05}
+.yomicard{position:fixed;z-index:80;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(211,188,142,.6);background:#1b2236;color:#f3ead6;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.yomicard>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;overflow-wrap:anywhere}
+.yomicard b{font-size:1.35rem}.yomicard p{flex-basis:100%;margin:0;font-size:.92rem}

@@ -1,215 +1,3333 @@
 {
-  "n": 4,
-  "scene": "Trong buổi diễn tập gọi 119 tại Nhật, một người đóng vai nhân viên cơ sở, người kia đóng vai tổng đài. Hai người luyện hỏi đáp về địa chỉ và điều nhân viên quan sát được.",
-  "goals": ["Nói được mình cần xe cấp cứu và cho biết địa điểm.","Trả lời bằng dấu hiệu quan sát được khi tổng đài hỏi."],
-  "people": [],
-  "know": [
-    "Sách đặt tình huống hóc dị vật, ngừng tim, đột quỵ và co giật trong cùng chương khẩn cấp. Bài tiếng Nhật này tập trung vào lời gọi hỗ trợ, địa điểm và phản ứng của người được chăm sóc."
-  ],
-  "terms": [
-    {"w":"救急","r":"きゅうきゅう","ro":"kyuukyuu","vi":"cấp cứu","pos":"danh từ"},
-    {"w":"救急車","r":"きゅうきゅうしゃ","ro":"kyuukyuusha","vi":"xe cấp cứu","pos":"danh từ"},
-    {"w":"住所","r":"じゅうしょ","ro":"juusho","vi":"địa chỉ","pos":"danh từ"},
-    {"w":"呼吸","r":"こきゅう","ro":"kokyuu","vi":"hô hấp","pos":"danh từ"},
-    {"w":"意識","r":"いしき","ro":"ishiki","vi":"ý thức","pos":"danh từ"},
-    {"w":"けいれん","ro":"keiren","vi":"co giật","pos":"danh từ"},
-    {"w":"窒息","r":"ちっそく","ro":"chissoku","vi":"ngạt thở","pos":"danh từ"}
-  ],
-  "grammar": [
-    {
-      "no": 1,
-      "p": "〜をお願いします",
-      "ro": "… o onegai shimasu",
-      "vi": "Xin cho…",
-      "form": "Danh từ + をお願いします",
-      "use": "Lời yêu cầu ngắn, lịch sự qua điện thoại.",
-      "ex": [
-        {
-          "jp": "救急車をお願いします。",
-          "ro": "kyuukyuusha o onegaishimasu.",
-          "vi": "Xin cho xe cấp cứu đến.",
-          "words": [
-            {"w":"救急車","r":"きゅうきゅうしゃ","ro":"kyuukyuusha","vi":"xe cấp cứu","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"お願いします","r":"おねがいします","ro":"onegaishimasu","vi":"xin nhờ","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "応援をお願いします。",
-          "ro": "ouen o onegaishimasu.",
-          "vi": "Xin cử người đến hỗ trợ.",
-          "words": [
-            {"w":"応援","r":"おうえん","ro":"ouen","vi":"sự hỗ trợ","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"お願いします","r":"おねがいします","ro":"onegaishimasu","vi":"xin nhờ","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "p": "〜はどこですか",
-      "ro": "… wa doko desu ka",
-      "vi": "… ở đâu?",
-      "form": "Danh từ + は + どこですか",
-      "use": "Dùng để hỏi địa điểm hoặc vị trí lối vào.",
-      "ex": [
-        {
-          "jp": "場所はどこですか。",
-          "ro": "basho wa doko desu ka?",
-          "vi": "Địa điểm ở đâu?",
-          "words": [
-            {"w":"場所","r":"ばしょ","ro":"basho","vi":"địa điểm","pos":"danh từ"},
-            {"w":"は","ro":"wa","vi":"nêu chủ đề","pos":"trợ từ"},
-            {"w":"どこ","ro":"doko","vi":"ở đâu","pos":"từ để hỏi"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "入口はどこですか。",
-          "ro": "iriguchi wa doko desu ka?",
-          "vi": "Lối vào ở đâu?",
-          "words": [
-            {"w":"入口","r":"いりぐち","ro":"iriguchi","vi":"lối vào","pos":"danh từ"},
-            {"w":"は","ro":"wa","vi":"nêu chủ đề","pos":"trợ từ"},
-            {"w":"どこ","ro":"doko","vi":"ở đâu","pos":"từ để hỏi"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "p": "〜がありません",
-      "ro": "… ga arimasen",
-      "vi": "Không có…",
-      "form": "Danh từ + が + ありません",
-      "use": "Nêu điều quan sát được trong tình huống diễn tập.",
-      "ex": [
-        {
-          "jp": "呼びかけに反応がありません。",
-          "ro": "yobikake ni hannou ga arimasen.",
-          "vi": "Cụ không phản ứng khi được gọi.",
-          "words": [
-            {"w":"呼びかけ","r":"よびかけ","ro":"yobikake","vi":"tiếng gọi","pos":"danh từ"},
-            {"w":"に","ro":"ni","vi":"ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)","pos":"trợ từ"},
-            {"w":"反応","r":"はんのう","ro":"hannou","vi":"phản ứng","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"ありません","ro":"arimasen","vi":"không có","pos":"động từ"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "返事がありません。",
-          "ro": "henji ga arimasen.",
-          "vi": "Không có tiếng trả lời.",
-          "words": [
-            {"w":"返事","r":"へんじ","ro":"henji","vi":"lời đáp","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"ありません","ro":"arimasen","vi":"không có","pos":"động từ"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    }
-  ],
-  "dialog": {
-    "title": "Diễn tập cuộc gọi từ một cơ sở giả định",
-    "lines": [
-      {
-        "jp": "救急車をお願いします。",
-        "ro": "kyuukyuusha o onegaishimasu.",
-        "vi": "Xin cho xe cấp cứu đến.",
-        "words": [
-          {"w":"救急車","r":"きゅうきゅうしゃ","ro":"kyuukyuusha","vi":"xe cấp cứu","pos":"danh từ"},
-          {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-          {"w":"お願いします","r":"おねがいします","ro":"onegaishimasu","vi":"xin nhờ","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Nhân viên"
-      },
-      {
-        "jp": "場所はどこですか。",
-        "ro": "basho wa doko desu ka?",
-        "vi": "Địa điểm ở đâu?",
-        "words": [
-          {"w":"場所","r":"ばしょ","ro":"basho","vi":"địa điểm","pos":"danh từ"},
-          {"w":"は","ro":"wa","vi":"nêu chủ đề","pos":"trợ từ"},
-          {"w":"どこ","ro":"doko","vi":"ở đâu","pos":"từ để hỏi"},
-          {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-          {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-          {"w":"。"}
-        ],
-        "sp": "Tổng đài"
-      },
-      {
-        "jp": "さくらホームです。",
-        "ro": "sakurahoomu desu.",
-        "vi": "Tại cơ sở Sakura Home.",
-        "words": [{"w":"さくらホーム","ro":"sakurahoomu","vi":"cơ sở Sakura Home","pos":"danh từ"},{"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},{"w":"。"}],
-        "sp": "Nhân viên"
-      },
-      {
-        "jp": "住所をお願いします。",
-        "ro": "juusho o onegaishimasu.",
-        "vi": "Xin cho biết địa chỉ.",
-        "words": [
-          {"w":"住所","r":"じゅうしょ","ro":"juusho","vi":"địa chỉ","pos":"danh từ"},
-          {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-          {"w":"お願いします","r":"おねがいします","ro":"onegaishimasu","vi":"xin nhờ","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Tổng đài"
-      },
-      {
-        "jp": "緑町一丁目二番地です。",
-        "ro": "midorichou itchoume nibanchi desu.",
-        "vi": "Địa chỉ là khu Midori, khu phố số một, lô số hai.",
-        "words": [
-          {"w":"緑町","r":"みどりちょう","ro":"midorichou","vi":"khu Midori","pos":"danh từ"},
-          {"w":"一丁目","r":"いっちょうめ","ro":"itchoume","vi":"khu phố số một","pos":"danh từ"},
-          {"w":"二番地","r":"にばんち","ro":"nibanchi","vi":"lô đất số hai","pos":"danh từ"},
-          {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Nhân viên"
-      }
-    ]
+ "n": 4,
+ "scene": "Trong buổi diễn tập gọi 119 tại Nhật, một người đóng vai nhân viên cơ sở, người kia đóng vai tổng đài. Hai người luyện hỏi đáp về địa chỉ và điều nhân viên quan sát được.",
+ "goals": [
+  "Nói được mình cần xe cấp cứu và cho biết địa điểm.",
+  "Trả lời bằng dấu hiệu quan sát được khi tổng đài hỏi."
+ ],
+ "people": [],
+ "know": [
+  "Sách đặt tình huống hóc dị vật, ngừng tim, đột quỵ và co giật trong cùng chương khẩn cấp. Bài tiếng Nhật này tập trung vào lời gọi hỗ trợ, địa điểm và phản ứng của người được chăm sóc."
+ ],
+ "terms": [
+  {
+   "w": "救急",
+   "r": "きゅうきゅう",
+   "ro": "kyuukyuu",
+   "vi": "cấp cứu",
+   "pos": "danh từ"
   },
-  "phrases": [],
-  "vocab": [
-    {"w":"救急","r":"きゅうきゅう","ro":"kyuukyuu","vi":"cấp cứu","pos":"danh từ"},
-    {"w":"救急車","r":"きゅうきゅうしゃ","ro":"kyuukyuusha","vi":"xe cấp cứu","pos":"danh từ"},
-    {"w":"住所","r":"じゅうしょ","ro":"juusho","vi":"địa chỉ","pos":"danh từ"},
-    {"w":"呼吸","r":"こきゅう","ro":"kokyuu","vi":"hô hấp","pos":"danh từ"},
-    {"w":"意識","r":"いしき","ro":"ishiki","vi":"ý thức","pos":"danh từ"},
-    {"w":"けいれん","ro":"keiren","vi":"co giật","pos":"danh từ"},
-    {"w":"窒息","r":"ちっそく","ro":"chissoku","vi":"ngạt thở","pos":"danh từ"},
-    {"w":"応援","r":"おうえん","ro":"ouen","vi":"sự hỗ trợ","pos":"danh từ"},
-    {"w":"場所","r":"ばしょ","ro":"basho","vi":"địa điểm","pos":"danh từ"},
-    {"w":"入口","r":"いりぐち","ro":"iriguchi","vi":"lối vào","pos":"danh từ"},
-    {"w":"呼びかけ","r":"よびかけ","ro":"yobikake","vi":"tiếng gọi","pos":"danh từ"},
-    {"w":"反応","r":"はんのう","ro":"hannou","vi":"phản ứng","pos":"danh từ"},
-    {"w":"ありません","ro":"arimasen","vi":"không có","pos":"động từ"},
-    {"w":"返事","r":"へんじ","ro":"henji","vi":"lời đáp","pos":"danh từ"},
-    {"w":"さくらホーム","ro":"sakurahoomu","vi":"cơ sở Sakura Home","pos":"danh từ"},
-    {"w":"緑町","r":"みどりちょう","ro":"midorichou","vi":"khu Midori","pos":"danh từ"},
-    {"w":"一丁目","r":"いっちょうめ","ro":"itchoume","vi":"khu phố số một","pos":"danh từ"},
-    {"w":"二番地","r":"にばんち","ro":"nibanchi","vi":"lô đất số hai","pos":"danh từ"},
-    {"w":"通報","r":"つうほう","ro":"tsuuhou","vi":"báo cho tổng đài"},
-    {"w":"救急隊","r":"きゅうきゅうたい","ro":"kyuukyuutai","vi":"đội cấp cứu"},
-    {"w":"目印","r":"めじるし","ro":"mejirushi","vi":"mốc dễ nhận biết"},
-    {"w":"施設名","r":"しせつめい","ro":"shisetsumei","vi":"tên cơ sở"},
-    {"w":"電話番号","r":"でんわばんごう","ro":"denwabangou","vi":"số điện thoại"},
-    {"w":"指令員","r":"しれいいん","ro":"shireiin","vi":"nhân viên điều phối"},
-    {"w":"胸痛","r":"きょうつう","ro":"kyoutsuu","vi":"đau ngực"}
-  ],
-  "discuss": ["Đổi vai và đọc địa chỉ cơ sở giả định. Nếu chưa nghe rõ, hãy nhắc lại địa chỉ để xác nhận."],
-  "tips": ["Đọc chậm từng cụm của địa chỉ. Người đóng vai tổng đài nhắc lại cả số nhà."]
+  {
+   "w": "救急車",
+   "r": "きゅうきゅうしゃ",
+   "ro": "kyuukyuusha",
+   "vi": "xe cấp cứu",
+   "pos": "danh từ"
+  },
+  {
+   "w": "住所",
+   "r": "じゅうしょ",
+   "ro": "juusho",
+   "vi": "địa chỉ",
+   "pos": "danh từ"
+  },
+  {
+   "w": "呼吸",
+   "r": "こきゅう",
+   "ro": "kokyuu",
+   "vi": "hô hấp",
+   "pos": "danh từ"
+  },
+  {
+   "w": "意識",
+   "r": "いしき",
+   "ro": "ishiki",
+   "vi": "ý thức",
+   "pos": "danh từ"
+  },
+  {
+   "w": "けいれん",
+   "ro": "keiren",
+   "vi": "co giật",
+   "pos": "danh từ"
+  },
+  {
+   "w": "窒息",
+   "r": "ちっそく",
+   "ro": "chissoku",
+   "vi": "ngạt thở",
+   "pos": "danh từ"
+  }
+ ],
+ "grammar": [
+  {
+   "no": 1,
+   "p": "〜をお願いします",
+   "ro": "… o onegai shimasu",
+   "vi": "Xin cho…",
+   "form": "Danh từ + をお願いします",
+   "use": "Lời yêu cầu ngắn, lịch sự qua điện thoại.",
+   "ex": [
+    {
+     "jp": "救急車をお願いします。",
+     "ro": "kyuukyuusha o onegaishimasu.",
+     "vi": "Xin cho xe cấp cứu đến.",
+     "words": [
+      {
+       "w": "救急車",
+       "r": "きゅうきゅうしゃ",
+       "ro": "kyuukyuusha",
+       "vi": "xe cấp cứu",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "お願いします",
+       "r": "おねがいします",
+       "ro": "onegaishimasu",
+       "vi": "xin nhờ",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "応援をお願いします。",
+     "ro": "ouen o onegaishimasu.",
+     "vi": "Xin cử người đến hỗ trợ.",
+     "words": [
+      {
+       "w": "応援",
+       "r": "おうえん",
+       "ro": "ouen",
+       "vi": "sự hỗ trợ",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "お願いします",
+       "r": "おねがいします",
+       "ro": "onegaishimasu",
+       "vi": "xin nhờ",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "p": "〜はどこですか",
+   "ro": "… wa doko desu ka",
+   "vi": "… ở đâu?",
+   "form": "Danh từ + は + どこですか",
+   "use": "Dùng để hỏi địa điểm hoặc vị trí lối vào.",
+   "ex": [
+    {
+     "jp": "場所はどこですか。",
+     "ro": "basho wa doko desu ka?",
+     "vi": "Địa điểm ở đâu?",
+     "words": [
+      {
+       "w": "場所",
+       "r": "ばしょ",
+       "ro": "basho",
+       "vi": "địa điểm",
+       "pos": "danh từ"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "vi": "nêu chủ đề",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "どこ",
+       "ro": "doko",
+       "vi": "ở đâu",
+       "pos": "từ để hỏi"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "vi": "đánh dấu câu hỏi",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "入口はどこですか。",
+     "ro": "iriguchi wa doko desu ka?",
+     "vi": "Lối vào ở đâu?",
+     "words": [
+      {
+       "w": "入口",
+       "r": "いりぐち",
+       "ro": "iriguchi",
+       "vi": "lối vào",
+       "pos": "danh từ"
+      },
+      {
+       "w": "は",
+       "ro": "wa",
+       "vi": "nêu chủ đề",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "どこ",
+       "ro": "doko",
+       "vi": "ở đâu",
+       "pos": "từ để hỏi"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "か",
+       "ro": "ka",
+       "vi": "đánh dấu câu hỏi",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "p": "〜がありません",
+   "ro": "… ga arimasen",
+   "vi": "Không có…",
+   "form": "Danh từ + が + ありません",
+   "use": "Nêu điều quan sát được trong tình huống diễn tập.",
+   "ex": [
+    {
+     "jp": "呼びかけに反応がありません。",
+     "ro": "yobikake ni hannou ga arimasen.",
+     "vi": "Cụ không phản ứng khi được gọi.",
+     "words": [
+      {
+       "w": "呼びかけ",
+       "r": "よびかけ",
+       "ro": "yobikake",
+       "vi": "tiếng gọi",
+       "pos": "danh từ"
+      },
+      {
+       "w": "に",
+       "ro": "ni",
+       "vi": "ở, vào, cho (chỉ vị trí, thời điểm hoặc đối tượng)",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "反応",
+       "r": "はんのう",
+       "ro": "hannou",
+       "vi": "phản ứng",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "ありません",
+       "ro": "arimasen",
+       "vi": "không có",
+       "pos": "động từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "返事がありません。",
+     "ro": "henji ga arimasen.",
+     "vi": "Không có tiếng trả lời.",
+     "words": [
+      {
+       "w": "返事",
+       "r": "へんじ",
+       "ro": "henji",
+       "vi": "lời đáp",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "ありません",
+       "ro": "arimasen",
+       "vi": "không có",
+       "pos": "động từ"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dialog": {
+  "title": "Diễn tập cuộc gọi từ một cơ sở giả định",
+  "lines": [
+   {
+    "jp": "救急車をお願いします。",
+    "ro": "kyuukyuusha o onegaishimasu.",
+    "vi": "Xin cho xe cấp cứu đến.",
+    "words": [
+     {
+      "w": "救急車",
+      "r": "きゅうきゅうしゃ",
+      "ro": "kyuukyuusha",
+      "vi": "xe cấp cứu",
+      "pos": "danh từ"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "vi": "đánh dấu đối tượng của hành động",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "お願いします",
+      "r": "おねがいします",
+      "ro": "onegaishimasu",
+      "vi": "xin nhờ",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Nhân viên"
+   },
+   {
+    "jp": "場所はどこですか。",
+    "ro": "basho wa doko desu ka?",
+    "vi": "Địa điểm ở đâu?",
+    "words": [
+     {
+      "w": "場所",
+      "r": "ばしょ",
+      "ro": "basho",
+      "vi": "địa điểm",
+      "pos": "danh từ"
+     },
+     {
+      "w": "は",
+      "ro": "wa",
+      "vi": "nêu chủ đề",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "どこ",
+      "ro": "doko",
+      "vi": "ở đâu",
+      "pos": "từ để hỏi"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "vi": "đánh dấu câu hỏi",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Tổng đài"
+   },
+   {
+    "jp": "さくらホームです。",
+    "ro": "sakurahoomu desu.",
+    "vi": "Tại cơ sở Sakura Home.",
+    "words": [
+     {
+      "w": "さくらホーム",
+      "ro": "sakurahoomu",
+      "vi": "cơ sở Sakura Home",
+      "pos": "danh từ"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Nhân viên"
+   },
+   {
+    "jp": "住所をお願いします。",
+    "ro": "juusho o onegaishimasu.",
+    "vi": "Xin cho biết địa chỉ.",
+    "words": [
+     {
+      "w": "住所",
+      "r": "じゅうしょ",
+      "ro": "juusho",
+      "vi": "địa chỉ",
+      "pos": "danh từ"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "vi": "đánh dấu đối tượng của hành động",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "お願いします",
+      "r": "おねがいします",
+      "ro": "onegaishimasu",
+      "vi": "xin nhờ",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Tổng đài"
+   },
+   {
+    "jp": "緑町一丁目二番地です。",
+    "ro": "midorichou itchoume nibanchi desu.",
+    "vi": "Địa chỉ là khu Midori, khu phố số một, lô số hai.",
+    "words": [
+     {
+      "w": "緑町",
+      "r": "みどりちょう",
+      "ro": "midorichou",
+      "vi": "khu Midori",
+      "pos": "danh từ"
+     },
+     {
+      "w": "一丁目",
+      "r": "いっちょうめ",
+      "ro": "itchoume",
+      "vi": "khu phố số một",
+      "pos": "danh từ"
+     },
+     {
+      "w": "二番地",
+      "r": "にばんち",
+      "ro": "nibanchi",
+      "vi": "lô đất số hai",
+      "pos": "danh từ"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Nhân viên"
+   }
+  ]
+ },
+ "phrases": [],
+ "vocab": [
+  {
+   "w": "救急",
+   "r": "きゅうきゅう",
+   "ro": "kyuukyuu",
+   "vi": "cấp cứu",
+   "pos": "danh từ"
+  },
+  {
+   "w": "救急車",
+   "r": "きゅうきゅうしゃ",
+   "ro": "kyuukyuusha",
+   "vi": "xe cấp cứu",
+   "pos": "danh từ"
+  },
+  {
+   "w": "住所",
+   "r": "じゅうしょ",
+   "ro": "juusho",
+   "vi": "địa chỉ",
+   "pos": "danh từ"
+  },
+  {
+   "w": "呼吸",
+   "r": "こきゅう",
+   "ro": "kokyuu",
+   "vi": "hô hấp",
+   "pos": "danh từ"
+  },
+  {
+   "w": "意識",
+   "r": "いしき",
+   "ro": "ishiki",
+   "vi": "ý thức",
+   "pos": "danh từ"
+  },
+  {
+   "w": "けいれん",
+   "ro": "keiren",
+   "vi": "co giật",
+   "pos": "danh từ"
+  },
+  {
+   "w": "窒息",
+   "r": "ちっそく",
+   "ro": "chissoku",
+   "vi": "ngạt thở",
+   "pos": "danh từ"
+  },
+  {
+   "w": "応援",
+   "r": "おうえん",
+   "ro": "ouen",
+   "vi": "sự hỗ trợ",
+   "pos": "danh từ"
+  },
+  {
+   "w": "場所",
+   "r": "ばしょ",
+   "ro": "basho",
+   "vi": "địa điểm",
+   "pos": "danh từ"
+  },
+  {
+   "w": "入口",
+   "r": "いりぐち",
+   "ro": "iriguchi",
+   "vi": "lối vào",
+   "pos": "danh từ"
+  },
+  {
+   "w": "呼びかけ",
+   "r": "よびかけ",
+   "ro": "yobikake",
+   "vi": "tiếng gọi",
+   "pos": "danh từ"
+  },
+  {
+   "w": "反応",
+   "r": "はんのう",
+   "ro": "hannou",
+   "vi": "phản ứng",
+   "pos": "danh từ"
+  },
+  {
+   "w": "ありません",
+   "ro": "arimasen",
+   "vi": "không có",
+   "pos": "động từ"
+  },
+  {
+   "w": "返事",
+   "r": "へんじ",
+   "ro": "henji",
+   "vi": "lời đáp",
+   "pos": "danh từ"
+  },
+  {
+   "w": "さくらホーム",
+   "ro": "sakurahoomu",
+   "vi": "cơ sở Sakura Home",
+   "pos": "danh từ"
+  },
+  {
+   "w": "緑町",
+   "r": "みどりちょう",
+   "ro": "midorichou",
+   "vi": "khu Midori",
+   "pos": "danh từ"
+  },
+  {
+   "w": "一丁目",
+   "r": "いっちょうめ",
+   "ro": "itchoume",
+   "vi": "khu phố số một",
+   "pos": "danh từ"
+  },
+  {
+   "w": "二番地",
+   "r": "にばんち",
+   "ro": "nibanchi",
+   "vi": "lô đất số hai",
+   "pos": "danh từ"
+  },
+  {
+   "w": "通報",
+   "r": "つうほう",
+   "ro": "tsuuhou",
+   "vi": "báo cho tổng đài"
+  },
+  {
+   "w": "救急隊",
+   "r": "きゅうきゅうたい",
+   "ro": "kyuukyuutai",
+   "vi": "đội cấp cứu"
+  },
+  {
+   "w": "目印",
+   "r": "めじるし",
+   "ro": "mejirushi",
+   "vi": "mốc dễ nhận biết"
+  },
+  {
+   "w": "施設名",
+   "r": "しせつめい",
+   "ro": "shisetsumei",
+   "vi": "tên cơ sở"
+  },
+  {
+   "w": "電話番号",
+   "r": "でんわばんごう",
+   "ro": "denwabangou",
+   "vi": "số điện thoại"
+  },
+  {
+   "w": "指令員",
+   "r": "しれいいん",
+   "ro": "shireiin",
+   "vi": "nhân viên điều phối"
+  },
+  {
+   "w": "胸痛",
+   "r": "きょうつう",
+   "ro": "kyoutsuu",
+   "vi": "đau ngực"
+  }
+ ],
+ "discuss": [
+  "Đổi vai và đọc địa chỉ cơ sở giả định. Nếu chưa nghe rõ, hãy nhắc lại địa chỉ để xác nhận."
+ ],
+ "tips": [
+  "Đọc chậm từng cụm của địa chỉ. Người đóng vai tổng đài nhắc lại cả số nhà."
+ ],
+ "full": [
+  {
+   "no": "4.0",
+   "p": 29,
+   "jp": "救急車が来るまで",
+   "vi": "Khoảng trống trước khi xe cấp cứu đến",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Theo sách, xe cấp cứu ở Nhật trung bình mất 8～9分 để đến, trong khi não bị tổn thương vĩnh viễn chỉ sau 3～4分 thiếu 酸素 (oxy). Khoảng 5分 ở giữa nằm trong tay người có mặt. Chương này dạy 一次救命処置 (BLS, cấp cứu cơ bản).",
+      "Ghi chú: số mới hơn của Cục Phòng cháy chữa cháy Nhật: trung bình khoảng 9,8 phút từ lúc nhận cuộc gọi đến khi tới nơi (năm 2024). Khoảng trống còn dài hơn sách nói.",
+      "Ghi chú: hướng dẫn cho người dân đã đổi sang bản 救急蘇生法の指針2025, được Cục thông báo tới các địa phương tháng 10/2026. Những chỗ khác với sách được ghi ngay trong bài. Đọc bài không thay được tập với hình nhân: hãy xin học 救命講習 (きゅうめいこうしゅう, lớp cấp cứu) ở trạm cứu hỏa."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "一次救命処置",
+     "r": "いちじきゅうめいしょち",
+     "ro": "ichijikyuumeishochi"
+    },
+    {
+     "w": "酸素",
+     "r": "さんそ",
+     "ro": "sanso"
+    }
+   ]
+  },
+  {
+   "no": "4.1.1",
+   "p": 29,
+   "jp": "急変と3つの危険サイン",
+   "vi": "Biến đổi đột ngột: ba dấu hiệu nguy kịch",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "急変 (きゅうへん) là tình trạng xấu đi đột ngột. Trước khi tim ngừng, cơ thể thường có tín hiệu báo trước."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ba dấu hiệu",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Nhìn thấy gì",
+      "Ý nghĩa"
+     ],
+     "rows": [
+      [
+       "チアノーゼ",
+       "チアノーゼ",
+       "Tím tái",
+       "Môi, móng tay tím",
+       "Thiếu oxy nặng"
+      ],
+      [
+       "死戦期呼吸",
+       "しせんきこきゅう",
+       "Thở ngáp cá",
+       "Thở đứt quãng, cằm hất lên, miệng ngáp như cá",
+       "KHÔNG phải là thở. Phải ép tim ngay"
+      ],
+      [
+       "意識消失",
+       "いしきしょうしつ",
+       "Mất ý thức",
+       "Gọi hỏi không đáp",
+       "(thêm) Gọi người và kiểm tra thở ngay"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "急変",
+     "r": "きゅうへん",
+     "ro": "kyuuhen"
+    },
+    {
+     "w": "チアノーゼ",
+     "r": "チアノーゼ",
+     "ro": "chianooze"
+    },
+    {
+     "w": "死戦期呼吸",
+     "r": "しせんきこきゅう",
+     "ro": "shisenkikokyuu"
+    },
+    {
+     "w": "意識消失",
+     "r": "いしきしょうしつ",
+     "ro": "ishikishooshitsu"
+    }
+   ]
+  },
+  {
+   "no": "4.1.2",
+   "p": 29,
+   "jp": "意識レベル JCS",
+   "vi": "Thang đo ý thức JCS",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "JCS (Japan Coma Scale) là thang đo ý thức phổ biến ở Nhật, dùng khi báo 119 và điều dưỡng. Số càng lớn càng nặng."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ba cấp",
+     "head": [
+      "Cấp",
+      "Số",
+      "Trạng thái"
+     ],
+     "rows": [
+      [
+       "I",
+       "1～3",
+       "覚醒 (tỉnh, mắt tự mở) nhưng không hoàn toàn bình thường"
+      ],
+      [
+       "II",
+       "10～30",
+       "Phải có 刺激 (kích thích: gọi, lay) mới mở mắt"
+      ],
+      [
+       "III",
+       "100～300",
+       "Kích thích vẫn KHÔNG mở mắt"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: sách nói Nhật không dùng GCS (Glasgow). Thực ra bệnh viện Nhật dùng cả hai; ở cơ sở chăm sóc và khi gọi 119 thì JCS thường gặp hơn. Bảng chi tiết từng số, kèm phần sửa lỗi của thẻ bỏ túi, ở phụ lục 3 cuối bài này."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "覚醒",
+     "r": "かくせい",
+     "ro": "kakusei"
+    },
+    {
+     "w": "刺激",
+     "r": "しげき",
+     "ro": "shigeki"
+    }
+   ]
+  },
+  {
+   "no": "4.2",
+   "p": 29,
+   "jp": "窒息・誤嚥",
+   "vi": "Hóc dị vật đường thở",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đây là tai nạn chết người hay gặp nhất trong giờ ăn. Món nguy hiểm: 餅 (もち, bánh dày), bánh mì, thịt viên."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Nhận biết",
+     "head": [
+      "Dấu hiệu",
+      "Ghi nhớ"
+     ],
+     "rows": [
+      [
+       "Hai tay ôm cổ họng",
+       "チョークサイン, dấu hiệu nghẹn dùng chung trên thế giới"
+      ],
+      [
+       "Không nói được, mặt đỏ gay rồi chuyển tím",
+       "(thêm) Hết tiếng ho mà vẫn không nói được là NẶNG hơn, không phải đỡ hơn"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "table",
+     "h": "Hai kỹ thuật bắt buộc phải thuộc",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Cách làm",
+      "Lưu ý"
+     ],
+     "rows": [
+      [
+       "背部叩打法",
+       "はいぶこうだほう",
+       "Đứng bên cạnh, một tay đỡ ngực; gót bàn tay kia vỗ MẠNH vào giữa hai 肩甲骨 (xương bả vai)",
+       "An toàn, dễ làm, dùng được cả khi cụ ngồi xe lăn"
+      ],
+      [
+       "腹部突き上げ法",
+       "ふくぶつきあげほう",
+       "(Heimlich) Đứng sau, vòng tay ôm eo, nắm tay đặt ở みぞおち (vùng thượng vị, giữa rốn và xương ức), giật mạnh vào trong và lên trên",
+       "KHÔNG làm cho 妊婦 (phụ nữ có thai) và 乳児 (trẻ dưới 1 tuổi)"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Trình tự theo hướng dẫn hiện hành (thêm)",
+     "items": [
+      "Còn ho mạnh được: để người đó ho tiếp, đứng sát theo dõi.",
+      "Không ho, không nói được: hô to gọi người và nhờ gọi 119. Chỉ có một mình thì ưu tiên lấy dị vật trước.",
+      "背部叩打 khoảng 5 lần TRƯỚC. Không ra thì 腹部突き上げ khoảng 5 lần. Lặp lại đến khi dị vật ra hoặc người đó mất phản ứng.",
+      "Mất phản ứng: chuyển sang hồi sức tim phổi ngay, bảo người lấy AED.",
+      "Nhìn thấy dị vật trong miệng thì lấy ra; không thấy thì không thọc tay mò."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: hướng dẫn hiện hành cũng không ấn bụng người quá béo phì, chỉ vỗ lưng. Ai đã bị ấn bụng thì phải nói với đội cấp cứu và đi khám, vì có thể tổn thương nội tạng dù dị vật đã ra."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "窒息",
+     "r": "ちっそく",
+     "ro": "chissoku"
+    },
+    {
+     "w": "誤嚥",
+     "r": "ごえん",
+     "ro": "goen"
+    },
+    {
+     "w": "餅",
+     "r": "もち",
+     "ro": "mochi"
+    },
+    {
+     "w": "チョークサイン",
+     "r": "チョークサイン",
+     "ro": "chookusain"
+    },
+    {
+     "w": "背部叩打法",
+     "r": "はいぶこうだほう",
+     "ro": "haibukoodahoo"
+    },
+    {
+     "w": "腹部突き上げ法",
+     "r": "ふくぶつきあげほう",
+     "ro": "fukubutsukiagehoo"
+    },
+    {
+     "w": "肩甲骨",
+     "r": "けんこうこつ",
+     "ro": "kenkookotsu"
+    },
+    {
+     "w": "妊婦",
+     "r": "にんぷ",
+     "ro": "ninpu"
+    },
+    {
+     "w": "乳児",
+     "r": "にゅうじ",
+     "ro": "nyuuji"
+    },
+    {
+     "w": "みぞおち",
+     "r": "みぞおち",
+     "ro": "mizoochi"
+    }
+   ]
+  },
+  {
+   "no": "4.3-1",
+   "p": 30,
+   "jp": "心肺蘇生（CPR）",
+   "vi": "Hồi sức tim phổi: 5 bước tại hiện trường",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Sách trình bày theo 救命の連鎖 (Chain of Survival, chuỗi sống còn): mắt xích nào chậm cũng làm giảm cơ hội sống."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Quy trình 5 bước",
+     "items": [
+      "安全確保 (あんぜんかくほ, bảo đảm an toàn): nhìn quanh xem có nước, điện hay nguy hiểm khác không.",
+      "反応確認 (はんのうかくにん, kiểm tra phản ứng): vỗ vai, gọi to 「大丈夫ですか」.",
+      "救援要請 (きゅうえんようせい, gọi hỗ trợ): chỉ đích danh từng người, một người gọi 119, một người lấy AED. Nói chung chung “ai đó gọi đi” thì không ai làm.",
+      "呼吸確認 (こきゅうかくにん, kiểm tra thở): nhìn ngực trong 10秒 (10 giây). Không thở hoặc thở ngáp cá thì ép tim ngay.",
+      "胸骨圧迫 (きょうこつあっぱく, ép tim): 100～120 lần/phút, sâu 5cm. Sách gợi ý giữ nhịp theo bài Baby Shark hoặc Stayin' Alive."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ép tim: sách và hướng dẫn hiện hành",
+     "head": [
+      "Điểm",
+      "Sách",
+      "Hiện hành"
+     ],
+     "rows": [
+      [
+       "Vị trí",
+       "Giữa hai núm vú",
+       "胸骨の下半分 (nửa dưới xương ức), lấy mốc là chính giữa ngực. Không cần cởi áo để tìm chỗ"
+      ],
+      [
+       "Tốc độ",
+       "100～120 lần/phút",
+       "Giống sách"
+      ],
+      [
+       "Độ sâu",
+       "5cm",
+       "Khoảng 5cm với người lớn"
+      ],
+      [
+       "Thổi ngạt (人工呼吸)",
+       "Không bắt buộc, vì Covid và vệ sinh; chỉ cần ép liên tục",
+       "Phần dành cho thời dịch Covid đã bị bỏ. Ai đã học và sẵn sàng thì làm 30：2 (30 lần ép, 2 lần thổi). Không tự tin thì chỉ ép tim"
+      ],
+      [
+       "Phân vân không biết có đang thở không",
+       "Không nêu",
+       "Coi như ngừng tim và ép ngay"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Bật loa ngoài khi gọi 119: tổng đài hướng dẫn ép tim qua điện thoại. Có người thay thì đổi tay sau mỗi 1 đến 2 phút để lực ép không yếu đi."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "救命の連鎖",
+     "r": "きゅうめいのれんさ",
+     "ro": "kyuumeinorensa"
+    },
+    {
+     "w": "安全確保",
+     "r": "あんぜんかくほ",
+     "ro": "anzenkakuho"
+    },
+    {
+     "w": "反応確認",
+     "r": "はんのうかくにん",
+     "ro": "hannookakunin"
+    },
+    {
+     "w": "大丈夫ですか",
+     "r": "だいじょうぶですか",
+     "ro": "daijoobudesuka"
+    },
+    {
+     "w": "救援要請",
+     "r": "きゅうえんようせい",
+     "ro": "kyuuen'yoosei"
+    },
+    {
+     "w": "呼吸確認",
+     "r": "こきゅうかくにん",
+     "ro": "kokyuukakunin"
+    },
+    {
+     "w": "胸骨圧迫",
+     "r": "きょうこつあっぱく",
+     "ro": "kyookotsuappaku"
+    },
+    {
+     "w": "人工呼吸",
+     "r": "じんこうこきゅう",
+     "ro": "jinkookokyuu"
+    },
+    {
+     "w": "胸骨の下半分",
+     "r": "きょうこつのしたはんぶん",
+     "ro": "kyookotsunoshitahanbun"
+    }
+   ]
+  },
+  {
+   "no": "4.3-2",
+   "p": 30,
+   "jp": "AEDの使い方",
+   "vi": "Cách dùng AED",
+   "blocks": [
+    {
+     "t": "steps",
+     "h": "Ba thao tác",
+     "items": [
+      "Bật 電源 (nguồn).",
+      "Dán 電極パッド (miếng dán) đúng theo hình vẽ. (thêm) Dán thẳng lên da, không dán qua áo; trong lúc dán vẫn tiếp tục ép tim.",
+      "Nghe máy và làm theo."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Hai câu máy nói",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Lúc nào"
+     ],
+     "rows": [
+      [
+       "離れてください",
+       "はなれてください",
+       "Xin tránh ra",
+       "Khi máy phân tích hoặc sắp sốc. Không ai được chạm vào cụ"
+      ],
+      [
+       "ショックボタンを押してください",
+       "ショックボタンをおしてください",
+       "Hãy bấm nút sốc",
+       "Khi cần 電気ショック (sốc điện)"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Sốc xong, hoặc máy báo không cần sốc (ショックは不要です), thì ép tim lại NGAY. Có loại máy tự sốc, không có nút (オートショックAED). Ngực ướt thì lau khô; có miếng dán thuốc thì gỡ ra; có máy tạo nhịp cấy dưới da thì dán lệch ra."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "電源",
+     "r": "でんげん",
+     "ro": "dengen"
+    },
+    {
+     "w": "電極パッド",
+     "r": "でんきょくパッド",
+     "ro": "denkyokupaddo"
+    },
+    {
+     "w": "離れてください",
+     "r": "はなれてください",
+     "ro": "hanaretekudasai"
+    },
+    {
+     "w": "ショックボタンを押してください",
+     "r": "ショックボタンをおしてください",
+     "ro": "shokkubotanwooshitekudasai"
+    },
+    {
+     "w": "電気ショック",
+     "r": "でんきショック",
+     "ro": "denkishokku"
+    }
+   ]
+  },
+  {
+   "no": "4.4",
+   "p": 31,
+   "jp": "てんかん発作・けいれん",
+   "vi": "Động kinh, co giật",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "SAI LẦM nguy hiểm: nhét thìa, ngón tay, khăn vào miệng vì sợ cắn lưỡi. Hậu quả là gãy răng, bít đường thở, người cứu bị cắn. Thực tế rất hiếm khi cắn đứt lưỡi, thường chỉ cắn rìa lưỡi. Nguyên tắc: 何も入れない (không nhét gì), chỉ bảo vệ đầu."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Xử lý đúng",
+     "items": [
+      "Hạ người bệnh xuống sàn, kê gối hoặc áo mềm dưới đầu.",
+      "Nới cổ áo, thắt lưng.",
+      "Dời vật nguy hiểm xung quanh.",
+      "Nhìn 時計 (đồng hồ): giật bao lâu, mắt lệch về bên nào, tay chân nào giật. Bác sĩ rất cần thông tin này.",
+      "Hết giật: đặt 側臥位 (nằm nghiêng) để đờm chảy ra, tránh sặc."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "てんかん発作",
+     "r": "てんかんほっさ",
+     "ro": "tenkanhossa"
+    },
+    {
+     "w": "けいれん",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "側臥位",
+     "r": "そくがい",
+     "ro": "sokugai"
+    },
+    {
+     "w": "何も入れない",
+     "r": "なにもいれない",
+     "ro": "nanimoirenai"
+    },
+    {
+     "w": "時計",
+     "r": "とけい",
+     "ro": "tokei"
+    }
+   ]
+  },
+  {
+   "no": "4.5",
+   "p": 31,
+   "jp": "119番通報",
+   "vi": "Gọi xe cấp cứu 119",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Gọi xe cấp cứu trong văn viết là 救急要請 (きゅうきゅうようせい). Số 119 dùng chung cho cháy và cấp cứu nên câu đầu tiên bao giờ cũng hỏi loại nào."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Kịch bản gọi 119",
+     "head": [
+      "Ai nói",
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "119",
+       "火事ですか、救急ですか",
+       "かじですか、きゅうきゅうですか",
+       "Cháy hay cấp cứu?"
+      ],
+      [
+       "Bạn",
+       "救急です",
+       "きゅうきゅうです",
+       "Cấp cứu ạ"
+      ],
+      [
+       "119",
+       "場所はどちらですか",
+       "ばしょはどちらですか",
+       "Ở đâu?"
+      ],
+      [
+       "Bạn",
+       "住所は…、施設名は…です",
+       "じゅうしょは…、しせつめいは…です",
+       "Địa chỉ là…, tên cơ sở là…"
+      ],
+      [
+       "119",
+       "どうしましたか",
+       "どうしましたか",
+       "Bị làm sao?"
+      ],
+      [
+       "Bạn",
+       "80歳、男性です",
+       "はちじゅっさい、だんせいです",
+       "Nam, 80 tuổi"
+      ]
+     ],
+     "jp": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Trả lời “bị gì” bằng câu ngắn",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "ご飯を詰まらせた",
+       "ごはんをつまらせた",
+       "Bị nghẹn thức ăn"
+      ],
+      [
+       "意識がない",
+       "いしきがない",
+       "Không có ý thức"
+      ],
+      [
+       "呼吸がない",
+       "こきゅうがない",
+       "Không thở"
+      ],
+      [
+       "けいれんしている",
+       "けいれんしている",
+       "Đang co giật"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Công thức là AI (tuổi, giới tính) rồi BỊ GÌ. Hãy học thuộc và tập nói thành tiếng. (thêm) Đừng cúp máy trước khi tổng đài cho phép; cử một người ra cổng đón xe."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "救急要請",
+     "r": "きゅうきゅうようせい",
+     "ro": "kyuukyuuyoosei"
+    },
+    {
+     "w": "火事ですか、救急ですか",
+     "r": "かじですか、きゅうきゅうですか",
+     "ro": "kajidesuka,kyuukyuudesuka"
+    },
+    {
+     "w": "場所はどちらですか",
+     "r": "ばしょはどちらですか",
+     "ro": "bashohadochiradesuka"
+    },
+    {
+     "w": "どうしましたか",
+     "r": "どうしましたか",
+     "ro": "dooshimashitaka"
+    },
+    {
+     "w": "住所",
+     "r": "じゅうしょ",
+     "ro": "juusho"
+    },
+    {
+     "w": "施設名",
+     "r": "しせつめい",
+     "ro": "shisetsumei"
+    },
+    {
+     "w": "男性",
+     "r": "だんせい",
+     "ro": "dansei"
+    },
+    {
+     "w": "意識がない",
+     "r": "いしきがない",
+     "ro": "ishikiganai"
+    },
+    {
+     "w": "呼吸がない",
+     "r": "こきゅうがない",
+     "ro": "kokyuuganai"
+    },
+    {
+     "w": "けいれんしている",
+     "r": "けいれんしている",
+     "ro": "keirenshiteiru"
+    },
+    {
+     "w": "ご飯を詰まらせた",
+     "r": "ごはんをつまらせた",
+     "ro": "gohanwotsumaraseta"
+    }
+   ]
+  },
+  {
+   "no": "4.6",
+   "p": 32,
+   "jp": "救急の基本用語と助言",
+   "vi": "Từ cơ bản khi cấp cứu; lời khuyên quyết đoán",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Từ vựng mục 4.6",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Lưu ý"
+     ],
+     "rows": [
+      [
+       "心肺停止",
+       "しんぱいていし",
+       "Ngưng tim ngưng thở",
+       "Còn gọi là CPA"
+      ],
+      [
+       "窒息",
+       "ちっそく",
+       "Ngạt thở",
+       "Đường thở bị tắc"
+      ],
+      [
+       "誤嚥",
+       "ごえん",
+       "Hít sặc",
+       "Thức ăn, dị vật vào đường thở, phổi"
+      ],
+      [
+       "痙攣",
+       "けいれん",
+       "Co giật",
+       "Báo cáo dùng từ này thay cho てんかん"
+      ],
+      [
+       "救急隊",
+       "きゅうきゅうたい",
+       "Đội cấp cứu",
+       "Người đi xe 119"
+      ],
+      [
+       "搬送",
+       "はんそう",
+       "Vận chuyển",
+       "Đưa bệnh nhân đi viện"
+      ],
+      [
+       "AED",
+       "エーイーディー",
+       "Máy sốc tim tự động",
+       "Automated External Defibrillator"
+      ],
+      [
+       "胸骨圧迫",
+       "きょうこつあっぱく",
+       "Ép tim ngoài lồng ngực",
+       "Động tác chính của CPR"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: 痙攣 là TRIỆU CHỨNG (co giật), てんかん là tên BỆNH (động kinh). Bạn thấy co giật thì ghi 痙攣, không tự kết luận bệnh. 胸骨圧迫 là một phần của CPR; cả quy trình gọi là 心肺蘇生.",
+      "Lời khuyên 4.7 của sách: trong cấp cứu, điều cần nhất là quyết đoán. Thà gãy xương sườn khi ép tim còn hơn để người bệnh chết vì không ai dám làm."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "心肺停止",
+     "r": "しんぱいていし",
+     "ro": "shinpaiteishi"
+    },
+    {
+     "w": "窒息",
+     "r": "ちっそく",
+     "ro": "chissoku"
+    },
+    {
+     "w": "誤嚥",
+     "r": "ごえん",
+     "ro": "goen"
+    },
+    {
+     "w": "痙攣",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "救急隊",
+     "r": "きゅうきゅうたい",
+     "ro": "kyuukyuutai"
+    },
+    {
+     "w": "搬送",
+     "r": "はんそう",
+     "ro": "hansoo"
+    },
+    {
+     "w": "胸骨圧迫",
+     "r": "きょうこつあっぱく",
+     "ro": "kyookotsuappaku"
+    }
+   ]
+  },
+  {
+   "no": "4.8-1",
+   "p": 32,
+   "jp": "事例1 窒息",
+   "vi": "Ca 1: hóc bánh mì trong bữa trưa",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bối cảnh: cụ có thói quen ăn nhanh, đang ăn ロールパン (bánh mì cuộn). Cụ dừng ăn, buông thìa, hai tay ôm cổ (チョークサイン), mặt đỏ rồi tím, không ra tiếng."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Xử lý theo sách",
+     "items": [
+      "Nhận định: 完全閉塞 (tắc hoàn toàn). Không chờ điều dưỡng, làm ngay.",
+      "Hô to 「緊急です！窒息です！」.",
+      "Cụ còn ngồi, đứng được: làm Heimlich (ハイムリッヒ法), nắm tay giữa rốn và mũi ức, giật vào trong và lên trên.",
+      "Cụ ngất: đặt nằm ngửa trên sàn, bắt đầu ép tim (心肺蘇生). Ép tim lúc này còn tạo áp lực đẩy dị vật ra."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Báo cáo mẫu ghi: 顔面チアノーゼ, khó thở; làm 背部叩打 và ハイムリッヒ法 ngay; cục bánh khoảng 3cm bật ra; 呼吸再開 (thở lại), sắc mặt khá lên, sinh hiệu ổn định. Theo hướng dẫn hiện hành, vỗ lưng làm trước."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Câu tự luyện",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "昼食中に窒息。背部叩打で約3cmのパン片が出て、呼吸が戻った。",
+       "ちゅうしょくちゅうにちっそく。はいぶこうだでやくさんセンチのパンへんがでて、こきゅうがもどった。",
+       "Ngạt trong bữa trưa. Vỗ lưng thì mẩu bánh khoảng 3 cm bật ra, thở lại được."
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "窒息",
+     "r": "ちっそく",
+     "ro": "chissoku"
+    },
+    {
+     "w": "ロールパン",
+     "r": "ロールパン",
+     "ro": "roorupan"
+    },
+    {
+     "w": "チョークサイン",
+     "r": "チョークサイン",
+     "ro": "chookusain"
+    },
+    {
+     "w": "完全閉塞",
+     "r": "かんぜんへいそく",
+     "ro": "kanzenheisoku"
+    },
+    {
+     "w": "緊急です",
+     "r": "きんきゅうです",
+     "ro": "kinkyuudesu"
+    },
+    {
+     "w": "窒息です",
+     "r": "ちっそくです",
+     "ro": "chissokudesu"
+    },
+    {
+     "w": "背部叩打",
+     "r": "はいぶこうだ",
+     "ro": "haibukooda"
+    },
+    {
+     "w": "ハイムリッヒ法",
+     "r": "ハイムリッヒほう",
+     "ro": "haimurihhihoo"
+    },
+    {
+     "w": "顔面チアノーゼ",
+     "r": "がんめんチアノーゼ",
+     "ro": "ganmenchianooze"
+    },
+    {
+     "w": "呼吸再開",
+     "r": "こきゅうさいかい",
+     "ro": "kokyuusaikai"
+    },
+    {
+     "w": "心肺蘇生",
+     "r": "しんぱいそせい",
+     "ro": "shinpaisosei"
+    }
+   ]
+  },
+  {
+   "no": "4.8-2",
+   "p": 33,
+   "jp": "事例2 心肺停止",
+   "vi": "Ca 2: phát hiện ngưng tim ngưng thở",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "心肺停止 còn gọi tắt là CPA (Cardiopulmonary Arrest). Bối cảnh: 2時 sáng đi 巡視 (tuần), thấy cụ nằm im khác thường. Gọi không thưa, lay vai không phản ứng.",
+      "Cái bẫy: trong 10秒 kiểm tra, miệng cụ thỉnh thoảng ngáp, cằm hất lên, ngực không phập phồng đều. Đó là 死戦期呼吸, KHÔNG được nghĩ là cụ đang thở."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Hành động",
+     "items": [
+      "Bấm nút khẩn cấp (ナースコール).",
+      "Hô người mang AED tới. (thêm) Đồng thời nhờ một người gọi 119.",
+      "Ép tim ngay, 100～120 lần/phút, không ngừng đến khi 救急隊 (đội cấp cứu) tiếp quản hoặc AED bảo tránh ra."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Báo cáo mẫu ghi: JCS-300, ngưng thở (có thở ngáp cá), không bắt được mạch 頸動脈 (động mạch cổ); ドクターコール (gọi bác sĩ) và gọi cấp cứu; gắn AED, bắt đầu CPR; ép tim đến khi đội cấp cứu tới.",
+      "Ghi chú: người không phải nhân viên y tế KHÔNG cần tìm mạch cổ, dễ mất thời gian và nhầm. Không phản ứng và thở không bình thường là đủ để ép tim. AED chỉ cho dừng vài giây để phân tích và sốc, sau đó ép tiếp."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "心肺停止",
+     "r": "しんぱいていし",
+     "ro": "shinpaiteishi"
+    },
+    {
+     "w": "巡視",
+     "r": "じゅんし",
+     "ro": "junshi"
+    },
+    {
+     "w": "死戦期呼吸",
+     "r": "しせんきこきゅう",
+     "ro": "shisenkikokyuu"
+    },
+    {
+     "w": "頸動脈",
+     "r": "けいどうみゃく",
+     "ro": "keidoomyaku"
+    },
+    {
+     "w": "ドクターコール",
+     "r": "ドクターコール",
+     "ro": "dokutaakooru"
+    },
+    {
+     "w": "救急隊",
+     "r": "きゅうきゅうたい",
+     "ro": "kyuukyuutai"
+    }
+   ]
+  },
+  {
+   "no": "4.8-3",
+   "p": 34,
+   "jp": "事例3 脳卒中",
+   "vi": "Ca 3: đột quỵ",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "“Thời gian là não”. 脳卒中 (のうそっちゅう) là đột quỵ nói chung; 脳梗塞 (のうこうそく) là nhồi máu não, loại do cục máu đông. Bối cảnh: sáng sớm vào gọi dậy, cụ mở mắt nhưng lơ mơ, chào thì ú ớ (呂律が回らない), nước dãi chảy bên mép phải, tay phải không nắm được chăn."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Kiểm tra FAST",
+     "head": [
+      "Chữ",
+      "Kiểm tra",
+      "Bất thường"
+     ],
+     "rows": [
+      [
+       "F (Face)",
+       "Nhờ cụ cười",
+       "Méo miệng một bên"
+      ],
+      [
+       "A (Arms)",
+       "Nhờ giơ hai tay",
+       "Một tay rơi xuống"
+      ],
+      [
+       "S (Speech)",
+       "Nghe cụ nói",
+       "Nói ngọng, không nói được"
+      ],
+      [
+       "T (Time) (thêm)",
+       "Ghi giờ, gọi 119",
+       "Chỉ cần MỘT dấu hiệu là gọi"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "steps",
+     "h": "Hành động",
+     "items": [
+      "Ghi giờ phát hiện: bác sĩ cần để quyết định tiêm thuốc tan cục máu đông.",
+      "Đặt nằm tư thế an toàn, đầu hơi cao (nếu không nôn).",
+      "Gọi 119, nói rõ nghi 脳卒中 và liệt nửa người bên nào."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Báo cáo mẫu ghi: 流涎 (chảy dãi) ở 口角 (mép) phải; 構音障害 (rối loạn phát âm); 麻痺 (liệt) ở 右上肢 (tay phải), バレー徴候 dương tính; 発見時刻 6時00分; 最終健常確認 (lần cuối thấy bình thường) 21時 tối qua.",
+      "Ghi chú: mốc quyết định là 最終健常確認, KHÔNG phải giờ phát hiện. Thuốc tan máu đông thường chỉ dùng trong 4,5 giờ kể từ lúc phát bệnh; không rõ phát bệnh lúc nào thì tính từ lần cuối còn bình thường. Quá mốc đó bệnh viện vẫn có thể chụp MRI để xét cách điều trị, nên đừng tự nghĩ là đã muộn: gọi 119 ngay. Vì vậy ghi chép lúc đi tuần đêm có thể đổi kết quả điều trị. Không cho cụ ăn, uống nước hay uống thuốc, vì dễ sặc. Nếu nôn thì cho nằm nghiêng."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "脳卒中",
+     "r": "のうそっちゅう",
+     "ro": "noosotchuu"
+    },
+    {
+     "w": "脳梗塞",
+     "r": "のうこうそく",
+     "ro": "nookoosoku"
+    },
+    {
+     "w": "呂律が回らない",
+     "r": "ろれつがまわらない",
+     "ro": "roretsugamawaranai"
+    },
+    {
+     "w": "発見時刻",
+     "r": "はっけんじこく",
+     "ro": "hakkenjikoku"
+    },
+    {
+     "w": "最終健常確認",
+     "r": "さいしゅうけんじょうかくにん",
+     "ro": "saishuukenjookakunin"
+    },
+    {
+     "w": "右上肢",
+     "r": "みぎじょうし",
+     "ro": "migijooshi"
+    },
+    {
+     "w": "麻痺",
+     "r": "まひ",
+     "ro": "mahi"
+    },
+    {
+     "w": "流涎",
+     "r": "りゅうぜん",
+     "ro": "ryuuzen"
+    },
+    {
+     "w": "構音障害",
+     "r": "こうおんしょうがい",
+     "ro": "kooonshoogai"
+    },
+    {
+     "w": "バレー徴候",
+     "r": "バレーちょうこう",
+     "ro": "bareechookoo"
+    },
+    {
+     "w": "口角",
+     "r": "こうかく",
+     "ro": "kookaku"
+    }
+   ]
+  },
+  {
+   "no": "4.8-4",
+   "p": 35,
+   "jp": "事例4 けいれん",
+   "vi": "Ca 4: co giật khi đang xem TV",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bối cảnh: đang xem TV, cụ hét lên một tiếng rồi ngã khỏi ghế, người co cứng, mắt trợn (眼球上転), tay chân giật liên hồi."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Đúng và sai",
+     "head": [
+      "Đúng",
+      "Sai"
+     ],
+     "rows": [
+      [
+       "Kê gối, áo dưới đầu; gạt bàn ghế ra",
+       "Giữ chặt tay chân: gây gãy xương, trật khớp"
+      ],
+      [
+       "Nới cổ áo",
+       "Nhét khăn vào miệng"
+      ],
+      [
+       "Bấm giờ. Quá 5分 là てんかん重積状態 (trạng thái động kinh liên tục), nguy kịch",
+       "(thêm) Bỏ đi tìm người mà không ai ở lại canh"
+      ],
+      [
+       "Hết giật thì 側臥位 để đờm dãi chảy ra",
+       "(thêm) Cho uống nước khi cụ còn lơ mơ"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "Báo cáo mẫu ghi: 強直間代発作 (cơn co cứng rồi co giật toàn thân) ở sảnh; mắt trợn, sùi 泡 (bọt mép); đã phòng ngã và nới quần áo; cơn hết sau 2分間; sau đó 傾眠 (ngủ gà), giữ yên ở tư thế nghiêng.",
+      "(thêm) Gọi 119 không chờ đủ 5 phút nếu là cơn đầu tiên trong đời, giật lại khi chưa tỉnh, có chấn thương đầu, hoặc hết giật mà thở không bình thường."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "けいれん",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "眼球上転",
+     "r": "がんきゅうじょうてん",
+     "ro": "gankyuujooten"
+    },
+    {
+     "w": "てんかん重積状態",
+     "r": "てんかんじゅうせきじょうたい",
+     "ro": "tenkanjuusekijootai"
+    },
+    {
+     "w": "強直間代発作",
+     "r": "きょうちょくかんだいほっさ",
+     "ro": "kyoochokukandaihossa"
+    },
+    {
+     "w": "泡",
+     "r": "あわ",
+     "ro": "awa"
+    },
+    {
+     "w": "傾眠",
+     "r": "けいみん",
+     "ro": "keimin"
+    },
+    {
+     "w": "側臥位",
+     "r": "そくがい",
+     "ro": "sokugai"
+    }
+   ]
+  },
+  {
+   "no": "4.8-5",
+   "p": 36,
+   "jp": "事例5 呼吸困難・心不全",
+   "vi": "Ca 5: khó thở cấp, suy tim",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Bối cảnh: cụ có tiền sử 心不全 (suy tim) đang nằm, bỗng bật dậy, thở hổn hển, vai nhô lên khi thở, vã mồ hôi, SpO2 tụt còn 88%."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Xử lý",
+     "items": [
+      "TUYỆT ĐỐI không bắt nằm xuống: nằm làm phổi ứ nước nhiều hơn, càng ngạt.",
+      "Đỡ ngồi dậy: tựa lưng cao, hoặc cúi ra trước, tì tay lên bàn để phổi nở tối đa.",
+      "Nới quần áo.",
+      "Thở oxy theo chỉ thị của điều dưỡng, bác sĩ."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Báo cáo mẫu ghi: 起座呼吸 (không ngồi thì không thở được), SpO2 88%, 冷や汗 (mồ hôi lạnh), 肩呼吸 (thở bằng vai); nâng giường 90度; điều dưỡng chỉ thị 酸素吸入 (thở oxy) 2L, SpO2 lên 95%.",
+      "Ghi chú: 起座呼吸 đọc là きざこきゅう. Sách ghi “Kikousei kokyuu” ở trang 36 và 77 là nhầm. Thở gắng sức gọi là 努力呼吸 (どりょくこきゅう).",
+      "Ghi chú: ファーラー位 (Fowler) thường chỉ tư thế nâng lưng khoảng 45度. Tựa thẳng 90度 là 起座位 (きざい). Bắt đầu hoặc chỉnh oxy là việc của điều dưỡng, bác sĩ; nhân viên chăm sóc không tự làm."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "呼吸困難",
+     "r": "こきゅうこんなん",
+     "ro": "kokyuukonnan"
+    },
+    {
+     "w": "心不全",
+     "r": "しんふぜん",
+     "ro": "shinfuzen"
+    },
+    {
+     "w": "起座呼吸",
+     "r": "きざこきゅう",
+     "ro": "kizakokyuu"
+    },
+    {
+     "w": "肩呼吸",
+     "r": "かたこきゅう",
+     "ro": "katakokyuu"
+    },
+    {
+     "w": "ファーラー位",
+     "r": "ファーラーい",
+     "ro": "faaraai"
+    },
+    {
+     "w": "酸素吸入",
+     "r": "さんそきゅうにゅう",
+     "ro": "sansokyuunyuu"
+    },
+    {
+     "w": "冷や汗",
+     "r": "ひやあせ",
+     "ro": "hiyaase"
+    },
+    {
+     "w": "努力呼吸",
+     "r": "どりょくこきゅう",
+     "ro": "doryokukokyuu"
+    }
+   ]
+  },
+  {
+   "no": "4.9",
+   "p": 37,
+   "jp": "先輩の助言（報告の型）",
+   "vi": "Lời khuyên: báo 5 ý, đừng kể dài",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Khi gọi xe cấp cứu hoặc báo bác sĩ, đừng kể lể. Sách gọi công thức này là quy tắc “Oscar”."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "5 ý phải nói",
+     "head": [
+      "Câu hỏi",
+      "Tiếng Nhật",
+      "Nội dung"
+     ],
+     "rows": [
+      [
+       "Ai?",
+       "誰が",
+       "Tên, tuổi"
+      ],
+      [
+       "Lúc nào?",
+       "いつ",
+       "Giờ phát hiện"
+      ],
+      [
+       "Ở đâu?",
+       "どこで",
+       "Phòng nào"
+      ],
+      [
+       "Cái gì?",
+       "何が",
+       "Triệu chứng chính: ngưng thở, co giật, chảy máu"
+      ],
+      [
+       "Đã làm gì?",
+       "何をした",
+       "CPR, Heimlich, cầm máu"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Phản xạ nhanh",
+     "head": [
+      "Thấy",
+      "Kiểm tra"
+     ],
+     "rows": [
+      [
+       "Tím tái (チアノーゼ)",
+       "Đường thở"
+      ],
+      [
+       "Méo miệng, liệt (麻痺)",
+       "Đột quỵ"
+      ],
+      [
+       "Mồ hôi lạnh (冷汗)",
+       "Tim hoặc đường huyết"
+      ]
+     ],
+     "jp": []
+    }
+   ],
+   "key": [
+    {
+     "w": "誰が",
+     "r": "だれが",
+     "ro": "darega"
+    },
+    {
+     "w": "いつ",
+     "r": "いつ",
+     "ro": "itsu"
+    },
+    {
+     "w": "どこで",
+     "r": "どこで",
+     "ro": "dokode"
+    },
+    {
+     "w": "何が",
+     "r": "なにが",
+     "ro": "naniga"
+    },
+    {
+     "w": "何をした",
+     "r": "なにをした",
+     "ro": "naniwoshita"
+    },
+    {
+     "w": "チアノーゼ",
+     "r": "チアノーゼ",
+     "ro": "chianooze"
+    },
+    {
+     "w": "麻痺",
+     "r": "まひ",
+     "ro": "mahi"
+    },
+    {
+     "w": "冷汗",
+     "r": "れいかん",
+     "ro": "reikan"
+    }
+   ]
+  },
+  {
+   "no": "4.10-1",
+   "p": 38,
+   "jp": "意識と呼吸の言葉",
+   "vi": "Từ vựng: ý thức và hô hấp",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Nhóm quan trọng nhất",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Ghi chú"
+     ],
+     "rows": [
+      [
+       "急変",
+       "きゅうへん",
+       "Biến đổi đột ngột",
+       "Từ khóa của cả chương"
+      ],
+      [
+       "意識消失",
+       "いしきしょうしつ",
+       "Mất ý thức",
+       "Chuyên môn hơn 気絶 (きぜつ, ngất)"
+      ],
+      [
+       "心肺停止",
+       "しんぱいていし",
+       "Ngưng tim ngưng thở",
+       "CPA, cần CPR ngay"
+      ],
+      [
+       "死戦期呼吸",
+       "しせんきこきゅう",
+       "Thở ngáp cá",
+       "Tim đã ngừng, đừng nhầm là đang thở"
+      ],
+      [
+       "呼吸困難",
+       "こきゅうこんなん",
+       "Khó thở",
+       "SpO2 tụt"
+      ],
+      [
+       "チアノーゼ",
+       "チアノーゼ",
+       "Tím tái",
+       "Máu thiếu oxy"
+      ],
+      [
+       "顔面蒼白",
+       "がんめんそうはく",
+       "Mặt trắng bệch",
+       "Sốc hoặc tụt huyết áp"
+      ],
+      [
+       "冷汗",
+       "れいかん",
+       "Mồ hôi lạnh",
+       "Nhồi máu cơ tim, hạ đường huyết"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "急変",
+     "r": "きゅうへん",
+     "ro": "kyuuhen"
+    },
+    {
+     "w": "意識消失",
+     "r": "いしきしょうしつ",
+     "ro": "ishikishooshitsu"
+    },
+    {
+     "w": "心肺停止",
+     "r": "しんぱいていし",
+     "ro": "shinpaiteishi"
+    },
+    {
+     "w": "死戦期呼吸",
+     "r": "しせんきこきゅう",
+     "ro": "shisenkikokyuu"
+    },
+    {
+     "w": "呼吸困難",
+     "r": "こきゅうこんなん",
+     "ro": "kokyuukonnan"
+    },
+    {
+     "w": "チアノーゼ",
+     "r": "チアノーゼ",
+     "ro": "chianooze"
+    },
+    {
+     "w": "顔面蒼白",
+     "r": "がんめんそうはく",
+     "ro": "ganmensoohaku"
+    },
+    {
+     "w": "冷汗",
+     "r": "れいかん",
+     "ro": "reikan"
+    }
+   ]
+  },
+  {
+   "no": "4.10-2",
+   "p": 38,
+   "jp": "救命処置の言葉",
+   "vi": "Từ vựng: thao tác cấp cứu",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Mô tả việc bạn đã làm",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Giải thích"
+     ],
+     "rows": [
+      [
+       "心肺蘇生",
+       "しんぱいそせい",
+       "Hồi sức tim phổi",
+       "Tên chung của CPR"
+      ],
+      [
+       "胸骨圧迫",
+       "きょうこつあっぱく",
+       "Ép tim",
+       "Tên đúng của “massage tim”"
+      ],
+      [
+       "気道確保",
+       "きどうかくほ",
+       "Khai thông đường thở",
+       "Ngửa đầu, nâng cằm"
+      ],
+      [
+       "人工呼吸",
+       "じんこうこきゅう",
+       "Hô hấp nhân tạo",
+       "Sách: ít làm vì Covid, trừ khi có dụng cụ. Hiện hành: xem mục 4.3"
+      ],
+      [
+       "除細動",
+       "じょさいどう",
+       "Khử rung tim",
+       "Cú sốc điện của AED"
+      ],
+      [
+       "背部叩打法",
+       "はいぶこうだほう",
+       "Vỗ lưng",
+       "Vỗ mạnh giữa hai bả vai"
+      ],
+      [
+       "腹部突き上げ法",
+       "ふくぶつきあげほう",
+       "Heimlich",
+       "Không dùng cho người có thai"
+      ],
+      [
+       "側臥位",
+       "そくがい",
+       "Nằm nghiêng",
+       "Tư thế hồi phục, tránh sặc chất nôn"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "心肺蘇生",
+     "r": "しんぱいそせい",
+     "ro": "shinpaisosei"
+    },
+    {
+     "w": "胸骨圧迫",
+     "r": "きょうこつあっぱく",
+     "ro": "kyookotsuappaku"
+    },
+    {
+     "w": "気道確保",
+     "r": "きどうかくほ",
+     "ro": "kidookakuho"
+    },
+    {
+     "w": "人工呼吸",
+     "r": "じんこうこきゅう",
+     "ro": "jinkookokyuu"
+    },
+    {
+     "w": "除細動",
+     "r": "じょさいどう",
+     "ro": "josaidoo"
+    },
+    {
+     "w": "背部叩打法",
+     "r": "はいぶこうだほう",
+     "ro": "haibukoodahoo"
+    },
+    {
+     "w": "腹部突き上げ法",
+     "r": "ふくぶつきあげほう",
+     "ro": "fukubutsukiagehoo"
+    },
+    {
+     "w": "側臥位",
+     "r": "そくがい",
+     "ro": "sokugai"
+    }
+   ]
+  },
+  {
+   "no": "4.10-3",
+   "p": 39,
+   "jp": "症状の言葉",
+   "vi": "Từ vựng: đột quỵ, co giật, hóc nghẹn",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Phân biệt các ca khẩn cấp",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Liên quan"
+     ],
+     "rows": [
+      [
+       "窒息",
+       "ちっそく",
+       "Tắc đường thở",
+       "Dị vật hoặc đờm đặc"
+      ],
+      [
+       "痙攣",
+       "けいれん",
+       "Co giật",
+       "Dùng trong báo cáo"
+      ],
+      [
+       "硬直",
+       "こうちょく",
+       "Co cứng",
+       "Giai đoạn đầu của cơn giật"
+      ],
+      [
+       "白目",
+       "しろめ",
+       "Mắt trợn trắng",
+       "Co giật, ngất"
+      ],
+      [
+       "麻痺",
+       "まひ",
+       "Liệt",
+       "片麻痺 (かたまひ): liệt nửa người, dấu hiệu đột quỵ"
+      ],
+      [
+       "呂律が回らない",
+       "ろれつがまわらない",
+       "Nói ngọng, ú ớ",
+       "Tai biến mạch máu não"
+      ],
+      [
+       "流涎",
+       "りゅうぜん",
+       "Chảy dãi",
+       "Không kiểm soát được cơ miệng"
+      ],
+      [
+       "吐血",
+       "とけつ",
+       "NÔN ra máu",
+       "Máu từ dạ dày, thực quản"
+      ],
+      [
+       "喀血",
+       "かっけつ",
+       "HO ra máu",
+       "Máu từ phổi, khí quản"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "窒息",
+     "r": "ちっそく",
+     "ro": "chissoku"
+    },
+    {
+     "w": "痙攣",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "硬直",
+     "r": "こうちょく",
+     "ro": "koochoku"
+    },
+    {
+     "w": "白目",
+     "r": "しろめ",
+     "ro": "shirome"
+    },
+    {
+     "w": "麻痺",
+     "r": "まひ",
+     "ro": "mahi"
+    },
+    {
+     "w": "片麻痺",
+     "r": "かたまひ",
+     "ro": "katamahi"
+    },
+    {
+     "w": "呂律が回らない",
+     "r": "ろれつがまわらない",
+     "ro": "roretsugamawaranai"
+    },
+    {
+     "w": "流涎",
+     "r": "りゅうぜん",
+     "ro": "ryuuzen"
+    },
+    {
+     "w": "吐血",
+     "r": "とけつ",
+     "ro": "toketsu"
+    },
+    {
+     "w": "喀血",
+     "r": "かっけつ",
+     "ro": "kakketsu"
+    }
+   ]
+  },
+  {
+   "no": "4.10-4",
+   "p": 39,
+   "jp": "119番と病院の略語",
+   "vi": "Từ khi gọi 119 và tiếng lóng bệnh viện",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Khi gọi 119 và bàn giao",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Lưu ý"
+     ],
+     "rows": [
+      [
+       "救急要請",
+       "きゅうきゅうようせい",
+       "Yêu cầu cấp cứu",
+       "Gọi 119"
+      ],
+      [
+       "搬送",
+       "はんそう",
+       "Đưa đi viện",
+       "Bằng xe cấp cứu"
+      ],
+      [
+       "既往歴",
+       "きおうれき",
+       "Tiền sử bệnh",
+       "Bắt buộc báo: tim mạch, tiểu đường..."
+      ],
+      [
+       "服薬情報",
+       "ふくやくじょうほう",
+       "Thông tin thuốc",
+       "Nhất là 抗凝固薬 (thuốc chống đông)"
+      ],
+      [
+       "バイタル",
+       "バイタル",
+       "Sinh hiệu",
+       "KT nhiệt độ, BP huyết áp, P mạch, SpO2 oxy"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Từ viết tắt hay nghe ở bệnh viện",
+     "head": [
+      "Từ",
+      "Gốc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "CPA",
+       "Cardiopulmonary Arrest",
+       "Ngưng tim ngưng thở"
+      ],
+      [
+       "DOA",
+       "Dead on Arrival",
+       "Tử vong trước khi đến viện"
+      ],
+      [
+       "ドクターコール (Dr. Call)",
+       "Doctor Call",
+       "Gọi bác sĩ khẩn cấp"
+      ],
+      [
+       "エント (Ent)",
+       "Entlassung (tiếng Đức)",
+       "Xuất viện, đôi khi chỉ chuyển viện"
+      ],
+      [
+       "ステる",
+       "sterben (tiếng Đức)",
+       "Chết. Tiếng lóng, tránh dùng trước gia đình"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: sách ghi gốc của ステる là “Stellung”. Gốc đúng là sterben (chết). Trong ghi chép không dùng tiếng lóng này; viết 死亡 hoặc nói 亡くなられた (なくなられた)."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "救急要請",
+     "r": "きゅうきゅうようせい",
+     "ro": "kyuukyuuyoosei"
+    },
+    {
+     "w": "搬送",
+     "r": "はんそう",
+     "ro": "hansoo"
+    },
+    {
+     "w": "既往歴",
+     "r": "きおうれき",
+     "ro": "kiooreki"
+    },
+    {
+     "w": "服薬情報",
+     "r": "ふくやくじょうほう",
+     "ro": "fukuyakujoohoo"
+    },
+    {
+     "w": "抗凝固薬",
+     "r": "こうぎょうこやく",
+     "ro": "koogyookoyaku"
+    },
+    {
+     "w": "バイタル",
+     "r": "バイタル",
+     "ro": "baitaru"
+    },
+    {
+     "w": "ドクターコール",
+     "r": "ドクターコール",
+     "ro": "dokutaakooru"
+    },
+    {
+     "w": "エント",
+     "r": "エント",
+     "ro": "ento"
+    },
+    {
+     "w": "ステる",
+     "r": "ステる",
+     "ro": "suteru"
+    }
+   ]
+  },
+  {
+   "no": "付録1-3",
+   "p": 70,
+   "jp": "救急隊への申し送りシート",
+   "vi": "Phụ lục 1, mẫu 3: phiếu bàn giao cho đội cấp cứu",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Phiếu nên in sẵn và kẹp trong hồ sơ. Phần A điền trước; phần B, C viết tay khi xe tới."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "A. 基本情報 (thông tin cơ bản)",
+     "head": [
+      "Ô",
+      "Cách đọc",
+      "Nghĩa",
+      "Ca mẫu"
+     ],
+     "rows": [
+      [
+       "氏名",
+       "しめい",
+       "Họ tên",
+       "Cụ bà 84 tuổi"
+      ],
+      [
+       "生年月日",
+       "せいねんがっぴ",
+       "Ngày sinh",
+       "Ghi cả tuổi"
+      ],
+      [
+       "血液型",
+       "けつえきがた",
+       "Nhóm máu",
+       "A型 (Rh+)"
+      ],
+      [
+       "既往歴",
+       "きおうれき",
+       "Tiền sử bệnh",
+       "高血圧 (cao huyết áp), 糖尿病 (tiểu đường), 脳梗塞 (nhồi máu não cũ)"
+      ],
+      [
+       "感染症",
+       "かんせんしょう",
+       "Bệnh truyền nhiễm",
+       "なし (không)"
+      ],
+      [
+       "重要事項",
+       "じゅうようじこう",
+       "Mục quan trọng",
+       "Đang uống 血液サラサラの薬 (thuốc chống đông máu)"
+      ],
+      [
+       "延命治療",
+       "えんめいちりょう",
+       "Điều trị kéo dài sự sống",
+       "希望しない (không muốn, DNAR) hoặc 希望する (muốn)"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "B. Lý do gọi và C. Đã làm gì",
+     "head": [
+      "Ô",
+      "Cách đọc",
+      "Nghĩa",
+      "Ca mẫu"
+     ],
+     "rows": [
+      [
+       "主訴",
+       "しゅそ",
+       "Triệu chứng chính",
+       "Chọn 意識レベル低下 (giảm ý thức) và 呼吸停止 (ngưng thở); ô còn lại là hóc dị vật, co giật"
+      ],
+      [
+       "発見時刻",
+       "はっけんじこく",
+       "Giờ phát hiện",
+       "12:15"
+      ],
+      [
+       "状況",
+       "じょうきょう",
+       "Tình trạng",
+       "Đang ăn trưa thì mất ý thức, JCS-300, không thở, mặt tím"
+      ],
+      [
+       "実施した処置",
+       "じっししたしょち",
+       "Xử lý đã làm",
+       "気道確保, 心肺蘇生 (CPR), AED sốc 1回 (1 lần)"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: mẫu của sách chọn “không muốn” ở 延命治療 mà vẫn làm CPR và AED. DNAR nghĩa là không hồi sức KHI TIM NGỪNG, phải có xác nhận của bác sĩ; nó khác với việc từ chối các điều trị khác. Nhân viên chăm sóc không tự quyết ngừng cứu. Hãy hỏi trước quy trình của cơ sở với cụ có DNAR, và luôn nói rõ điều này với đội cấp cứu."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "救急隊への申し送りシート",
+     "r": "きゅうきゅうたいへのもうしおくりシート",
+     "ro": "kyuukyuutaihenomooshiokurishiito"
+    },
+    {
+     "w": "基本情報",
+     "r": "きほんじょうほう",
+     "ro": "kihonjoohoo"
+    },
+    {
+     "w": "氏名",
+     "r": "しめい",
+     "ro": "shimei"
+    },
+    {
+     "w": "生年月日",
+     "r": "せいねんがっぴ",
+     "ro": "seinengappi"
+    },
+    {
+     "w": "血液型",
+     "r": "けつえきがた",
+     "ro": "ketsuekigata"
+    },
+    {
+     "w": "既往歴",
+     "r": "きおうれき",
+     "ro": "kiooreki"
+    },
+    {
+     "w": "感染症",
+     "r": "かんせんしょう",
+     "ro": "kansenshoo"
+    },
+    {
+     "w": "高血圧",
+     "r": "こうけつあつ",
+     "ro": "kooketsuatsu"
+    },
+    {
+     "w": "糖尿病",
+     "r": "とうにょうびょう",
+     "ro": "toonyoobyoo"
+    },
+    {
+     "w": "脳梗塞",
+     "r": "のうこうそく",
+     "ro": "nookoosoku"
+    },
+    {
+     "w": "重要事項",
+     "r": "じゅうようじこう",
+     "ro": "juuyoojikoo"
+    },
+    {
+     "w": "血液サラサラの薬",
+     "r": "けつえきサラサラのくすり",
+     "ro": "ketsuekisarasaranokusuri"
+    },
+    {
+     "w": "延命治療",
+     "r": "えんめいちりょう",
+     "ro": "enmeichiryoo"
+    },
+    {
+     "w": "主訴",
+     "r": "しゅそ",
+     "ro": "shuso"
+    },
+    {
+     "w": "発見時刻",
+     "r": "はっけんじこく",
+     "ro": "hakkenjikoku"
+    },
+    {
+     "w": "意識レベル低下",
+     "r": "いしきレベルていか",
+     "ro": "ishikireberuteika"
+    },
+    {
+     "w": "呼吸停止",
+     "r": "こきゅうていし",
+     "ro": "kokyuuteishi"
+    },
+    {
+     "w": "実施した処置",
+     "r": "じっししたしょち",
+     "ro": "jisshishitashochi"
+    },
+    {
+     "w": "気道確保",
+     "r": "きどうかくほ",
+     "ro": "kidookakuho"
+    },
+    {
+     "w": "心肺蘇生",
+     "r": "しんぱいそせい",
+     "ro": "shinpaisosei"
+    }
+   ]
+  },
+  {
+   "no": "付録3-1",
+   "p": 71,
+   "jp": "カード1 119番通報",
+   "vi": "Phụ lục 3, thẻ 1: kịch bản gọi 119",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Thẻ in cứng bỏ túi. Mặt trước là kịch bản nói, giống mục 4.5: hỏi cháy hay cấp cứu, ở đâu, bị làm sao. Thẻ thêm ba câu trả lời ngắn."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Mặt trước: ba câu trả lời",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "80歳、女性です",
+       "はちじゅっさい、じょせいです",
+       "Nữ, 80 tuổi (thay tuổi, giới tính thật)"
+      ],
+      [
+       "反応がありません",
+       "はんのうがありません",
+       "Không phản ứng"
+      ],
+      [
+       "今、CPRをしています",
+       "いま、シーピーアールをしています",
+       "Đang ép tim, hồi sức"
+      ]
+     ],
+     "jp": [
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Mặt sau: tự điền thông tin cơ sở",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "施設名",
+       "しせつめい",
+       "Tên cơ sở"
+      ],
+      [
+       "住所",
+       "じゅうしょ",
+       "Địa chỉ"
+      ],
+      [
+       "電話番号",
+       "でんわばんごう",
+       "Số điện thoại"
+      ],
+      [
+       "責任者",
+       "せきにんしゃ",
+       "Người phụ trách (leader)"
+      ],
+      [
+       "正面玄関の開け方",
+       "しょうめんげんかんのあけかた",
+       "Cách mở khóa cửa chính, nếu có"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "女性",
+     "r": "じょせい",
+     "ro": "josei"
+    },
+    {
+     "w": "反応がありません",
+     "r": "はんのうがありません",
+     "ro": "hannoogaarimasen"
+    },
+    {
+     "w": "今、CPRをしています",
+     "r": "いま、シーピーアールをしています",
+     "ro": "ima,shiipiiaaruwoshiteimasu"
+    },
+    {
+     "w": "施設名",
+     "r": "しせつめい",
+     "ro": "shisetsumei"
+    },
+    {
+     "w": "住所",
+     "r": "じゅうしょ",
+     "ro": "juusho"
+    },
+    {
+     "w": "電話番号",
+     "r": "でんわばんごう",
+     "ro": "denwabangoo"
+    },
+    {
+     "w": "責任者",
+     "r": "せきにんしゃ",
+     "ro": "sekininsha"
+    },
+    {
+     "w": "正面玄関の開け方",
+     "r": "しょうめんげんかんのあけかた",
+     "ro": "shoomengenkannoakekata"
+    }
+   ]
+  },
+  {
+   "no": "付録3-2",
+   "p": 72,
+   "jp": "カード2 JCSと危険サイン",
+   "vi": "Phụ lục 3, thẻ 2: JCS và dấu hiệu nguy hiểm",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: thẻ JCS trong sách có vài dòng SAI so với thang chuẩn. Hãy dùng cột “Thang chuẩn” để học và báo cáo."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "JCS từng mức",
+     "head": [
+      "Mức",
+      "Thang chuẩn",
+      "Sách ghi (trang 72)"
+     ],
+     "rows": [
+      [
+       "0",
+       "意識清明: tỉnh hoàn toàn (JCS-0)",
+       "Không có dòng này"
+      ],
+      [
+       "1",
+       "Gần như tỉnh, nhưng hơi không rõ ràng",
+       "“Tỉnh hoàn toàn”: SAI, đó là mức 0"
+      ],
+      [
+       "2",
+       "見当識障害: không biết ngày giờ, nơi chốn, người",
+       "Giống"
+      ],
+      [
+       "3",
+       "KHÔNG nói được tên và ngày sinh của mình",
+       "“Chỉ biết tên, ngày sinh”: SAI, ngược nghĩa"
+      ],
+      [
+       "10",
+       "Gọi bình thường là mở mắt",
+       "“Gọi to thì mở mắt”"
+      ],
+      [
+       "20",
+       "Gọi to hoặc lay người thì mở mắt",
+       "Lay mạnh, hét lớn"
+      ],
+      [
+       "30",
+       "Kích thích đau và gọi liên tục mới mở mắt",
+       "Kích thích đau (sách ví dụ dụi xương ức)"
+      ],
+      [
+       "100",
+       "Không mở mắt; có động tác gạt chỗ đau",
+       "Giống"
+      ],
+      [
+       "200",
+       "Không mở mắt; cử động nhẹ tay chân hoặc nhăn mặt khi đau",
+       "Cử động nhẹ"
+      ],
+      [
+       "300",
+       "Không phản ứng gì với đau",
+       "Giống, nguy kịch"
+      ]
+     ],
+     "jp": [
+      0
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Mẹo nhớ: một chữ số là mắt đang mở; hai chữ số là phải kích thích mới mở; ba chữ số là không mở."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Mặt sau: dấu hiệu cần gọi 119",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Nhìn thấy"
+     ],
+     "rows": [
+      [
+       "チアノーゼ",
+       "チアノーゼ",
+       "Tím tái",
+       "Môi, móng tay tím: thiếu oxy"
+      ],
+      [
+       "死戦期呼吸",
+       "しせんきこきゅう",
+       "Thở ngáp cá",
+       "Cằm hất, ngáp đứt quãng: tim sắp hoặc đã ngừng"
+      ],
+      [
+       "冷汗",
+       "れいかん",
+       "Mồ hôi lạnh",
+       "Vã mồ hôi dính: sốc, nhồi máu cơ tim"
+      ],
+      [
+       "下顎呼吸",
+       "かがくこきゅう",
+       "Thở hàm dưới",
+       "Thở khò khè, hàm đưa lên xuống theo nhịp thở"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Với cụ đang được chăm sóc cuối đời (看取り), 下顎呼吸 là dấu hiệu sắp mất đã được dự kiến. Khi đó làm theo kế hoạch đã thống nhất với bác sĩ và gia đình."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "意識清明",
+     "r": "いしきせいめい",
+     "ro": "ishikiseimei"
+    },
+    {
+     "w": "見当識障害",
+     "r": "けんとうしきしょうがい",
+     "ro": "kentooshikishoogai"
+    },
+    {
+     "w": "チアノーゼ",
+     "r": "チアノーゼ",
+     "ro": "chianooze"
+    },
+    {
+     "w": "死戦期呼吸",
+     "r": "しせんきこきゅう",
+     "ro": "shisenkikokyuu"
+    },
+    {
+     "w": "冷汗",
+     "r": "れいかん",
+     "ro": "reikan"
+    },
+    {
+     "w": "下顎呼吸",
+     "r": "かがくこきゅう",
+     "ro": "kagakukokyuu"
+    }
+   ]
+  },
+  {
+   "no": "付録3-3",
+   "p": 73,
+   "jp": "カード3 緊急時の医療用語",
+   "vi": "Phụ lục 3, thẻ 3: từ y tế khẩn cấp",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Mặt trước: triệu chứng",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "意識消失",
+       "いしきしょうしつ",
+       "Mất ý thức, ngất"
+      ],
+      [
+       "呼吸困難",
+       "こきゅうこんなん",
+       "Khó thở"
+      ],
+      [
+       "胸の痛み・胸痛",
+       "むねのいたみ・きょうつう",
+       "Đau ngực"
+      ],
+      [
+       "痙攣",
+       "けいれん",
+       "Co giật"
+      ],
+      [
+       "呂律が回らない",
+       "ろれつがまわらない",
+       "Nói ngọng (đột quỵ)"
+      ],
+      [
+       "左・右の麻痺",
+       "ひだり・みぎのまひ",
+       "Liệt bên trái, phải"
+      ],
+      [
+       "嘔吐",
+       "おうと",
+       "Nôn"
+      ],
+      [
+       "ご飯を詰まらせた",
+       "ごはんをつまらせた",
+       "Nghẹn cơm"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Mặt sau: chấn thương và trạng thái",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "転倒",
+       "てんとう",
+       "Té ngã"
+      ],
+      [
+       "転落",
+       "てんらく",
+       "Ngã rơi từ giường"
+      ],
+      [
+       "骨折",
+       "こっせつ",
+       "Gãy xương"
+      ],
+      [
+       "出血",
+       "しゅっけつ",
+       "Chảy máu"
+      ],
+      [
+       "打撲",
+       "だぼく",
+       "Va đập, bầm dập"
+      ],
+      [
+       "気分不良",
+       "きぶんふりょう",
+       "Thấy trong người không khỏe"
+      ],
+      [
+       "誤薬",
+       "ごやく",
+       "Uống nhầm thuốc"
+      ],
+      [
+       "表皮剥離",
+       "ひょうひはくり",
+       "Rách da"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: sách in “Kibun fukyou”. Từ thường dùng là 気分不良 (きぶんふりょう) hoặc 気分不快 (きぶんふかい)."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "意識消失",
+     "r": "いしきしょうしつ",
+     "ro": "ishikishooshitsu"
+    },
+    {
+     "w": "呼吸困難",
+     "r": "こきゅうこんなん",
+     "ro": "kokyuukonnan"
+    },
+    {
+     "w": "胸痛",
+     "r": "きょうつう",
+     "ro": "kyootsuu"
+    },
+    {
+     "w": "痙攣",
+     "r": "けいれん",
+     "ro": "keiren"
+    },
+    {
+     "w": "呂律が回らない",
+     "r": "ろれつがまわらない",
+     "ro": "roretsugamawaranai"
+    },
+    {
+     "w": "麻痺",
+     "r": "まひ",
+     "ro": "mahi"
+    },
+    {
+     "w": "嘔吐",
+     "r": "おうと",
+     "ro": "ooto"
+    },
+    {
+     "w": "転倒",
+     "r": "てんとう",
+     "ro": "tentoo"
+    },
+    {
+     "w": "転落",
+     "r": "てんらく",
+     "ro": "tenraku"
+    },
+    {
+     "w": "骨折",
+     "r": "こっせつ",
+     "ro": "kossetsu"
+    },
+    {
+     "w": "出血",
+     "r": "しゅっけつ",
+     "ro": "shukketsu"
+    },
+    {
+     "w": "打撲",
+     "r": "だぼく",
+     "ro": "daboku"
+    },
+    {
+     "w": "気分不良",
+     "r": "きぶんふりょう",
+     "ro": "kibunfuryoo"
+    },
+    {
+     "w": "誤薬",
+     "r": "ごやく",
+     "ro": "goyaku"
+    },
+    {
+     "w": "表皮剥離",
+     "r": "ひょうひはくり",
+     "ro": "hyoohihakuri"
+    },
+    {
+     "w": "ご飯を詰まらせた",
+     "r": "ごはんをつまらせた",
+     "ro": "gohanwotsumaraseta"
+    }
+   ]
+  },
+  {
+   "no": "付録3-4",
+   "p": 74,
+   "jp": "カードの使い方",
+   "vi": "Cách làm và dùng thẻ",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Mẹo dùng thẻ",
+     "head": [
+      "Việc",
+      "Làm thế nào"
+     ],
+     "rows": [
+      [
+       "Chất liệu",
+       "In giấy bìa cứng, hoặc in giấy thường rồi ラミネート (ép plastic). Cửa hàng 100 yên có miếng ép tay, không cần máy"
+      ],
+      [
+       "Vị trí",
+       "左胸のポケット (túi ngực trái) hoặc túi hông. Đừng để trong ロッカー (tủ đồ), lúc cần không kịp lấy"
+      ],
+      [
+       "Điền trước",
+       "Ghi sẵn địa chỉ bằng ひらがな để lúc hoảng vẫn đọc trôi"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "check",
+     "h": "Tự kiểm tra bài 4",
+     "items": [
+      {
+       "q": "Cụ không phản ứng, miệng thỉnh thoảng ngáp một cái. Có đang thở không? Làm gì?",
+       "a": "Không. Đó là 死戦期呼吸. Gọi người, gọi 119, lấy AED và ép tim ngay."
+      },
+      {
+       "q": "Ép tim ở đâu, nhanh và sâu bao nhiêu?",
+       "a": "Nửa dưới xương ức (giữa ngực), 100～120 lần/phút, sâu khoảng 5cm."
+      },
+      {
+       "q": "Cụ nghẹn, không ra tiếng nhưng còn tỉnh. Theo hướng dẫn hiện hành làm gì trước?",
+       "a": "Hô người, nhờ gọi 119, vỗ lưng mạnh khoảng 5 lần; không ra thì ấn bụng khoảng 5 lần; lặp lại."
+      },
+      {
+       "q": "Cụ co giật. Có nhét khăn vào miệng không?",
+       "a": "Không nhét gì. Bảo vệ đầu, nới áo, bấm giờ, hết giật thì cho nằm nghiêng. Quá 5 phút là nguy kịch."
+      },
+      {
+       "q": "Gọi bình thường thì cụ mở mắt nhưng rồi lại nhắm. JCS bao nhiêu?",
+       "a": "JCS-10."
+      },
+      {
+       "q": "Nghi đột quỵ, ngoài giờ phát hiện còn phải nói mốc giờ nào?",
+       "a": "最終健常確認: lần cuối cùng thấy cụ bình thường."
+      }
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "ラミネート",
+     "r": "ラミネート",
+     "ro": "ramineeto"
+    },
+    {
+     "w": "ひらがな",
+     "r": "ひらがな",
+     "ro": "hiragana"
+    },
+    {
+     "w": "左胸のポケット",
+     "r": "ひだりむねのポケット",
+     "ro": "hidarimunenopoketto"
+    },
+    {
+     "w": "ロッカー",
+     "r": "ロッカー",
+     "ro": "rokkaa"
+    }
+   ]
+  }
+ ]
 }

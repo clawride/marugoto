@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useGame } from "@/components/Game";
+import Y from "@/components/library/Yomi";
 import { EXAM_INDEX } from "@/lib/exams";
 import { trackOf } from "@/lib/chuyenmon";
 import { bookById } from "@/lib/library";
@@ -21,7 +22,7 @@ export function ExamRow({ x, S, parts }) {
   return (
     <Link href={`/de-thi/bai/${x.id}`} className={`panel lbles lbtest ${me?.passed ? "done" : ""}`} onClick={() => sfx.page()}>
       <span className="lblesn" aria-hidden="true">📝</span>
-      <div><b>{x.title}</b><small>{parts?.length ? <>Phần: {parts.map((p) => p.vi).join(", ")}</> : `${x.n} câu, ${x.minutes} phút`}</small></div>
+      <div><b><Y t={x.title} tap={false} /></b><small>{parts?.length ? <>Phần: {parts.map((p) => p.vi).join(", ")}</> : `${x.n} câu, ${x.minutes} phút`}</small></div>
       <em>{me?.tries ? `${me.passed ? "✓ Đỗ" : "Chưa đỗ"} · ${me.best}%` : `Đỗ từ ${x.pass}%`}</em>
     </Link>
   );
@@ -39,7 +40,7 @@ export default function ExamFor({ cat, book, id, head = "📝 Học phần này 
       <h2>{head}</h2>
       {book && !hits.length && <p>Bài này bổ trợ vốn từ và cách nói cho các đề sau.</p>}
       <div className="lblessons">{rows.map(({ x, parts }) => <ExamRow key={x.id} x={x} S={S} parts={parts} />)}</div>
-      {T?.jlpt && <p className="lbqextra">{T.jlpt.why} {T.jlpt.lv.map((l) => <Link key={l} className="chip dk" href={`/de-thi/jlpt?cap=${l}`}>Đề JLPT {l}</Link>)}</p>}
+      {T?.jlpt && <p className="lbqextra"><Y t={T.jlpt.why} tap={false} /> {T.jlpt.lv.map((l) => <Link key={l} className="chip dk" href={`/de-thi/jlpt?cap=${l}`}>Đề JLPT {l}</Link>)}</p>}
     </section>
   );
 }

@@ -2,6 +2,7 @@
 // Một câu tiếng Nhật trong Thư viện sách: chữ Nhật (có furigana) · phiên âm Latinh · dịch tiếng Việt · tách từ · ngữ pháp
 // s = { jp, ro, vi, words: [{ w, r, ro, pos, base, vi }], grammar: [{ p, vi }], pt }
 import { useEffect, useState } from "react";
+import Y from "@/components/library/Yomi";
 import { speakLines, stopSpeak } from "@/lib/tts";
 
 const KANJI = /[㐀-鿿々〆ヶ]/;
@@ -10,7 +11,7 @@ export const say = (t) => speakLines([{ t }], { rate: 0.85 });
 
 // ——— cài đặt hiển thị (lưu trên máy) ———
 const VKEY = "lib_view";
-const VDEF = { furi: true, ro: true, vi: true, words: false };
+const VDEF = { furi: true, ro: true, vi: true, words: false, over: "kana" }; // over: cách đọc trên chữ Nhật lẫn trong câu tiếng Việt (kana · ro · off)
 const subs = new Set();
 let V = null;
 function readV() {
@@ -31,12 +32,14 @@ export function ViewBar() {
     <div className="lbview" role="group" aria-label="Hiển thị">
       <span>Hiển thị:</span>
       {T.map(([k, l]) => <button key={k} className={`chip sm ${v[k] ? "on" : ""}`} aria-pressed={v[k]} onClick={() => set(k, !v[k])}>{v[k] ? "✓ " : ""}{l}</button>)}
+      <span className="lbover">Trên chữ Nhật trong bài:</span>
+      {[["kana", "Kana"], ["ro", "Latinh"], ["off", "Tắt"]].map(([k, l]) => <button key={k} className={`chip sm ${v.over === k ? "on" : ""}`} aria-pressed={v.over === k} onClick={() => set("over", k)}>{v.over === k ? "✓ " : ""}{l}</button>)}
     </div>
   );
 }
 
 // furigana cho một từ: chỉ đặt trên phần chữ Hán, bỏ phần kana giống nhau ở đầu/cuối (申します/もうします → 申[もう]します)
-function Ruby({ w, r }) {
+export function Ruby({ w, r }) {
   if (!r || !KANJI.test(w)) return w;
   const R = toHira(r);
   let a = 0, b = 0;
@@ -95,8 +98,8 @@ export default function Sentence({ s, no, speaker, defaultOpen = null, onSay }) 
       {show && (
         <div className="lbana">
           <WordTable words={s.words} />
-          {s.pt && <p className="lbpt">📐 {s.pt}</p>}
-          {(s.grammar || []).map((g, i) => <p key={i} className="lbpt"><b className="jpt">📐 {g.p}</b> — {g.vi}</p>)}
+          {s.pt && <p className="lbpt">📐 <Y t={s.pt} /></p>}
+          {(s.grammar || []).map((g, i) => <p key={i} className="lbpt"><b className="jpt">📐 {g.p}</b> — <Y t={g.vi} /></p>)}
         </div>
       )}
     </div>

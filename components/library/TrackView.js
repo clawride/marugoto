@@ -2,6 +2,7 @@
 // Lộ trình của một chương trình chuyên môn: các chặng, bài học, bài kiểm tra
 import Link from "next/link";
 import { useGame } from "@/components/Game";
+import Y from "@/components/library/Yomi";
 import { trackById, lessonsOf, lessonMeta, isDone, practiceOf, testOf, passed, nextStep, PASS } from "@/lib/chuyenmon";
 import { bookById, catById } from "@/lib/library";
 import ExamFor from "@/components/library/ExamFor";
@@ -26,9 +27,9 @@ export default function TrackView({ id }) {
     <div style={{ "--el": `rgb(${T.color})` }}>
       <Link href="/thu-vien/chuong-trinh" className="back" onClick={() => sfx.page()}>‹ Chương trình theo chuyên môn</Link>
       <div className="pagehead" style={{ marginTop: 10 }}>
-        <p className="jpt" style={{ margin: "0 0 6px" }}>{T.jp}</p>
+        <p className="jpt" style={{ margin: "0 0 6px" }}><Y t={T.jp} tap={false} /></p>
         <h1>{T.ico} {T.name}</h1>
-        <p>{T.desc}</p>
+        <p><Y t={T.desc} tap={false} /></p>
         <div className="orn"><span /></div>
       </div>
       <section className="panel lbsec">
@@ -39,19 +40,19 @@ export default function TrackView({ id }) {
       </section>
       {T.stages.map((s, i) => (
         <section key={i} className="homesec" id={`chang-${i + 1}`}>
-          <h2 className="a22th"><span>Chặng {i + 1}: {s.vi}</span> <small className="jpt">{s.jp}</small></h2>
-          <p className="lbqgoal">Sau chặng này: {s.goal}</p>
+          <h2 className="a22th"><span>Chặng {i + 1}: <Y t={s.vi} tap={false} /></span> <small className="jpt"><Y t={s.jp} tap={false} /></small></h2>
+          <p className="lbqgoal">Sau chặng này: <Y t={s.goal} tap={false} /></p>
           <div className="lblessons">
             {(s.extras || []).map(([b, e]) => [b, bookById(b).extras.find((q) => q.id === e)]).filter(([, m]) => m.kt).map(([b, m]) => (
               <Link key={b + m.id} href={`/thu-vien/${b}/${m.id}`} className="panel lbles lbkt" onClick={() => sfx.page()}>
-                <span className="lblesn" aria-hidden="true">{m.ico}</span><div><b>{m.vi}</b><small className="jpt">{m.jp}</small></div><em>Đọc và nghe</em>
+                <span className="lblesn" aria-hidden="true">{m.ico}</span><div><b><Y t={m.vi} tap={false} /></b><small className="jpt"><Y t={m.jp} tap={false} /></small></div><em>Đọc và nghe</em>
               </Link>
             ))}
             {s.items.map((x) => {
               const m = lessonMeta(x), pr = practiceOf(S, x), d = isDone(S, x);
               return (
                 <Link key={`${x.book}:${x.n}`} href={`/thu-vien/${x.book}/${x.n}`} className={`panel lbles ${d ? "done" : ""}`} onClick={() => sfx.page()}>
-                  <div><b className="jpt">{m.jp}</b><small>{m.vi}</small><small className="jpt lbqbook">{bookById(x.book).title} · bài {x.n}</small></div>
+                  <div><b className="jpt"><Y t={m.jp} tap={false} /></b><small><Y t={m.vi} tap={false} /></small><small className="jpt lbqbook"><Y t={bookById(x.book).title} tap={false} /> · bài {x.n}</small></div>
                   <em>{d ? "✓ Đã học" : "Chưa học"}{pr ? ` · luyện ${pr.pct}%` : ""}</em>
                 </Link>
               );

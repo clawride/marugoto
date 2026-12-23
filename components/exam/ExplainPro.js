@@ -1,6 +1,7 @@
 "use client";
 // Lời giải đề chuyên môn: tình huống → vì sao đúng → vì sao từng đáp án khác sai → câu hỏi (Latinh, dịch, tách từ) → ngữ pháp
 import Sentence from "@/components/library/Sentence";
+import Y from "@/components/library/Yomi";
 import { sfx } from "@/lib/sfx";
 import Link from "next/link";
 import { refsOf } from "@/lib/chuyenmon";
@@ -12,7 +13,7 @@ function Option({ o, i, state, mine }) {
     <li className={`xpopt ${state}`}>
       <div className="xpohead"><span aria-hidden="true">{state === "ok" ? "✅" : "❌"}</span><b>{NUM[i]} {state === "ok" ? "Đúng" : "Sai"}</b>{mine && <em>Bạn đã chọn</em>}</div>
       <Sentence s={o.s} />
-      <p className="xpwhy"><b>{state === "ok" ? "Vì sao đúng: " : "Vì sao không phù hợp: "}</b>{o.why}</p>
+      <p className="xpwhy"><b>{state === "ok" ? "Vì sao đúng: " : "Vì sao không phù hợp: "}</b><Y t={o.why} /></p>
     </li>
   );
 }
@@ -34,7 +35,7 @@ export default function ExplainPro({ Q, ans, refs }) {
   wrong.sort((a, b) => (b.i === ans) - (a.i === ans) || a.i - b.i);
   return (
     <div className="xp">
-      {ex.vi && <div className="xpsit"><h5>🔎 Lý giải tình huống</h5><p>{ex.vi}</p></div>}
+      {ex.vi && <div className="xpsit"><h5>🔎 Lý giải tình huống</h5><p><Y t={ex.vi} /></p></div>}
       {!!ex.ev?.length && <><h5>📍 Chỗ chứa đáp án trong bài đọc</h5>{ex.ev.map((s, i) => <div key={i} className="xpkey"><Sentence s={s} /></div>)}</>}
       <h5>⚖️ So từng đáp án</h5>
       <ul className="xpopts">
@@ -44,7 +45,7 @@ export default function ExplainPro({ Q, ans, refs }) {
       {!!Q.scene?.length && <><h5>📄 Bài đọc của câu này</h5>{Q.scene.map((s, i) => <Sentence key={i} s={s} />)}</>}
       <h5>📖 Câu hỏi: Latinh, dịch, tách từ</h5>
       <Sentence s={ex.stem} />
-      {!!ex.grammar?.length && <><h5>📐 Ngữ pháp</h5>{ex.grammar.map((g, i) => <p key={i} className="lbpt"><b className="jpt">{g.p}</b>: {g.vi}</p>)}</>}
+      {!!ex.grammar?.length && <><h5>📐 Ngữ pháp</h5>{ex.grammar.map((g, i) => <p key={i} className="lbpt"><b className="jpt">{g.p}</b>: <Y t={g.vi} /></p>)}</>}
       <LearnRefs refs={refs} />
     </div>
   );

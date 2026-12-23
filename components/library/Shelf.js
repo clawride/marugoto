@@ -2,6 +2,7 @@
 // 📚 Kệ sách: danh sách sách của một khu (Tiếng Nhật IT · Tiếng Nhật Điều dưỡng…) — dùng ở /thu-vien và /thu-vien/<khu>
 import Link from "next/link";
 import { useGame } from "@/components/Game";
+import Y from "@/components/library/Yomi";
 import { booksIn } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
 
@@ -16,12 +17,12 @@ export function BookCard({ b }) {
         {cv.badge && <em>{cv.badge}</em>}{cv.sub && <small className="jpt">{cv.sub}</small>}
       </div>
       <div className="lbbtxt">
-        <div className="lbblv">{b.level} · {b.lessons.length} bài</div>
-        <h3 className="jpt">{b.title}</h3>
+        <div className="lbblv"><Y t={b.level} tap={false} /> · {b.lessons.length} bài</div>
+        <h3 className="jpt"><Y t={b.title} tap={false} /></h3>
         {b.id === "kaigo-jiko" && <span className="lbromaji" lang="ja-Latn">{b.titleRo}</span>}
-        <p className="lbbvi">{b.vi}</p>
-        <p>{b.desc}</p>
-        <small>{b.authors}</small>
+        <p className="lbbvi"><Y t={b.vi} tap={false} /></p>
+        <p><Y t={b.desc} tap={false} /></p>
+        <small><Y t={b.authors} tap={false} /></small>
         <div className="bar"><i style={{ width: `${Math.round((read / b.lessons.length) * 100)}%` }} /></div>
         <em className="lbbprog">{read ? `Đã học ${read}/${b.lessons.length} bài` : "Chưa bắt đầu"}</em>
       </div>

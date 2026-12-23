@@ -1,5 +1,6 @@
 "use client";
 // 📚 Thư viện sách: các khu sách (Tiếng Nhật IT, Tiếng Nhật Điều dưỡng…) + công cụ Đọc & Phân tích
+import Y from "@/components/library/Yomi";
 import Link from "next/link";
 import Shelf from "@/components/library/Shelf";
 import Tracks from "@/components/library/Tracks";
@@ -13,7 +14,7 @@ export default function LibraryHome() {
     <>
       <Link href="/" className="back" onClick={() => sfx.page()}>‹ Trang chủ</Link>
       <div className="pagehead" style={{ marginTop: 10 }}>
-        <p style={{ letterSpacing: 3, margin: "0 0 6px" }}>図書館 · THƯ VIỆN SÁCH</p>
+        <p style={{ letterSpacing: 3, margin: "0 0 6px" }}><Y t="図書館" tap={false} /> · THƯ VIỆN SÁCH</p>
         <h1>📚 Thư Viện Sách</h1>
         <p>Sổ tay đọc sách tiếng Nhật chuyên ngành: mẫu câu, ví dụ có furigana, phiên âm Latinh, dịch tiếng Việt, tách từ và giải thích ngữ pháp</p>
         <div className="orn"><span /></div>
@@ -23,7 +24,7 @@ export default function LibraryHome() {
         {CATEGORIES.map((c) => (
           <Link key={c.id} href={`/thu-vien/${c.id}`} className="panel lbcat" style={{ "--c": c.color }} onClick={() => sfx.page()}>
             <span aria-hidden="true">{c.ico}</span>
-            <div><b>{c.name}</b> <small className="jpt">{c.jp}</small><p>{c.desc}</p></div>
+            <div><b>{c.name}</b> <small className="jpt"><Y t={c.jp} tap={false} /></small><p><Y t={c.desc} tap={false} /></p></div>
           </Link>
         ))}
       </nav>

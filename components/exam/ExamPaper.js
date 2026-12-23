@@ -8,6 +8,7 @@ import { useGame } from "@/components/Game";
 import Sentence, { ViewBar, say } from "@/components/library/Sentence";
 import { stopSpeak } from "@/lib/tts";
 import { allQuestions, gradeExam, scoringOf, fmtTime, CEFR_VI, kindById, JLPT } from "@/lib/exams";
+import Y, { YomiProvider } from "@/components/library/Yomi";
 import { sfx } from "@/lib/sfx";
 import { examLevelOf } from "@/lib/boards";
 import { examRw } from "@/lib/rewards";
@@ -41,13 +42,13 @@ function Explain({ Q, open, ans, refs }) {
       {show && Q.ex?.opts && <ExplainPro Q={Q} ans={ans} refs={refs} />}
       {show && !Q.ex?.opts && <>
         {ex.s && <div className="exsent"><h5>📖 Câu hoàn chỉnh</h5><Sentence s={ex.s} /></div>}
-        {ex.vi && <p className="exvi">💡 {ex.vi}</p>}
+        {ex.vi && <p className="exvi">💡 <Y t={ex.vi} /></p>}
         {!!ex.choices?.length && (
           <table className="exchtab"><tbody>{ex.choices.map((c, i) => (
             <tr key={i} className={i === Q.answer ? "ok" : ""}>
               <td>{NUM[i]}</td>
               <td><button className="lbcell jpt" onClick={() => say(c.r || c.jp)}>{c.jp}</button>{c.r && c.r !== c.jp && <small className="jpt"> {c.r}</small>}</td>
-              <td><i className="lbro">{c.ro}</i></td><td>{c.vi}</td>
+              <td><i className="lbro">{c.ro}</i></td><td><Y t={c.vi} /></td>
             </tr>
           ))}</tbody></table>
         )}
@@ -108,6 +109,10 @@ export function PassageView({ P, revealed }) {
 }
 
 export default function ExamPaper({ E }) {
+  return <YomiProvider data={E.yomi}><Paper E={E} /></YomiProvider>;
+}
+
+function Paper({ E }) {
   const { S: G, update } = useGame();
   const site = useSite(), isAdmin = useAdmin(G);
   const Qs = useMemo(() => allQuestions(E), [E]);

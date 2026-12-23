@@ -8,6 +8,7 @@ import path from "path";
 const CHECK = process.argv.includes("--check");
 if (!CHECK) process.argv.push("--nokuro");
 const { checkSentence, checkExtra } = await import("./check-library.mjs");
+const { readingsFor } = await import("./kanji-readings.mjs"); // cách đọc cho Kanji lẫn trong lời giải tiếng Việt
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const SRC = path.join(ROOT, "data", "exams");
@@ -108,7 +109,7 @@ for (const f of entries) {
   index.push({ id: X.id, kind: X.kind, level: X.level || "", era: X.era || (X.kind === "jlpt" ? "2020" : ""), mini: !!X.mini, title: X.title, jp: X.jp || "", source: X.source || "", note: X.note || "", order: X.order ?? 0, n,
     ...(X.kind === "nghe" ? { cat: X.cat, pass: X.scoring.pass, learn: X.sections.flatMap((S) => S.parts.map((P) => ({ jp: P.title, vi: P.titleVi, n: P.questions.length, refs: P.learn || [] }))) } : {}),
     minutes: X.sections.reduce((a, S) => a + (S.minutes || 0), 0), sections: X.sections.map((S) => ({ jp: S.jp, minutes: S.minutes || 0, n: S.parts.reduce((b, P) => b + P.questions.length, 0) })) });
-  if (!CHECK) fs.writeFileSync(path.join(OUT, `${X.id}.json`), JSON.stringify(X));
+  if (!CHECK) fs.writeFileSync(path.join(OUT, `${X.id}.json`), JSON.stringify(X.kind === "nghe" ? { ...X, yomi: readingsFor(X) } : X));
 }
 index.sort((a, b) => a.kind.localeCompare(b.kind) || a.level.localeCompare(b.level) || a.order - b.order || a.id.localeCompare(b.id));
 if (!CHECK) fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
@@ -125,7 +126,7 @@ for (const f of fs.readdirSync(RSRC).filter((f) => f.endsWith(".json")).sort()) 
   if (CHECK) W.forEach((x) => console.log("  ! " + x));
   if (E.length) { bad += E.length; continue; }
   review.push({ id: L.id, jp: L.jp, vi: L.vi, intro: L.intro || "", ico: L.ico || "📘", level: L.level || "", ...(L.cat ? { cat: L.cat } : {}), tag: L.tag || "", order: L.order ?? 99, source: L.source || "" });
-  if (!CHECK) fs.writeFileSync(path.join(ROUT, `${L.id}.json`), JSON.stringify(L));
+  if (!CHECK) fs.writeFileSync(path.join(ROUT, `${L.id}.json`), JSON.stringify(L.cat ? { ...L, yomi: readingsFor(L) } : L));
 }
 review.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 if (!CHECK) fs.writeFileSync(path.join(OUT, "on-thi.json"), JSON.stringify(review));

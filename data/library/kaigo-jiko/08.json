@@ -1,201 +1,1139 @@
 {
-  "n": 8,
-  "scene": "Trước khi hỗ trợ cụ chuyển chỗ, bạn thấy lưng mình đau và cần đồng nghiệp hỗ trợ. Trong giờ nghỉ, hai người trao đổi về công việc và tâm trạng sau ca khó.",
-  "goals": ["Nói về tình trạng của bản thân.","Nhờ giúp một việc cụ thể và đề nghị được trao đổi."],
-  "people": [],
-  "know": [
-    "Chương này nói về tư thế lao động, dụng cụ hỗ trợ và căng thẳng tinh thần. Khi luyện nói, hãy nêu rõ việc nào đang khó, mình muốn nhờ ai và cần hỗ trợ ở bước nào."
-  ],
-  "terms": [
-    {"w":"腰痛","r":"ようつう","ro":"youtsuu","vi":"đau thắt lưng","pos":"danh từ"},
-    {"w":"姿勢","r":"しせい","ro":"shisei","vi":"tư thế","pos":"danh từ"},
-    {"w":"福祉用具","r":"ふくしようぐ","ro":"fukushiyougu","vi":"dụng cụ hỗ trợ chăm sóc","pos":"danh từ"},
-    {"w":"疲労","r":"ひろう","ro":"hirou","vi":"mệt mỏi","pos":"danh từ"},
-    {"w":"休憩","r":"きゅうけい","ro":"kyuukei","vi":"nghỉ giải lao","pos":"danh từ"},
-    {"w":"相談","r":"そうだん","ro":"soudan","vi":"trao đổi để xin ý kiến","pos":"danh từ"}
-  ],
-  "grammar": [
-    {
-      "no": 1,
-      "p": "〜が痛いです",
-      "ro": "… ga itai desu",
-      "vi": "Tôi đau…",
-      "form": "Bộ phận cơ thể + が + 痛いです",
-      "use": "Chỉ vị trí đang đau.",
-      "ex": [
-        {
-          "jp": "腰が痛いです。",
-          "ro": "koshi ga itai desu.",
-          "vi": "Tôi bị đau lưng dưới.",
-          "words": [
-            {"w":"腰","r":"こし","ro":"koshi","vi":"lưng dưới","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"痛い","r":"いたい","ro":"itai","vi":"đau","pos":"tính từ"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "肩が痛いです。",
-          "ro": "kata ga itai desu.",
-          "vi": "Tôi bị đau vai.",
-          "words": [
-            {"w":"肩","r":"かた","ro":"kata","vi":"vai","pos":"danh từ"},
-            {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-            {"w":"痛い","r":"いたい","ro":"itai","vi":"đau","pos":"tính từ"},
-            {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 2,
-      "p": "〜を手伝ってください",
-      "ro": "… o tetsudatte kudasai",
-      "vi": "Nhờ giúp tôi làm…",
-      "form": "Công việc + を + 手伝ってください",
-      "use": "Nói rõ đồng nghiệp có thể giúp việc gì.",
-      "ex": [
-        {
-          "jp": "移乗を手伝ってください。",
-          "ro": "ijou o tetsudattekudasai.",
-          "vi": "Nhờ anh chị giúp tôi hỗ trợ cụ chuyển chỗ.",
-          "words": [
-            {"w":"移乗","r":"いじょう","ro":"ijou","vi":"chuyển giữa các chỗ ngồi hoặc nằm","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"手伝ってください","r":"てつだってください","ro":"tetsudattekudasai","vi":"xin hãy giúp","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "準備を手伝ってください。",
-          "ro": "junbi o tetsudattekudasai.",
-          "vi": "Nhờ anh chị giúp tôi chuẩn bị.",
-          "words": [
-            {"w":"準備","r":"じゅんび","ro":"junbi","vi":"sự chuẩn bị","pos":"danh từ"},
-            {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-            {"w":"手伝ってください","r":"てつだってください","ro":"tetsudattekudasai","vi":"xin hãy giúp","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    },
-    {
-      "no": 3,
-      "p": "〜てもいいですか",
-      "ro": "… te mo ii desu ka",
-      "vi": "Tôi có thể… được không?",
-      "form": "Động từ thể て + もいいですか",
-      "use": "Xin phép nghỉ hoặc mở một cuộc trao đổi.",
-      "ex": [
-        {
-          "jp": "少し休んでもいいですか。",
-          "ro": "sukoshi yasunde moiidesuka.",
-          "vi": "Tôi nghỉ một chút được không?",
-          "words": [
-            {"w":"少し","r":"すこし","ro":"sukoshi","vi":"một chút","pos":"trạng từ"},
-            {"w":"休んで","r":"やすんで","ro":"yasunde","vi":"nghỉ ngơi (thể て)","pos":"động từ"},
-            {"w":"もいいですか","ro":"moiidesuka","vi":"có được không?","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        },
-        {
-          "jp": "後で相談してもいいですか。",
-          "ro": "atode soudanshite moiidesuka.",
-          "vi": "Lát nữa tôi trao đổi với anh chị được không?",
-          "words": [
-            {"w":"後で","r":"あとで","ro":"atode","vi":"lát nữa","pos":"trạng từ"},
-            {"w":"相談して","r":"そうだんして","ro":"soudanshite","vi":"trao đổi, hỏi ý kiến","pos":"động từ"},
-            {"w":"もいいですか","ro":"moiidesuka","vi":"có được không?","pos":"cụm diễn đạt"},
-            {"w":"。"}
-          ]
-        }
-      ]
-    }
-  ],
-  "dialog": {
-    "title": "Nhờ đồng nghiệp trước khi hỗ trợ chuyển chỗ",
-    "lines": [
-      {
-        "jp": "腰が痛いです。",
-        "ro": "koshi ga itai desu.",
-        "vi": "Tôi bị đau lưng dưới.",
-        "words": [
-          {"w":"腰","r":"こし","ro":"koshi","vi":"lưng dưới","pos":"danh từ"},
-          {"w":"が","ro":"ga","vi":"đánh dấu chủ ngữ","pos":"trợ từ"},
-          {"w":"痛い","r":"いたい","ro":"itai","vi":"đau","pos":"tính từ"},
-          {"w":"です","ro":"desu","vi":"là (dạng lịch sự)","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Nhân viên"
-      },
-      {
-        "jp": "何を手伝いましょうか。",
-        "ro": "nani o tetsudaimashou ka?",
-        "vi": "Tôi giúp việc gì được?",
-        "words": [
-          {"w":"何","r":"なに","ro":"nani","vi":"gì","pos":"từ để hỏi"},
-          {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-          {"w":"手伝いましょう","r":"てつだいましょう","ro":"tetsudaimashou","vi":"để tôi giúp","pos":"động từ"},
-          {"w":"か","ro":"ka","vi":"đánh dấu câu hỏi","pos":"trợ từ"},
-          {"w":"。"}
-        ],
-        "sp": "Đồng nghiệp"
-      },
-      {
-        "jp": "移乗を手伝ってください。",
-        "ro": "ijou o tetsudattekudasai.",
-        "vi": "Nhờ anh chị giúp tôi hỗ trợ cụ chuyển chỗ.",
-        "words": [
-          {"w":"移乗","r":"いじょう","ro":"ijou","vi":"chuyển giữa các chỗ ngồi hoặc nằm","pos":"danh từ"},
-          {"w":"を","ro":"o","vi":"đánh dấu đối tượng của hành động","pos":"trợ từ"},
-          {"w":"手伝ってください","r":"てつだってください","ro":"tetsudattekudasai","vi":"xin hãy giúp","pos":"cụm diễn đạt"},
-          {"w":"。"}
-        ],
-        "sp": "Nhân viên"
-      },
-      {
-        "jp": "一緒に準備しましょう。",
-        "ro": "isshoni junbishimashou.",
-        "vi": "Chúng ta cùng chuẩn bị nhé.",
-        "words": [
-          {"w":"一緒に","r":"いっしょに","ro":"isshoni","vi":"cùng nhau","pos":"trạng từ"},
-          {"w":"準備しましょう","r":"じゅんびしましょう","ro":"junbishimashou","vi":"hãy cùng chuẩn bị","pos":"động từ"},
-          {"w":"。"}
-        ],
-        "sp": "Đồng nghiệp"
-      }
-    ]
+ "n": 8,
+ "scene": "Trước khi hỗ trợ cụ chuyển chỗ, bạn thấy lưng mình đau và cần đồng nghiệp hỗ trợ. Trong giờ nghỉ, hai người trao đổi về công việc và tâm trạng sau ca khó.",
+ "goals": [
+  "Nói về tình trạng của bản thân.",
+  "Nhờ giúp một việc cụ thể và đề nghị được trao đổi."
+ ],
+ "people": [],
+ "know": [
+  "Chương này nói về tư thế lao động, dụng cụ hỗ trợ và căng thẳng tinh thần. Khi luyện nói, hãy nêu rõ việc nào đang khó, mình muốn nhờ ai và cần hỗ trợ ở bước nào."
+ ],
+ "terms": [
+  {
+   "w": "腰痛",
+   "r": "ようつう",
+   "ro": "youtsuu",
+   "vi": "đau thắt lưng",
+   "pos": "danh từ"
   },
-  "phrases": [],
-  "vocab": [
-    {"w":"腰痛","r":"ようつう","ro":"youtsuu","vi":"đau thắt lưng","pos":"danh từ"},
-    {"w":"姿勢","r":"しせい","ro":"shisei","vi":"tư thế","pos":"danh từ"},
-    {"w":"福祉用具","r":"ふくしようぐ","ro":"fukushiyougu","vi":"dụng cụ hỗ trợ chăm sóc","pos":"danh từ"},
-    {"w":"疲労","r":"ひろう","ro":"hirou","vi":"mệt mỏi","pos":"danh từ"},
-    {"w":"休憩","r":"きゅうけい","ro":"kyuukei","vi":"nghỉ giải lao","pos":"danh từ"},
-    {"w":"相談","r":"そうだん","ro":"soudan","vi":"trao đổi để xin ý kiến","pos":"danh từ"},
-    {"w":"腰","r":"こし","ro":"koshi","vi":"lưng dưới","pos":"danh từ"},
-    {"w":"痛い","r":"いたい","ro":"itai","vi":"đau","pos":"tính từ"},
-    {"w":"肩","r":"かた","ro":"kata","vi":"vai","pos":"danh từ"},
-    {"w":"移乗","r":"いじょう","ro":"ijou","vi":"chuyển giữa các chỗ ngồi hoặc nằm","pos":"danh từ"},
-    {"w":"準備","r":"じゅんび","ro":"junbi","vi":"sự chuẩn bị","pos":"danh từ"},
-    {"w":"少し","r":"すこし","ro":"sukoshi","vi":"một chút","pos":"trạng từ"},
-    {"w":"休んで","r":"やすんで","ro":"yasunde","vi":"nghỉ ngơi (thể て)","pos":"động từ"},
-    {"w":"後で","r":"あとで","ro":"atode","vi":"lát nữa","pos":"trạng từ"},
-    {"w":"相談して","r":"そうだんして","ro":"soudanshite","vi":"trao đổi, hỏi ý kiến","pos":"động từ"},
-    {"w":"手伝いましょう","r":"てつだいましょう","ro":"tetsudaimashou","vi":"để tôi giúp","pos":"động từ"},
-    {"w":"一緒に","r":"いっしょに","ro":"isshoni","vi":"cùng nhau","pos":"trạng từ"},
-    {"w":"準備しましょう","r":"じゅんびしましょう","ro":"junbishimashou","vi":"hãy cùng chuẩn bị","pos":"động từ"},
-    {"w":"介助","r":"かいじょ","ro":"kaijo","vi":"hỗ trợ chăm sóc"},
-    {"w":"負担","r":"ふたん","ro":"futan","vi":"gánh nặng"},
-    {"w":"睡眠","r":"すいみん","ro":"suimin","vi":"giấc ngủ"},
-    {"w":"気分転換","r":"きぶんてんかん","ro":"kibuntenkan","vi":"thay đổi không khí để thư giãn"},
-    {"w":"同僚","r":"どうりょう","ro":"douryou","vi":"đồng nghiệp"},
-    {"w":"ストレス","ro":"sutoresu","vi":"căng thẳng"},
-    {"w":"リフト","ro":"rifuto","vi":"thiết bị nâng hỗ trợ"}
-  ],
-  "discuss": ["Bạn mệt sau ca đêm. Hãy nói tình trạng của mình và đề nghị đồng nghiệp giúp một việc cụ thể."],
-  "tips": ["Thử nêu đích danh việc cần giúp bằng 移乗を手伝ってください."]
+  {
+   "w": "姿勢",
+   "r": "しせい",
+   "ro": "shisei",
+   "vi": "tư thế",
+   "pos": "danh từ"
+  },
+  {
+   "w": "福祉用具",
+   "r": "ふくしようぐ",
+   "ro": "fukushiyougu",
+   "vi": "dụng cụ hỗ trợ chăm sóc",
+   "pos": "danh từ"
+  },
+  {
+   "w": "疲労",
+   "r": "ひろう",
+   "ro": "hirou",
+   "vi": "mệt mỏi",
+   "pos": "danh từ"
+  },
+  {
+   "w": "休憩",
+   "r": "きゅうけい",
+   "ro": "kyuukei",
+   "vi": "nghỉ giải lao",
+   "pos": "danh từ"
+  },
+  {
+   "w": "相談",
+   "r": "そうだん",
+   "ro": "soudan",
+   "vi": "trao đổi để xin ý kiến",
+   "pos": "danh từ"
+  }
+ ],
+ "grammar": [
+  {
+   "no": 1,
+   "p": "〜が痛いです",
+   "ro": "… ga itai desu",
+   "vi": "Tôi đau…",
+   "form": "Bộ phận cơ thể + が + 痛いです",
+   "use": "Chỉ vị trí đang đau.",
+   "ex": [
+    {
+     "jp": "腰が痛いです。",
+     "ro": "koshi ga itai desu.",
+     "vi": "Tôi bị đau lưng dưới.",
+     "words": [
+      {
+       "w": "腰",
+       "r": "こし",
+       "ro": "koshi",
+       "vi": "lưng dưới",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "痛い",
+       "r": "いたい",
+       "ro": "itai",
+       "vi": "đau",
+       "pos": "tính từ"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "肩が痛いです。",
+     "ro": "kata ga itai desu.",
+     "vi": "Tôi bị đau vai.",
+     "words": [
+      {
+       "w": "肩",
+       "r": "かた",
+       "ro": "kata",
+       "vi": "vai",
+       "pos": "danh từ"
+      },
+      {
+       "w": "が",
+       "ro": "ga",
+       "vi": "đánh dấu chủ ngữ",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "痛い",
+       "r": "いたい",
+       "ro": "itai",
+       "vi": "đau",
+       "pos": "tính từ"
+      },
+      {
+       "w": "です",
+       "ro": "desu",
+       "vi": "là (dạng lịch sự)",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "p": "〜を手伝ってください",
+   "ro": "… o tetsudatte kudasai",
+   "vi": "Nhờ giúp tôi làm…",
+   "form": "Công việc + を + 手伝ってください",
+   "use": "Nói rõ đồng nghiệp có thể giúp việc gì.",
+   "ex": [
+    {
+     "jp": "移乗を手伝ってください。",
+     "ro": "ijou o tetsudattekudasai.",
+     "vi": "Nhờ anh chị giúp tôi hỗ trợ cụ chuyển chỗ.",
+     "words": [
+      {
+       "w": "移乗",
+       "r": "いじょう",
+       "ro": "ijou",
+       "vi": "chuyển giữa các chỗ ngồi hoặc nằm",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "手伝ってください",
+       "r": "てつだってください",
+       "ro": "tetsudattekudasai",
+       "vi": "xin hãy giúp",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "準備を手伝ってください。",
+     "ro": "junbi o tetsudattekudasai.",
+     "vi": "Nhờ anh chị giúp tôi chuẩn bị.",
+     "words": [
+      {
+       "w": "準備",
+       "r": "じゅんび",
+       "ro": "junbi",
+       "vi": "sự chuẩn bị",
+       "pos": "danh từ"
+      },
+      {
+       "w": "を",
+       "ro": "o",
+       "vi": "đánh dấu đối tượng của hành động",
+       "pos": "trợ từ"
+      },
+      {
+       "w": "手伝ってください",
+       "r": "てつだってください",
+       "ro": "tetsudattekudasai",
+       "vi": "xin hãy giúp",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "p": "〜てもいいですか",
+   "ro": "… te mo ii desu ka",
+   "vi": "Tôi có thể… được không?",
+   "form": "Động từ thể て + もいいですか",
+   "use": "Xin phép nghỉ hoặc mở một cuộc trao đổi.",
+   "ex": [
+    {
+     "jp": "少し休んでもいいですか。",
+     "ro": "sukoshi yasunde moiidesuka.",
+     "vi": "Tôi nghỉ một chút được không?",
+     "words": [
+      {
+       "w": "少し",
+       "r": "すこし",
+       "ro": "sukoshi",
+       "vi": "một chút",
+       "pos": "trạng từ"
+      },
+      {
+       "w": "休んで",
+       "r": "やすんで",
+       "ro": "yasunde",
+       "vi": "nghỉ ngơi (thể て)",
+       "pos": "động từ"
+      },
+      {
+       "w": "もいいですか",
+       "ro": "moiidesuka",
+       "vi": "có được không?",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    },
+    {
+     "jp": "後で相談してもいいですか。",
+     "ro": "atode soudanshite moiidesuka.",
+     "vi": "Lát nữa tôi trao đổi với anh chị được không?",
+     "words": [
+      {
+       "w": "後で",
+       "r": "あとで",
+       "ro": "atode",
+       "vi": "lát nữa",
+       "pos": "trạng từ"
+      },
+      {
+       "w": "相談して",
+       "r": "そうだんして",
+       "ro": "soudanshite",
+       "vi": "trao đổi, hỏi ý kiến",
+       "pos": "động từ"
+      },
+      {
+       "w": "もいいですか",
+       "ro": "moiidesuka",
+       "vi": "có được không?",
+       "pos": "cụm diễn đạt"
+      },
+      {
+       "w": "。"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dialog": {
+  "title": "Nhờ đồng nghiệp trước khi hỗ trợ chuyển chỗ",
+  "lines": [
+   {
+    "jp": "腰が痛いです。",
+    "ro": "koshi ga itai desu.",
+    "vi": "Tôi bị đau lưng dưới.",
+    "words": [
+     {
+      "w": "腰",
+      "r": "こし",
+      "ro": "koshi",
+      "vi": "lưng dưới",
+      "pos": "danh từ"
+     },
+     {
+      "w": "が",
+      "ro": "ga",
+      "vi": "đánh dấu chủ ngữ",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "痛い",
+      "r": "いたい",
+      "ro": "itai",
+      "vi": "đau",
+      "pos": "tính từ"
+     },
+     {
+      "w": "です",
+      "ro": "desu",
+      "vi": "là (dạng lịch sự)",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Nhân viên"
+   },
+   {
+    "jp": "何を手伝いましょうか。",
+    "ro": "nani o tetsudaimashou ka?",
+    "vi": "Tôi giúp việc gì được?",
+    "words": [
+     {
+      "w": "何",
+      "r": "なに",
+      "ro": "nani",
+      "vi": "gì",
+      "pos": "từ để hỏi"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "vi": "đánh dấu đối tượng của hành động",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "手伝いましょう",
+      "r": "てつだいましょう",
+      "ro": "tetsudaimashou",
+      "vi": "để tôi giúp",
+      "pos": "động từ"
+     },
+     {
+      "w": "か",
+      "ro": "ka",
+      "vi": "đánh dấu câu hỏi",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Đồng nghiệp"
+   },
+   {
+    "jp": "移乗を手伝ってください。",
+    "ro": "ijou o tetsudattekudasai.",
+    "vi": "Nhờ anh chị giúp tôi hỗ trợ cụ chuyển chỗ.",
+    "words": [
+     {
+      "w": "移乗",
+      "r": "いじょう",
+      "ro": "ijou",
+      "vi": "chuyển giữa các chỗ ngồi hoặc nằm",
+      "pos": "danh từ"
+     },
+     {
+      "w": "を",
+      "ro": "o",
+      "vi": "đánh dấu đối tượng của hành động",
+      "pos": "trợ từ"
+     },
+     {
+      "w": "手伝ってください",
+      "r": "てつだってください",
+      "ro": "tetsudattekudasai",
+      "vi": "xin hãy giúp",
+      "pos": "cụm diễn đạt"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Nhân viên"
+   },
+   {
+    "jp": "一緒に準備しましょう。",
+    "ro": "isshoni junbishimashou.",
+    "vi": "Chúng ta cùng chuẩn bị nhé.",
+    "words": [
+     {
+      "w": "一緒に",
+      "r": "いっしょに",
+      "ro": "isshoni",
+      "vi": "cùng nhau",
+      "pos": "trạng từ"
+     },
+     {
+      "w": "準備しましょう",
+      "r": "じゅんびしましょう",
+      "ro": "junbishimashou",
+      "vi": "hãy cùng chuẩn bị",
+      "pos": "động từ"
+     },
+     {
+      "w": "。"
+     }
+    ],
+    "sp": "Đồng nghiệp"
+   }
+  ]
+ },
+ "phrases": [],
+ "vocab": [
+  {
+   "w": "腰痛",
+   "r": "ようつう",
+   "ro": "youtsuu",
+   "vi": "đau thắt lưng",
+   "pos": "danh từ"
+  },
+  {
+   "w": "姿勢",
+   "r": "しせい",
+   "ro": "shisei",
+   "vi": "tư thế",
+   "pos": "danh từ"
+  },
+  {
+   "w": "福祉用具",
+   "r": "ふくしようぐ",
+   "ro": "fukushiyougu",
+   "vi": "dụng cụ hỗ trợ chăm sóc",
+   "pos": "danh từ"
+  },
+  {
+   "w": "疲労",
+   "r": "ひろう",
+   "ro": "hirou",
+   "vi": "mệt mỏi",
+   "pos": "danh từ"
+  },
+  {
+   "w": "休憩",
+   "r": "きゅうけい",
+   "ro": "kyuukei",
+   "vi": "nghỉ giải lao",
+   "pos": "danh từ"
+  },
+  {
+   "w": "相談",
+   "r": "そうだん",
+   "ro": "soudan",
+   "vi": "trao đổi để xin ý kiến",
+   "pos": "danh từ"
+  },
+  {
+   "w": "腰",
+   "r": "こし",
+   "ro": "koshi",
+   "vi": "lưng dưới",
+   "pos": "danh từ"
+  },
+  {
+   "w": "痛い",
+   "r": "いたい",
+   "ro": "itai",
+   "vi": "đau",
+   "pos": "tính từ"
+  },
+  {
+   "w": "肩",
+   "r": "かた",
+   "ro": "kata",
+   "vi": "vai",
+   "pos": "danh từ"
+  },
+  {
+   "w": "移乗",
+   "r": "いじょう",
+   "ro": "ijou",
+   "vi": "chuyển giữa các chỗ ngồi hoặc nằm",
+   "pos": "danh từ"
+  },
+  {
+   "w": "準備",
+   "r": "じゅんび",
+   "ro": "junbi",
+   "vi": "sự chuẩn bị",
+   "pos": "danh từ"
+  },
+  {
+   "w": "少し",
+   "r": "すこし",
+   "ro": "sukoshi",
+   "vi": "một chút",
+   "pos": "trạng từ"
+  },
+  {
+   "w": "休んで",
+   "r": "やすんで",
+   "ro": "yasunde",
+   "vi": "nghỉ ngơi (thể て)",
+   "pos": "động từ"
+  },
+  {
+   "w": "後で",
+   "r": "あとで",
+   "ro": "atode",
+   "vi": "lát nữa",
+   "pos": "trạng từ"
+  },
+  {
+   "w": "相談して",
+   "r": "そうだんして",
+   "ro": "soudanshite",
+   "vi": "trao đổi, hỏi ý kiến",
+   "pos": "động từ"
+  },
+  {
+   "w": "手伝いましょう",
+   "r": "てつだいましょう",
+   "ro": "tetsudaimashou",
+   "vi": "để tôi giúp",
+   "pos": "động từ"
+  },
+  {
+   "w": "一緒に",
+   "r": "いっしょに",
+   "ro": "isshoni",
+   "vi": "cùng nhau",
+   "pos": "trạng từ"
+  },
+  {
+   "w": "準備しましょう",
+   "r": "じゅんびしましょう",
+   "ro": "junbishimashou",
+   "vi": "hãy cùng chuẩn bị",
+   "pos": "động từ"
+  },
+  {
+   "w": "介助",
+   "r": "かいじょ",
+   "ro": "kaijo",
+   "vi": "hỗ trợ chăm sóc"
+  },
+  {
+   "w": "負担",
+   "r": "ふたん",
+   "ro": "futan",
+   "vi": "gánh nặng"
+  },
+  {
+   "w": "睡眠",
+   "r": "すいみん",
+   "ro": "suimin",
+   "vi": "giấc ngủ"
+  },
+  {
+   "w": "気分転換",
+   "r": "きぶんてんかん",
+   "ro": "kibuntenkan",
+   "vi": "thay đổi không khí để thư giãn"
+  },
+  {
+   "w": "同僚",
+   "r": "どうりょう",
+   "ro": "douryou",
+   "vi": "đồng nghiệp"
+  },
+  {
+   "w": "ストレス",
+   "ro": "sutoresu",
+   "vi": "căng thẳng"
+  },
+  {
+   "w": "リフト",
+   "ro": "rifuto",
+   "vi": "thiết bị nâng hỗ trợ"
+  }
+ ],
+ "discuss": [
+  "Bạn mệt sau ca đêm. Hãy nói tình trạng của mình và đề nghị đồng nghiệp giúp một việc cụ thể."
+ ],
+ "tips": [
+  "Thử nêu đích danh việc cần giúp bằng 移乗を手伝ってください."
+ ],
+ "full": [
+  {
+   "no": "8-1-1",
+   "p": 51,
+   "jp": "ボディメカニクス",
+   "vi": "Bảo vệ lưng: 6 nguyên lý cơ sinh học",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đừng dùng sức trâu, hãy dùng đầu và てこの原理 (nguyên lý đòn bẩy). Hỏng lưng là mất nghề. ボディメカニクス là cách dùng cơ thể để tránh 腰痛 (đau lưng)."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Sáu nguyên lý",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Áp dụng"
+     ],
+     "rows": [
+      [
+       "1. 支持基底面を広げる",
+       "しじきていめんをひろげる",
+       "Mở rộng chân đế",
+       "Hai chân rộng bằng vai, chân trước chân sau"
+      ],
+      [
+       "2. 重心を低くする",
+       "じゅうしんをひくくする",
+       "Hạ trọng tâm",
+       "Khuỵu gối, không gập lưng. Lưng luôn thẳng"
+      ],
+      [
+       "3. 対象物を体に近づける",
+       "たいしょうぶつをからだにちかづける",
+       "Kéo sát vào người",
+       "Càng gần ngực càng nhẹ; càng xa thì lực lên thắt lưng càng lớn"
+      ],
+      [
+       "4. 体全体で回る",
+       "からだぜんたいでまわる",
+       "Xoay cả người",
+       "CẤM vặn eo khi đang nâng. Bước bàn chân để xoay theo hướng đi"
+      ],
+      [
+       "5. 大きな筋群を使う",
+       "おおきなきんぐんをつかう",
+       "Dùng nhóm cơ lớn",
+       "Dùng cơ đùi, cơ mông, không dùng cơ lưng"
+      ],
+      [
+       "6. 引くより押す",
+       "ひくよりおす",
+       "Đẩy thay vì kéo",
+       "Đẩy XE LĂN, GIƯỜNG đỡ tốn sức hơn kéo"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "Ghi chú: nguyên lý 6 đúng khi di chuyển xe lăn, giường. Còn khi dịch NGƯỜI nằm trên giường, giáo trình 介護福祉士 thường dạy ngược lại: kéo về phía mình (手前に引く, てまえにひく), dịch ngang chứ không nhấc. Đọc kỹ đề thi đang nói về việc nào.",
+      "(thêm) Hướng dẫn phòng đau lưng của Bộ Y tế, Lao động và Phúc lợi Nhật nêu: về nguyên tắc KHÔNG bế người bằng sức người; dùng máy nâng (リフト), tấm trượt, và làm hai người khi cần. Tư thế đúng không thay được dụng cụ."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "ボディメカニクス",
+     "r": "ボディメカニクス",
+     "ro": "bodimekanikusu"
+    },
+    {
+     "w": "腰痛",
+     "r": "ようつう",
+     "ro": "yootsuu"
+    },
+    {
+     "w": "支持基底面を広げる",
+     "r": "しじきていめんをひろげる",
+     "ro": "shijikiteimenwohirogeru"
+    },
+    {
+     "w": "重心を低くする",
+     "r": "じゅうしんをひくくする",
+     "ro": "juushinwohikukusuru"
+    },
+    {
+     "w": "対象物を体に近づける",
+     "r": "たいしょうぶつをからだにちかづける",
+     "ro": "taishoobutsuwokaradanichikazukeru"
+    },
+    {
+     "w": "体全体で回る",
+     "r": "からだぜんたいでまわる",
+     "ro": "karadazentaidemawaru"
+    },
+    {
+     "w": "大きな筋群を使う",
+     "r": "おおきなきんぐんをつかう",
+     "ro": "ookinakingunwotsukau"
+    },
+    {
+     "w": "引くより押す",
+     "r": "ひくよりおす",
+     "ro": "hikuyoriosu"
+    },
+    {
+     "w": "てこの原理",
+     "r": "てこのげんり",
+     "ro": "tekonogenri"
+    }
+   ]
+  },
+  {
+   "no": "8-1-2",
+   "p": 52,
+   "jp": "福祉用具の活用",
+   "vi": "Dụng cụ hỗ trợ",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Đừng ngại dùng 福祉用具 (dụng cụ hỗ trợ), đó là quyền của bạn."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Hai dụng cụ sách nêu",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Dùng khi",
+      "Lợi ích"
+     ],
+     "rows": [
+      [
+       "スライディングシート・スライディングボード",
+       "スライディングシート・スライディングボード",
+       "Chuyển từ giường sang xe lăn; kéo cụ lên phía đầu giường",
+       "Giảm ma sát; theo sách đỡ 50% sức"
+      ],
+      [
+       "ベッドの高さ調整",
+       "ベッドのたかさちょうせい",
+       "Trước khi thay bỉm, nâng giường ngang hông mình",
+       "Khỏi cúi gập suốt 10分"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Thay xong phải HẠ giường xuống lại ngay, nhất là với cụ hay tự đứng dậy. Quên hạ giường là một ca ヒヤリハット điển hình."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "福祉用具",
+     "r": "ふくしようぐ",
+     "ro": "fukushiyoogu"
+    },
+    {
+     "w": "スライディングシート",
+     "r": "スライディングシート",
+     "ro": "suraidingushiito"
+    },
+    {
+     "w": "スライディングボード",
+     "r": "スライディングボード",
+     "ro": "suraidinguboodo"
+    },
+    {
+     "w": "ベッドの高さ調整",
+     "r": "ベッドのたかさちょうせい",
+     "ro": "beddonotakasachoosei"
+    }
+   ]
+  },
+  {
+   "no": "8-1-3",
+   "p": 52,
+   "jp": "1分間ストレッチ",
+   "vi": "Giãn cơ 1 phút",
+   "blocks": [
+    {
+     "t": "steps",
+     "h": "Làm ở phòng trực sau việc nặng",
+     "items": [
+      "Trả lưng: đứng thẳng, hai tay đặt sau thắt lưng, từ từ ngả ra sau hết mức thoải mái, giữ 5秒.",
+      "Xoay cổ: nhẹ nhàng sang trái, phải để giảm căng vai gáy."
+     ]
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Đau nhói, tê chân hoặc yếu chân thì dừng ngay và đi khám."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "ストレッチ",
+     "r": "ストレッチ",
+     "ro": "sutoretchi"
+    }
+   ]
+  },
+  {
+   "no": "8-2-1",
+   "p": 52,
+   "jp": "ストレスから抜け出す考え方",
+   "vi": "Bảo vệ tinh thần: đổi cách nghĩ",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Tim nóng, đầu lạnh, và đừng mang cảm xúc xấu về nhà."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Hai tình huống, hai cách nghĩ",
+     "head": [
+      "Tình huống",
+      "Nghĩ sai",
+      "Nghĩ như người chuyên nghiệp"
+     ],
+     "rows": [
+      [
+       "Cụ 認知症 chửi, đánh (暴言・暴力)",
+       "“Mình tốt vậy mà cụ chửi, mình sai gì?” → uất ức",
+       "Đây là triệu chứng (BPSD). Bệnh đang nói, không phải cụ ghét mình; cụ cũng khổ vì không kiểm soát được → bao dung"
+      ],
+      [
+       "Gia đình 苦情 (khiếu nại)",
+       "“Nhà này khó tính, soi mói”",
+       "Họ lo cho cha mẹ. Làm đúng quy trình, 記録 đầy đủ thì không ai bắt bẻ được; ghi chép là áo giáp của mình"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) BPSD thường có nguyên nhân: đau, buồn tiểu, sợ, ồn. Hiểu bệnh không có nghĩa là cam chịu bị đánh: hãy lùi ra, gọi người và báo cáo."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "暴言",
+     "r": "ぼうげん",
+     "ro": "boogen"
+    },
+    {
+     "w": "暴力",
+     "r": "ぼうりょく",
+     "ro": "booryoku"
+    },
+    {
+     "w": "認知症",
+     "r": "にんちしょう",
+     "ro": "ninchishoo"
+    },
+    {
+     "w": "苦情",
+     "r": "くじょう",
+     "ro": "kujoo"
+    },
+    {
+     "w": "記録",
+     "r": "きろく",
+     "ro": "kiroku"
+    }
+   ]
+  },
+  {
+   "no": "8-2-2",
+   "p": 53,
+   "jp": "オンとオフの切り替え",
+   "vi": "Kỹ năng công tắc ON/OFF",
+   "blocks": [
+    {
+     "t": "table",
+     "h": "Công tắc",
+     "head": [
+      "Lúc",
+      "Nghĩ"
+     ],
+     "rows": [
+      [
+       "オン: bước vào cơ sở",
+       "Tôi là chuyên gia chăm sóc, tôi chịu trách nhiệm"
+      ],
+      [
+       "オフ: bước ra khỏi cơ sở",
+       "Tôi là chính tôi, không nghĩ về bỉm, thuốc, tiếng chuông nữa"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "Mẹo cho 切り替え (chuyển trạng thái): có một nghi thức nhỏ khi tan ca, như thay đồ xong vươn vai thật mạnh, hoặc nghe nhạc sôi động trên đường về."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "オン",
+     "r": "オン",
+     "ro": "on"
+    },
+    {
+     "w": "オフ",
+     "r": "オフ",
+     "ro": "ofu"
+    },
+    {
+     "w": "切り替え",
+     "r": "きりかえ",
+     "ro": "kirikae"
+    }
+   ]
+  },
+  {
+   "no": "8-2-3",
+   "p": 53,
+   "jp": "看取りと向き合う",
+   "vi": "Đối mặt với chăm sóc cuối đời",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "看取り (みとり) là chăm sóc cuối đời, ở bên đến lúc mất. Với người mới, đây là điều ám ảnh nhất."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ba cách để đi qua",
+     "head": [
+      "Việc",
+      "Cụ thể"
+     ],
+     "rows": [
+      [
+       "Đừng kìm nén",
+       "Khóc cũng được, đó là cảm xúc con người"
+      ],
+      [
+       "Đổi góc nhìn",
+       "Từ “cụ mất rồi” sang biết ơn vì được chăm những ngày cuối và chúc cụ yên nghỉ"
+      ],
+      [
+       "Chia sẻ",
+       "Nói với đồng nghiệp, nhất là người Nhật làm lâu năm; họ có cách nhìn cái chết nhẹ nhàng hơn"
+      ]
+     ],
+     "jp": []
+    }
+   ],
+   "key": [
+    {
+     "w": "看取り",
+     "r": "みとり",
+     "ro": "mitori"
+    }
+   ]
+  },
+  {
+   "no": "8-2-4",
+   "p": 53,
+   "jp": "燃え尽きのサイン",
+   "vi": "Dấu hiệu kiệt sức",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Có các dấu hiệu 燃え尽き症候群 (もえつきしょうこうぐん, burnout) dưới đây thì sách khuyên xin nghỉ 有給 (ゆうきゅう, phép có lương) ngay."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Bốn dấu hiệu báo động đỏ",
+     "head": [
+      "Dấu hiệu",
+      "Ghi nhớ (thêm)"
+     ],
+     "rows": [
+      [
+       "Mất ngủ triền miên (不眠)",
+       "Không phải chỉ một, hai đêm"
+      ],
+      [
+       "Ở nhà vẫn nghe tiếng ナースコール",
+       "Não không tắt được"
+      ],
+      [
+       "Thấy ghét các cụ, không muốn chạm vào",
+       "Dễ dẫn tới lời nói, hành động xấu"
+      ],
+      [
+       "Đi làm nặng nề như đeo đá",
+       "Kéo dài nhiều ngày"
+      ]
+     ],
+     "jp": []
+    },
+    {
+     "t": "text",
+     "p": [
+      "(thêm) Nghỉ vài ngày mà không đỡ, hoặc có ý nghĩ làm hại mình, thì cần gặp bác sĩ, không chỉ nghỉ phép. Nói với cấp trên hoặc 産業医 (さんぎょうい, bác sĩ của nơi làm việc, nếu có)."
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "燃え尽き症候群",
+     "r": "もえつきしょうこうぐん",
+     "ro": "moetsukishookoogun"
+    },
+    {
+     "w": "有給",
+     "r": "ゆうきゅう",
+     "ro": "yuukyuu"
+    },
+    {
+     "w": "不眠",
+     "r": "ふみん",
+     "ro": "fumin"
+    },
+    {
+     "w": "ナースコール",
+     "r": "ナースコール",
+     "ro": "naasukooru"
+    }
+   ]
+  },
+  {
+   "no": "8-コラム",
+   "p": 53,
+   "jp": "尊重されるために",
+   "vi": "Góc chia sẻ: làm sao để được tôn trọng",
+   "blocks": [
+    {
+     "t": "text",
+     "p": [
+      "Nhiều người thấy bị coi thường ở nơi làm. Theo kinh nghiệm 7 năm của tác giả, có ba thứ giúp được tôn trọng."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Ba thứ cần có",
+     "head": [
+      "Tiếng Nhật",
+      "Cách đọc",
+      "Nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "専門用語",
+       "せんもんようご",
+       "Tiếng Nhật chuyên ngành",
+       "Thay “cụ đau bụng” bằng 腹痛の訴えあり"
+      ],
+      [
+       "報連相",
+       "ほうれんそう",
+       "報告 báo cáo, 連絡 liên lạc, 相談 bàn bạc",
+       "Nhanh, gọn, đúng, không giấu"
+      ],
+      [
+       "主体性",
+       "しゅたいせい",
+       "Chủ động",
+       "Tự quan sát và đề xuất: thấy cụ lạnh thì hỏi xin lấy thêm chăn"
+      ]
+     ],
+     "jp": [
+      0,
+      1
+     ]
+    },
+    {
+     "t": "check",
+     "h": "Tự kiểm tra bài 8",
+     "items": [
+      {
+       "q": "Khi nhấc vật, vì sao phải kéo sát vào người?",
+       "a": "Càng xa trọng tâm, lực đè lên thắt lưng càng lớn."
+      },
+      {
+       "q": "Đang đỡ cụ mà cần quay sang phải thì làm thế nào?",
+       "a": "Bước chân để xoay cả người, không vặn eo."
+      },
+      {
+       "q": "Thay bỉm nên để giường cao hay thấp? Xong thì sao?",
+       "a": "Nâng ngang hông mình để khỏi cúi. Xong hạ xuống lại ngay."
+      },
+      {
+       "q": "Cụ sa sút trí tuệ chửi bạn. Cách nghĩ nào giúp bạn không uất ức?",
+       "a": "Đó là triệu chứng (BPSD), không phải cụ ghét mình. Vẫn phải báo cáo và tìm nguyên nhân."
+      },
+      {
+       "q": "報連相 gồm những gì?",
+       "a": "報告 (báo cáo), 連絡 (liên lạc), 相談 (bàn bạc)."
+      }
+     ]
+    }
+   ],
+   "key": [
+    {
+     "w": "専門用語",
+     "r": "せんもんようご",
+     "ro": "senmon'yoogo"
+    },
+    {
+     "w": "報連相",
+     "r": "ほうれんそう",
+     "ro": "hoorensoo"
+    },
+    {
+     "w": "主体性",
+     "r": "しゅたいせい",
+     "ro": "shutaisei"
+    },
+    {
+     "w": "腹痛の訴えあり",
+     "r": "ふくつうのうったえあり",
+     "ro": "fukutsuunoottaeari"
+    }
+   ]
+  }
+ ]
 }
