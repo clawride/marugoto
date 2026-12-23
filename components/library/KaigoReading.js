@@ -7,9 +7,9 @@ import notes from "@/data/readings/kaigo-jiko-notes.json";
 import { bookById } from "@/lib/library";
 
 const book = bookById("kaigo-jiko");
-const illustratedPages = new Set([64, 67, 69, 70, 71, 72, 73, 81]);
+const illustratedPages = new Set([64, 67, 69, 70, 71, 72, 73]);
 export const readingIds = Object.keys(readings);
-export const endMatter = { "loi-mo-dau": "Bìa, mục lục và lời mở đầu", "loi-ket": "Lời kết và thông tin tác giả" };
+export const endMatter = { "loi-mo-dau": "Bìa, mục lục và lời mở đầu", "loi-ket": "Lời kết" };
 
 function TextBlocks({ text }) {
   return readingBlocks(text).map((block, i) => {

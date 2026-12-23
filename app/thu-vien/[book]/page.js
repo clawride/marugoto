@@ -36,7 +36,7 @@ export default function BookPage() {
             <nav aria-label="Đọc sách" className="lbsourceactions">
               <Link className="chip" href={`/thu-vien/${B.id}/loi-mo-dau`}>Bìa, mục lục và lời mở đầu</Link>
               <a className="chip" href={B.source.pdf}>Mở PDF nguyên bản</a>
-              <Link className="chip" href={`/thu-vien/${B.id}/loi-ket`}>Lời kết và thông tin tác giả</Link>
+              <Link className="chip" href={`/thu-vien/${B.id}/loi-ket`}>Lời kết</Link>
             </nav>
             <p className="hint">Khi dùng trong ca trực, hãy theo quy trình chuyên môn của cơ sở. Các trang có điểm cần đính chính kèm chú thích và nguồn đối chiếu.</p>
           </div>
