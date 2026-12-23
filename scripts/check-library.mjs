@@ -105,6 +105,7 @@ export async function checkLesson(file) {
     if (seen.has(v.w)) W.push(`${at}: trùng`);
     seen.add(v.w);
   });
+  (L.full || []).forEach((s, i) => { if (!s.no || !s.p || !s.jp || !s.vi || !s.blocks?.length) E.push(`full[${i}]: cần no, p, jp, vi, blocks`); checkBlocks(s.blocks, `full[${i}].blocks`, E, W); });
   if ((L.vocab || []).length < 25) W.push(`vocab: chỉ có ${(L.vocab || []).length} từ (nên 30–50)`);
   return { E, W, L };
 }
@@ -117,8 +118,13 @@ export async function checkExtra(file) {
   await kuro();
   for (const k of ["id", "jp", "vi"]) if (!X[k]) E.push(`thiếu "${k}"`);
   if (!Array.isArray(X.blocks) || !X.blocks.length) E.push(`thiếu "blocks"`);
-  (X.blocks || []).forEach((b, i) => {
-    const at = `blocks[${i}]`;
+  checkBlocks(X.blocks, "blocks", E, W);
+  return { E, W, L: X };
+}
+
+function checkBlocks(blocks, name, E, W) {
+  (blocks || []).forEach((b, i) => {
+    const at = `${name}[${i}]`;
     if (b.t === "text") { if (!Array.isArray(b.p)) E.push(`${at}: text cần mảng "p"`); }
     else if (b.t === "table") {
       if (!Array.isArray(b.head) || !Array.isArray(b.rows)) E.push(`${at}: table cần "head" và "rows"`);
@@ -133,7 +139,6 @@ export async function checkExtra(file) {
     else if (b.t === "quiz") (b.q || []).forEach((q, j) => { const w = `${at}.q[${j}]`; if (q.choices?.length !== q.ex?.opts?.length || !q.choices[q.answer]) E.push(`${w}: lựa chọn / đáp án sai`); if (!q.ex.vi || q.ex.opts.some((o) => !o.why)) E.push(`${w}: thiếu lời giải`); checkSentence(q.ex.stem, w, E, W); q.ex.opts.forEach((o, k) => checkSentence(o.s, `${w}.opts[${k}]`, E, W)); (q.audio || []).filter((l) => l.words).forEach((l, k) => checkSentence(l, `${w}.audio[${k}]`, E, W)); });
     else E.push(`${at}: "t" không hợp lệ: ${b.t}`);
   });
-  return { E, W, L: X };
 }
 
 // ——— chạy trực tiếp ———

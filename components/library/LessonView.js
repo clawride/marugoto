@@ -14,6 +14,7 @@ import { bookById, lessonUrl, lessonName } from "@/lib/library";
 import { sfx } from "@/lib/sfx";
 import ExamFor from "@/components/library/ExamFor";
 import Practice from "@/components/library/Practice";
+import { Block } from "@/components/library/ExtraView";
 import { PASS, practiceOf, saveScore } from "@/lib/chuyenmon";
 
 const OFFLINE = process.env.NEXT_PUBLIC_OFFLINE === "1";
@@ -81,7 +82,7 @@ export default function LessonView({ bookId, n, children }) {
       <div className="lbbar">
         <ViewBar />
         <nav className="lbjump" aria-label="Mục trong bài">
-          {[["tinh-huong", "🎬 Tình huống", 1], ["kien-thuc", "📖 Kiến thức", L?.know?.length], ["chi-tiet", "📌 Chi tiết", L?.facts?.length], ["thuat-ngu", "🔑 Thuật ngữ", L?.terms?.length], ["mau-cau", "📐 Mẫu câu", 1], ["hoi-thoai", "💬 Hội thoại", L?.dialog?.lines?.length], ["cach-noi", "🗣 Cách nói", L?.phrases?.length], ["tu-vung", "📝 Từ vựng", 1], ["thao-luan", "🤔 Thảo luận", L?.discuss?.length], ["meo", "💡 Mẹo", L?.tips?.length], ["bai-tap", "🎯 Luyện tập", 1]]
+          {[["tinh-huong", "🎬 Tình huống", 1], ["theo-sach", "📗 Đầy đủ theo sách", L?.full?.length], ["kien-thuc", "📖 Kiến thức", L?.know?.length], ["chi-tiet", "📌 Chi tiết", L?.facts?.length], ["thuat-ngu", "🔑 Thuật ngữ", L?.terms?.length], ["mau-cau", "📐 Mẫu câu", 1], ["hoi-thoai", "💬 Hội thoại", L?.dialog?.lines?.length], ["cach-noi", "🗣 Cách nói", L?.phrases?.length], ["tu-vung", "📝 Từ vựng", 1], ["thao-luan", "🤔 Thảo luận", L?.discuss?.length], ["meo", "💡 Mẹo", L?.tips?.length], ["bai-tap", "🎯 Luyện tập", 1]]
             .filter((x) => !L || x[2]).map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
         </nav>
       </div>
@@ -95,6 +96,20 @@ export default function LessonView({ bookId, n, children }) {
           {!!L.people?.length && <div className="lbpeople">{L.people.map((p, i) => <span key={i} className="lbperson"><b className="jpt">{p.name}</b> {p.ro && <i>{p.ro}</i>} — {p.role}</span>)}</div>}
           {!!L.goals?.length && <><h3>🎯 Sau bài này bạn có thể</h3><ul>{L.goals.map((g, i) => <li key={i}>{annotate(g)}</li>)}</ul></>}
         </section>
+
+        {!!L.full?.length && (
+          <section className="lbfull" id="theo-sach">
+            <h2 className="a22th">📗 Nội dung đầy đủ theo sách</h2>
+            <p className="hint">Đi theo đúng thứ tự và số trang của sách, diễn giải lại bằng tiếng Việt. Có thêm ghi chú ở chỗ quy định đã thay đổi.</p>
+            {L.full.length > 1 && <ol className="panel lbsec lbfulltoc">{L.full.map((s, i) => <li key={i}><a href={`#muc-${i + 1}`}><span className="jpt">{s.jp}</span> {s.vi} <small>tr. {s.p}</small></a></li>)}</ol>}
+            {L.full.map((s, i) => (
+              <div key={i} id={`muc-${i + 1}`} className="lbfs">
+                <h3><small>{s.no} · tr. {s.p}</small><span className="jpt">{s.jp}</span> {s.vi}</h3>
+                {s.blocks.map((b, j) => <Block key={j} b={b} />)}
+              </div>
+            ))}
+          </section>
+        )}
 
         {!!L.know?.length && (
           <section className="panel lbsec" id="kien-thuc">
