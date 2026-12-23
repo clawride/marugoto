@@ -105,6 +105,11 @@ export default function LessonView({ bookId, n, children }) {
             {L.full.map((s, i) => (
               <div key={i} id={`muc-${i + 1}`} className="lbfs">
                 <h3><small>{s.no} · tr. {s.p}</small><span className="jpt">{s.jp}</span> {s.vi}</h3>
+                {!!s.key?.length && (
+                  <details className="lbkey"><summary>🔤 Cách đọc {s.key.length} từ khóa của mục này</summary>
+                    <div>{s.key.map((k, j) => <button key={j} className="lbkw" onClick={() => say(k.r.split("（")[0])} title="Bấm để nghe"><b className="jpt">{k.w}</b>{k.r !== k.w && <span className="jpt">{k.r}</span>}<i>{k.ro}</i></button>)}</div>
+                  </details>
+                )}
                 {s.blocks.map((b, j) => <Block key={j} b={b} />)}
               </div>
             ))}
