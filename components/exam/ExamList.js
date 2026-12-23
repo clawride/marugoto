@@ -10,8 +10,8 @@ import { sfx } from "@/lib/sfx";
 import ProGuide from "@/components/exam/ProGuide";
 import { REVIEW_INDEX } from "@/components/exam/ReviewList";
 
-const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "安全", "IT"] };
-const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "安全": "An toàn lao động", IT: "Dự án IT" };
+const LEVELS = { jlpt: ["N5", "N4", "N3", "N2", "N1"], kyu: ["4級", "3級", "2級", "1級"], nghe: ["介護技能", "介護日本語", "安全", "IT", "介護読解・聴解", "安全読解・聴解", "IT読解・聴解"] };
+const LV_VI = { "介護技能": "Chăm sóc: kỹ năng", "介護日本語": "Chăm sóc: tiếng Nhật", "安全": "An toàn lao động", IT: "Dự án IT", "介護読解・聴解": "Chăm sóc: đọc và nghe", "安全読解・聴解": "An toàn: đọc và nghe", "IT読解・聴解": "IT: đọc và nghe" };
 const EQ = { "4級": "N5", "3級": "N4", "2級": "N2", "1級": "N1" }; // ôn thi tương đương cho đề cũ
 const LV_KEY = "exam_level";
 const getLv = () => { try { return localStorage.getItem(LV_KEY) || ""; } catch { return ""; } };

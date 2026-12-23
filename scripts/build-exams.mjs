@@ -66,6 +66,7 @@ function checkExam(X) {
         else {
           // đề chuyên môn: phân tích tình huống, đề bài và từng lựa chọn (đúng/sai vì sao)
           (Q.scene || []).forEach((s, i) => checkSentence(s, `${aq}.scene[${i}]`, E, W));
+          (Q.ex.ev || []).forEach((s, i) => checkSentence(s, `${aq}.ex.ev[${i}]`, E, W));
           if (Q.ex.stem) checkSentence(Q.ex.stem, `${aq}.ex.stem`, E, W);
           if (X.kind === "nghe" && (!Q.ex.stem || !Q.ex.grammar?.length || Q.ex.opts?.length !== Q.choices.length)) E.push(`${aq}: đề chuyên môn cần ex.stem, ex.grammar và ex.opts đủ ${Q.choices.length} lựa chọn`);
           (Q.ex.opts || []).forEach((o, i) => { checkSentence(o.s, `${aq}.ex.opts[${i}]`, E, W); if (!o.why) E.push(`${aq}.ex.opts[${i}]: thiếu "why"`); if (o.s?.jp !== Q.choices[i]) E.push(`${aq}.ex.opts[${i}]: không khớp lựa chọn`); });

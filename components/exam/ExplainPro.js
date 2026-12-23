@@ -35,6 +35,10 @@ export default function ExplainPro({ Q, ans, refs }) {
   return (
     <div className="xp">
       {ex.vi && <div className="xpsit"><h5>🔎 Lý giải tình huống</h5><p>{ex.vi}</p></div>}
+      {!!Q.audio?.length && <><h5>🎧 Lời thoại <small>dòng tô màu là chỗ chứa đáp án</small></h5>
+        {Q.audio.filter((l) => l.words).map((l, i) => <div key={i} className={l.key ? "xpkey" : ""}><Sentence s={l} speaker={l.sp} /></div>)}
+        {!Q.audio.some((l) => l.words) && <p className="xpwhy">Câu này chỉ nghe tình huống và các lựa chọn. Bản chữ của từng lựa chọn ở ngay dưới.</p>}</>}
+      {!!ex.ev?.length && <><h5>📍 Chỗ chứa đáp án trong bài đọc</h5>{ex.ev.map((s, i) => <div key={i} className="xpkey"><Sentence s={s} /></div>)}</>}
       <h5>⚖️ So từng đáp án</h5>
       <ul className="xpopts">
         <Option o={ex.opts[Q.answer]} i={Q.answer} state="ok" mine={ans === Q.answer} />
